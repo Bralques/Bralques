@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha Python</title>
+<meta name="claude:search" content="Trilha de estudo de Python em lições crescentes, no estilo de um app de idiomas: um caminho de bolinhas por três mundos (fundamentos, repetição, estruturas e funções). Cada lição tem teoria curta e exercícios de múltipla escolha, completar código e montar linhas, com vidas, XP, sequência de dias e revisão de erros. Baseada nas aulas de Python do Curso em Vídeo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1822);--ink:light-dark(#15222f,#e9eef3);--mut:light-dark(#5a6a7a,#9fb0c0);
+--line:light-dark(#e2e8ee,#243240);--card:light-dark(#f3f6f9,#152230);
+--blue:#3776ab;--blued:#24577f;--yel:#ffd43b;--yeld:#c99a00;
+--ok:#2b8a3e;--okbg:light-dark(#e5f5e9,#11301b);--bad:#d63c41;--badbg:light-dark(#fdeced,#3a1719);
+--lock:light-dark(#e3e8ed,#263443);--lockd:light-dark(#c7d0d9,#1a2632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+code,pre,.mono,.chip,input{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+code{overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:.9em}
+h1,h2,h3{line-height:1.05;margin:0}
+svg{display:block}
+
+/* topo */
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+.tin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{font-size:clamp(26px,4vw,38px);font-weight:900}
+.brand p{margin:2px 0 0;opacity:.85;font-size:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-weight:800}
+.st svg{width:20px;height:20px}
+.goal{max-width:1180px;margin:16px auto 0;display:flex;align-items:center;gap:12px;padding:12px 0 18px;font-weight:700;font-size:15px}
+.gbar{flex:1;height:14px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--yel);border-radius:9px;transition:width .4s}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:8px max(5vw,16px) 80px;display:grid;gap:32px}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 340px}.side{position:sticky;top:16px;align-self:start}}
+
+/* mundos e caminho */
+.unit{margin-top:24px}
+.uhead{background:var(--u);color:var(--ut,#fff);border-radius:18px;padding:18px 20px;display:flex;gap:16px;justify-content:space-between;align-items:center;box-shadow:0 5px 0 var(--ud)}
+.uk{margin:0;font-weight:800;opacity:.85;font-size:15px}
+.uhead h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:2px 0 4px}
+.ud{margin:0;font-size:15px;opacity:.92}
+.uprog{text-align:center;flex:none;background:rgba(255,255,255,.16);border-radius:14px;padding:8px 14px}
+.uprog b{display:block;font-size:24px;line-height:1.1}
+.uprog span{font-size:13px;font-weight:700}
+.path{list-style:none;margin:0;padding:28px 0 8px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.path li{display:flex;flex-direction:column;align-items:center;gap:6px;transform:translateX(calc(var(--x) * clamp(28px,7vw,64px)));position:relative;max-width:260px;text-align:center}
+.node{width:76px;height:70px;border-radius:50%;border:0;background:var(--u);box-shadow:0 7px 0 var(--ud);display:grid;place-items:center;color:#fff;transition:transform .1s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ud)}
+.node svg{width:34px;height:34px}
+.node.lock{background:var(--lock);box-shadow:0 7px 0 var(--lockd);color:var(--mut)}
+.node.skip{background:var(--card);box-shadow:0 7px 0 var(--line);color:var(--mut)}
+.node.done{background:var(--yel);box-shadow:0 7px 0 var(--yeld);color:#4a3a00}
+.node.cur{outline:6px solid color-mix(in srgb,var(--u) 30%,transparent);outline-offset:6px}
+.bub{position:absolute;top:-38px;background:var(--bg);color:var(--u);border:2px solid var(--line);font-weight:900;padding:4px 12px;border-radius:10px;font-size:15px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.nl{font-weight:800;font-size:15px;line-height:1.25;margin-top:6px}
+.pill{font-size:13px;font-weight:800;border-radius:20px;padding:1px 10px;background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.pill.alta{background:#ffe8a3;color:#5b4300;border-color:#f2cf5b}
+.pill.media{background:light-dark(#dbe9f6,#1d3550);color:light-dark(#1d4a72,#b9d4ee);border-color:transparent}
+
+/* lateral */
+.side{display:grid;gap:16px;margin-top:24px}
+.box{border:2px solid var(--line);border-radius:18px;padding:18px}
+.box h3{font-size:20px;font-weight:900;margin-bottom:10px}
+.box p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.big{display:flex;gap:16px;margin-bottom:14px}
+.big div{flex:1}
+.big b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.big span{font-size:13px;color:var(--mut);font-weight:700}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;font-weight:700;margin:8px 0}
+.row .b{height:12px;background:var(--card);border-radius:8px;overflow:hidden}
+.row .b i{display:block;height:100%;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;border:0;font-weight:900;font-size:16px;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blued);text-decoration:none;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blued)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.y{background:var(--yel);color:#3d3000;box-shadow:0 4px 0 var(--yeld)}
+.btn[disabled]{background:var(--lock);color:var(--mut);box-shadow:0 4px 0 var(--lockd);cursor:default}
+.btn.w{width:100%}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;padding:8px 0;min-height:44px}
+
+/* folha de detalhes */
+.sheet{position:fixed;inset:0;background:rgba(5,12,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
+.sheet[hidden],.ls[hidden]{display:none}
+.shc{background:var(--bg);border-radius:22px;padding:22px;width:100%;max-width:520px;border-top:8px solid var(--u);max-height:90vh;overflow:auto}
+.shc h3{font-size:26px;font-weight:900;margin:4px 0 8px}
+.shc .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mut);font-weight:700;font-size:14px}
+.shc ul{padding-left:20px;margin:12px 0}
+.shc .acts{display:grid;gap:10px;margin-top:16px}
+@media(min-width:700px){.sheet{align-items:center}}
+
+/* lição */
+.ls{position:fixed;inset:0;background:var(--bg);z-index:30;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lt{display:flex;align-items:center;gap:14px;padding:14px max(4vw,16px);max-width:820px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.x svg{width:24px;height:24px}
+.bar{flex:1;height:16px;background:var(--card);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:10px;transition:width .35s}
+.hp{display:flex;align-items:center;gap:5px;font-weight:900;color:var(--bad);font-size:18px}
+.hp svg{width:24px;height:24px}
+.lbody{overflow:auto;padding:8px max(4vw,16px) 24px}
+.lin{max-width:720px;margin:0 auto}
+.tag{display:inline-block;font-weight:800;font-size:14px;color:var(--mut);margin-bottom:6px}
+.q{font-size:clamp(21px,3vw,26px);font-weight:900;line-height:1.2;margin:0 0 16px}
+.lin p.tx{font-size:17px;margin:0 0 14px}
+pre.code{background:#18242f;color:#e6edf3;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.6;margin:0 0 18px;white-space:pre;overflow-x:auto}
+.code .k{color:#ffd43b;font-weight:600}.code .s{color:#a5e3a6}.code .n{color:#ffab85}.code .f{color:#8cc8ff}.code .c{color:#7f8d9b;font-style:italic}
+.code input{font:inherit;font-size:16px;background:#2b3a48;color:#fff;border:0;border-bottom:3px solid var(--yel);border-radius:6px;padding:0 8px;width:8ch;min-height:32px}
+.out{display:grid;gap:6px;font-weight:800;color:var(--mut)}.out .code{display:block;background:#18242f;border-radius:14px;padding:12px}.out .code input{width:100%;min-height:44px}
+.code input.okk{border-color:#51cf66}.code input.bad{border-color:#ff6b6b}
+.opts{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 4px 0 var(--line);font-size:16px;font-weight:700}
+.op .num{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--mut)}
+.op .ot{white-space:pre-wrap;overflow-wrap:anywhere}
+.op.sel{border-color:var(--blue);background:light-dark(#e8f1fa,#16304a);box-shadow:0 4px 0 var(--blue)}
+.op.r{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.op.w{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.ans{min-height:64px;border-bottom:2px solid var(--line);padding:6px 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin-bottom:18px}
+.ans.ln,.bank.ln{flex-direction:column;align-items:stretch}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 3px 0 var(--line);font-family:"JetBrains Mono",monospace;font-size:15px;white-space:pre;text-align:left}
+.chip.used{visibility:hidden}
+.chip:disabled{cursor:default}
+.lfoot{border-top:2px solid var(--line);padding:16px max(4vw,16px) max(16px,env(safe-area-inset-bottom))}
+.lfoot.good{background:var(--okbg);border-color:transparent}
+.lfoot.bad{background:var(--badbg);border-color:transparent}
+.fin{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.fb{flex:1 1 300px}
+.fb h4{margin:0 0 4px;font-size:21px;font-weight:900}
+.good .fb h4{color:var(--ok)}.bad .fb h4{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.fin .btn{min-width:170px}
+.good .btn{background:var(--ok);box-shadow:0 4px 0 #1d6a2c}
+.bad .btn{background:var(--bad);box-shadow:0 4px 0 #9e262a}
+.teo h2{font-size:clamp(26px,3.6vw,34px);font-weight:900;margin:4px 0 12px}
+.teo p{font-size:17px;margin:0 0 16px;max-width:66ch}
+.dots{display:flex;gap:6px;margin:4px 0 10px}
+.dots i{width:28px;height:6px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--yel)}
+.end{text-align:center;padding-top:4vh}
+.end h2{font-size:clamp(30px,4vw,44px);font-weight:900;margin:12px 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 auto 22px;max-width:520px}
+.tile{border:2px solid var(--yel);border-radius:14px;overflow:hidden}
+.tile span{display:block;background:var(--yel);color:#3d3000;font-weight:900;font-size:13px;padding:4px}
+.tile b{display:block;font-size:24px;padding:10px 4px}
+.proj{text-align:left;border:2px dashed var(--line);border-radius:16px;padding:16px 18px;max-width:600px;margin:0 auto 16px}
+.proj b{display:block;margin-bottom:4px}
+.trophy{width:120px;height:120px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="tin">
+    <div class="brand">
+      <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><path d="M31 4c-12 0-14 5-14 9v7h15v3H11C5 23 2 28 2 36s4 13 9 13h6v-8c0-6 5-11 11-11h14c5 0 9-4 9-9v-8c0-5-5-9-20-9z" fill="#fff"/><circle cx="24" cy="12" r="3" fill="#3776ab"/><path d="M33 60c12 0 14-5 14-9v-7H32v-3h21c6 0 9-5 9-13s-4-13-9-13h-6v8c0 6-5 11-11 11H22c-5 0-9 4-9 9v8c0 5 5 9 20 9z" fill="#ffd43b"/><circle cx="40" cy="52" r="3" fill="#3776ab"/></svg>
+      <div><h1>Trilha Python</h1><p>14 aulas do Curso em Vídeo, em lições curtas e crescentes</p></div>
+    </div>
+    <div class="stats">
+      <span class="st" title="Dias seguidos estudando"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff922b"/><path d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd43b"/></svg><span id="sStreak">0</span> dias</span>
+      <span class="st" title="XP total"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffd43b"/></svg><span id="sXp">0</span> XP</span>
+      <span class="st" title="Lições concluídas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" opacity=".9"/><path d="m7 12 3.5 3.5L17 9" stroke="#3776ab" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="sDone">0/17</span></span>
+    </div>
+  </div>
+  <div class="goal"><span>Meta de hoje</span><div class="gbar"><i id="gBar" style="width:0"></i></div><span id="gTxt">0/60 XP</span></div>
+</header>
+
+<main class="wrap">
+  <div id="path"></div>
+  <aside class="side">
+    <div class="box">
+      <h3>Plano de hoje</h3>
+      <div class="big"><div><b id="pLeft">0</b><span>lições faltando</span></div><div><b id="pMin">0</b><span>minutos estimados</span></div></div>
+      <div id="pRows"></div>
+      <p style="margin-top:12px">Comece pelo nó amarelo piscando. As aulas marcadas "se tiver dúvida" e "baixa" podem ser puladas se você já domina o tema.</p>
+    </div>
+    <div class="box" id="errBox">
+      <h3>Revisar erros</h3>
+      <p id="errTxt">Os exercícios que você errar ficam guardados aqui para treinar de novo.</p>
+      <button class="btn w ghost" id="errBtn" disabled>Treinar erros</button>
+    </div>
+    <div class="box">
+      <h3>Como funciona</h3>
+      <p>Cada lição tem uma teoria rápida tirada da aula e depois exercícios. Você tem 5 vidas por lição; o que errar volta no fim da fila. Ganha 10 XP por lição e mais 5 se não errar nada. No final de cada mundo há uma revisão misturada.</p>
+      <button class="lnk" id="reset">Apagar meu progresso</button>
+    </div>
+  </aside>
+</main>
+
+<div class="sheet" id="sh" hidden><div class="shc" id="shc" role="dialog" aria-modal="true"></div></div>
+
+<div class="ls" id="ls" hidden>
+  <div class="lt">
+    <button class="x" id="xq" aria-label="Sair da lição"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <div class="bar"><i id="lb"></i></div>
+    <span class="hp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg><b id="lh">5</b></span>
+  </div>
+  <div class="lbody" id="lbody"></div>
+  <div class="lfoot" id="lfoot"></div>
+</div>
+
+<script>
+{
+/* ---------- Conteúdo ---------- */
+const WEIRD="n = int(input())\nif n % 2 == 1:\n    print('Weird')\nelif 2 <= n <= 5:\n    print('Not Weird')\nelif 6 <= n <= 20:\n    print('Weird')\nelse:\n    print('Not Weird')";
+const FRASE="frase = 'Curso em Vídeo Python'\n";
+
+const W=[
+{id:'m1',n:'Mundo 1',t:'Fundamentos',c:'#3776ab',cd:'#24577f',d:'Tipos, contas, textos e decisões.',L:[
+{id:'tipos',aula:'06',t:'Tipos primitivos e saída de dados',why:'int, float, str, input() e print',p:'duvida',min:6,
+teo:[
+{t:'Os 4 tipos primitivos',p:"Todo valor em Python tem um tipo. Os primitivos da aula são `int` (inteiro), `float` (real, com ponto), `bool` (lógico: True ou False) e `str` (texto, entre aspas).",c:"idade = 25        # int\npeso = 72.5       # float\nativo = True      # bool\nnome = 'Ana'      # str"},
+{t:'input() sempre devolve texto',p:"Tudo que vem do `input()` é `str`, mesmo que a pessoa digite um número. Para fazer contas, converta com `int()` ou `float()`. Para descobrir o tipo, use `type()`.",c:"n1 = int(input('Primeiro número: '))\nn2 = int(input('Segundo número: '))\ns = n1 + n2\nprint(type(s))   # <class 'int'>"},
+{t:'Mostrando com format',p:"Na aula, o Guanabara usa `{}` como espaço reservado e `.format()` para preencher, na ordem dos valores.",c:"print('A soma entre {} e {} vale {}'.format(n1, n2, s))"},
+{t:'Perguntando sobre o texto',p:"Métodos que começam com `is` respondem True ou False: `isnumeric()`, `isalpha()`, `isalnum()`, `isupper()`, `islower()`, `isspace()`.",c:"a = input('Digite algo: ')   # digitou 42\nprint(a.isnumeric())         # True\nprint(a.isalpha())           # False"}],
+ex:[
+{k:'mc',q:'Qual é o tipo do valor 7.0?',o:['float','int','str','bool'],a:0,e:'Tem ponto decimal, então é float, mesmo terminando em .0.'},
+{k:'mc',q:'A pessoa digitou 5. O que type(n) mostra?',c:"n = input('Digite um número: ')",o:["<class 'str'>","<class 'int'>","<class 'float'>","<class 'bool'>"],a:0,e:'input() sempre devolve str, não importa o que foi digitado.'},
+{k:'mc',q:'O que aparece na tela?',c:"n1 = input()   # digitou 3\nn2 = input()   # digitou 4\nprint(n1 + n2)",o:['34','7','3 4','Erro'],a:0,e:"Somar duas strings junta uma na outra: '3' + '4' = '34'."},
+{k:'in',q:'Complete para guardar a idade como número inteiro.',c:"idade = ___(input('Idade: '))",a:['int'],e:'int() converte o texto digitado em número inteiro.'},
+{k:'mc',q:'O que aparece na tela?',c:"print(type(True))",o:["<class 'bool'>","<class 'str'>","True","<class 'int'>"],a:0,e:'True e False são do tipo bool.'},
+{k:'mc',q:'O que aparece na tela?',c:"print('{} + {} = {}'.format(2, 3, 2 + 3))",o:['2 + 3 = 5','{} + {} = {}','2 + 3 = 2 + 3','5'],a:0,e:'Cada {} recebe um valor do format, na ordem.'},
+{k:'mc',q:'O que aparece na tela?',c:"a = 'Python3'\nprint(a.isalnum())",o:['True','False'],a:0,e:'isalnum() é True quando só há letras e números, sem espaços ou símbolos.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"print(float('3.5') + 1)",a:['4.5'],e:'float() transforma o texto em 3.5; somando 1 dá 4.5.'},
+{k:'mc',q:'Por que este código dá erro?',c:"n = input('Número: ')\nprint(n + 1)",o:['n é str, e não dá para somar str com int','Faltou ponto e vírgula','print não aceita contas','input precisa de dois parênteses'],a:0,tx:1,e:'Converta antes: n = int(input(...)).'},
+{k:'ord',q:'Monte a linha que mostra a soma usando format.',a:['print(',"'Soma: {}'",'.format(','s',')',')'],x:['input('],e:"print('Soma: {}'.format(s))"}],
+proj:'Leia algo pelo teclado e mostre o tipo primitivo e todas as informações possíveis: é numérico? é alfabético? é alfanumérico? está em maiúsculas? só tem espaços?'},
+
+{id:'ops',aula:'07',t:'Operadores aritméticos',why:'+ - * /, //, % e ** (o % do par e ímpar)',p:'alta',min:7,
+teo:[
+{t:'Os 7 operadores',p:"`+` soma, `-` subtração, `*` multiplicação, `/` divisão (sempre dá float), `//` divisão inteira, `%` resto da divisão e `**` potência.",c:"print(7 + 2)    # 9\nprint(7 / 2)    # 3.5\nprint(7 // 2)   # 3\nprint(7 % 2)    # 1\nprint(2 ** 3)   # 8"},
+{t:'Ordem de precedência',p:"Primeiro `()`, depois `**`, depois `*` `/` `//` `%` (da esquerda para a direita) e por último `+` e `-`.",c:"print(5 + 3 * 2)      # 11\nprint((5 + 3) * 2)    # 16\nprint(3 * 5 + 4 ** 2) # 31"},
+{t:'O % do par e ímpar',p:"Se o resto da divisão por 2 é 0, o número é **par**; se é 1, é **ímpar**. Você vai usar isso o tempo todo, inclusive no Weird / Not Weird.",c:"n = 8\nprint(n % 2)        # 0 -> par\nprint(n % 2 == 0)   # True"},
+{t:'Raiz, casas decimais e print',p:"Raiz quadrada é potência de 1/2. `{:.2f}` limita a 2 casas. Também dá para alinhar: `{:>20}`, `{:<20}`, `{:^20}` e `{:=^20}`. No print, `end=' '` evita pular linha e `\\n` pula linha.",c:"print(81 ** (1/2))             # 9.0\nprint('{:.2f}'.format(10 / 3)) # 3.33\nprint('Olá', end=' ')\nprint('Mundo')                 # Olá Mundo"}],
+ex:[
+{k:'mc',q:'Qual o resultado?',c:'print(7 // 2)',o:['3','3.5','1','4'],a:0,e:'// é divisão inteira: descarta a parte decimal.'},
+{k:'mc',q:'Qual o resultado?',c:'print(7 % 2)',o:['1','3','3.5','0'],a:0,e:'7 dividido por 2 dá 3 e sobra 1. O % devolve a sobra.'},
+{k:'mc',q:'Qual o resultado?',c:'print(5 / 2)',o:['2.5','2','1','2.0'],a:0,e:'/ é a divisão comum e sempre devolve float.'},
+{k:'mc',q:'Qual o resultado?',c:'print(2 ** 5)',o:['32','10','25','7'],a:0,e:'2 × 2 × 2 × 2 × 2 = 32.'},
+{k:'mc',q:'Qual o resultado?',c:'print(5 + 3 * 2)',o:['11','16','13','30'],a:0,e:'A multiplicação vem antes: 3 * 2 = 6, depois 5 + 6.'},
+{k:'mc',q:'Qual o resultado?',c:'print((5 + 3) * 2)',o:['16','11','13','10'],a:0,e:'Parênteses primeiro: 8 * 2.'},
+{k:'in',q:'Complete para testar se n é par.',c:"if n ___ 2 == 0:\n    print('PAR')",a:['%'],e:'O resto da divisão por 2 é 0 nos pares.'},
+{k:'mc',q:'Qual o resultado?',c:'print(3 * 5 + 4 ** 2)',o:['31','76','361','23'],a:0,e:'4 ** 2 = 16 primeiro, depois 3 * 5 = 15, e 15 + 16 = 31.'},
+{k:'in',q:'Digite o que aparece na tela.',c:'print(10 % 3)',a:['1'],e:'10 dividido por 3 dá 3 e sobra 1.'},
+{k:'mc',q:'O que aparece na tela?',c:"print('{:.2f}'.format(10 / 3))",o:['3.33','3.333333','3','3.34'],a:0,e:':.2f mostra o float com 2 casas decimais.'},
+{k:'mc',q:'O que aparece na tela?',c:'print(81 ** (1/2))',o:['9.0','40.5','6561','81'],a:0,e:'Potência de 1/2 é raiz quadrada. Como 1/2 é float, o resultado é 9.0.'},
+{k:'mc',q:'Como fica a saída?',c:"print('Olá', end=' ')\nprint('Mundo')",o:['Olá Mundo, na mesma linha','Olá e Mundo em linhas separadas','Olá end Mundo','Dá erro'],a:0,tx:1,e:"end=' ' troca a quebra de linha por um espaço."},
+{k:'ord',q:'Monte a linha que mostra True quando n é par.',a:['print(','n','%','2','==','0',')'],x:['//','='],e:'print(n % 2 == 0)'}],
+proj:'Leia um número inteiro e mostre o dobro, o triplo e a raiz quadrada com 2 casas decimais. Depois mostre se ele é par usando o %.'},
+
+{id:'texto',aula:'09',t:'Manipulando texto',why:'strings: posição, fatias, len, split, join, upper',p:'alta',min:9,
+teo:[
+{t:'Cada letra tem uma posição',p:"Uma string é uma cadeia de caracteres e a contagem começa no **0**. Espaços também ocupam posição. O exemplo da aula:",c:FRASE+"#        C=0 ... V=9 ... P=15 ... n=20\nprint(frase[9])   # V"},
+{t:'Fatiamento',p:"`frase[início:fim:passo]` pega do início até **antes** do fim. Sem início, começa do 0; sem fim, vai até o final.",c:"frase[9:13]    # 'Víde'\nfrase[9:21]    # 'Vídeo Python'\nfrase[9:21:2]  # 'VdoPto'\nfrase[:5]      # 'Curso'\nfrase[15:]     # 'Python'\nfrase[9::3]    # 'VePh'"},
+{t:'Análise',p:"`len()` conta os caracteres, `count()` conta ocorrências, `find()` devolve a posição (ou -1 se não achar) e `in` testa se existe.",c:"len(frase)              # 21\nfrase.count('o')        # 3\nfrase.find('deo')       # 11\nfrase.find('Android')   # -1\n'Curso' in frase        # True"},
+{t:'Transformação',p:"`replace`, `upper`, `lower`, `capitalize`, `title` e `strip` (tira espaços das pontas; também há `rstrip` e `lstrip`). Strings são **imutáveis**: o método devolve uma string nova, e a variável só muda se você atribuir de novo.",c:"frase.replace('Python', 'Android')  # 'Curso em Vídeo Android'\nfrase.upper()        # 'CURSO EM VÍDEO PYTHON'\nfrase.lower()        # 'curso em vídeo python'\nfrase.capitalize()   # 'Curso em vídeo python'\nfrase.title()        # 'Curso Em Vídeo Python'\n'   oi   '.strip()   # 'oi'"},
+{t:'Divisão e junção',p:"`split()` quebra nos espaços e devolve uma **lista**. `join()` faz o contrário: junta os itens usando um separador.",c:"dividido = frase.split()\n# ['Curso', 'em', 'Vídeo', 'Python']\nprint(dividido[2][3])       # e\nprint('-'.join(dividido))   # Curso-em-Vídeo-Python"}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:FRASE+'print(frase[0])',o:['C','u','Curso','Erro'],a:0,e:'A primeira posição é a 0.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+'print(frase[9:13])',o:['Víde','Vídeo','Vídeo P','ídeo'],a:0,e:'Vai da 9 até a 12. A posição 13 (o "o") fica de fora.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+'print(frase[:5])',o:['Curso','Curso ','urso','Curs'],a:0,e:'Sem início começa no 0 e para antes da posição 5.'},
+{k:'in',q:'Digite o que aparece na tela.',c:FRASE+'print(frase[15:])',a:['Python'],e:'Da posição 15 até o final.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+'print(len(frase))',o:['21','20','4','22'],a:0,e:'São 21 caracteres contando os espaços.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+"print(frase.find('Android'))",o:['-1','0','False','Erro'],a:0,e:'find devolve -1 quando não encontra.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+'print(frase.split())',o:["['Curso', 'em', 'Vídeo', 'Python']","Curso em Vídeo Python","['Curso em Vídeo Python']","('Curso', 'em', 'Vídeo', 'Python')"],a:0,e:'split() devolve uma lista com as palavras.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"print('-'.join(['a', 'b', 'c']))",a:['a-b-c'],e:'O separador vai entre os itens.'},
+{k:'mc',q:'O que aparece na tela?',c:"nome = 'ana'\nnome.upper()\nprint(nome)",o:['ana','ANA','Ana','Erro'],a:0,e:'upper() devolve uma nova string. Como não fizemos nome = nome.upper(), nome continua igual.'},
+{k:'mc',q:'O que aparece na tela?',c:"print('banana'.count('a'))",o:['3','2','1','6'],a:0,e:'b-a-n-a-n-a: três letras a.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+'dividido = frase.split()\nprint(dividido[2][3])',o:['e','V','d','í'],a:0,e:"dividido[2] é 'Vídeo'; a posição 3 de 'Vídeo' é 'e'."},
+{k:'mc',q:'O que aparece na tela?',c:"print('   oi   '.strip())",o:["oi","   oi","oi   ","   oi   "],a:0,e:'strip() remove os espaços das duas pontas.'},
+{k:'ord',q:'Monte a linha que mostra a frase toda em maiúsculas.',a:['print(','frase','.upper()',')'],x:['.lower()','.title()'],e:'print(frase.upper())'}],
+proj:'Leia o nome completo de uma pessoa e mostre: tudo em maiúsculas, tudo em minúsculas, quantas letras tem sem contar os espaços e quantas letras tem o primeiro nome.'},
+
+{id:'cond1',aula:'10',t:'Condições (Parte 1)',why:'if e else',p:'duvida',min:6,
+teo:[
+{t:'if e else',p:"O `if` testa uma condição. Se for True, executa o bloco de baixo; se não, executa o bloco do `else`. A linha termina com `:` e o bloco é **indentado** com 4 espaços.",c:"tempo = int(input('Quantos anos tem seu carro? '))\nif tempo <= 3:\n    print('Carro novo')\nelse:\n    print('Carro velho')\nprint('--FIM--')"},
+{t:'Comparações',p:"`==` igual, `!=` diferente, `>`, `<`, `>=` e `<=`. Atenção: `=` **atribui** um valor, `==` **compara**.",c:"nota = 7\nprint(nota >= 6)   # True\nprint(nota == 10)  # False"},
+{t:'Condição simplificada',p:"Quando o if/else é curto, a aula mostra que cabe em uma linha só:",c:"print('Carro novo' if tempo <= 3 else 'Carro velho')"}],
+ex:[
+{k:'mc',q:'Se tempo for 2, o que aparece?',c:"if tempo <= 3:\n    print('Carro novo')\nelse:\n    print('Carro velho')\nprint('--FIM--')",o:['Carro novo e depois --FIM--','Carro velho e depois --FIM--','Só Carro novo','Só --FIM--'],a:0,tx:1,e:'2 <= 3 é True, então roda o bloco do if. O --FIM-- está fora do if e sempre roda.'},
+{k:'mc',q:'E se tempo for 5?',c:"if tempo <= 3:\n    print('Carro novo')\nelse:\n    print('Carro velho')\nprint('--FIM--')",o:['Carro velho e depois --FIM--','Carro novo e depois --FIM--','Só Carro velho','Nada'],a:0,tx:1,e:'5 <= 3 é False, então vai para o else.'},
+{k:'in',q:'Qual símbolo fecha a linha do if?',c:"if nota >= 6___\n    print('Aprovado')",a:[':'],e:'Toda linha de if, else, for, while e def termina com dois-pontos.'},
+{k:'mc',q:'Qual opção compara se x é igual a 10?',o:['x == 10','x = 10','x === 10','x := 10'],a:0,e:'== compara; = guarda um valor na variável.'},
+{k:'mc',q:'O que está errado?',c:"if n > 0:\nprint('positivo')",o:['O print precisa estar indentado','Falta else','Falta parênteses no if','Nada, está certo'],a:0,tx:1,e:'O bloco do if precisa de recuo (4 espaços). Sem isso dá IndentationError.'},
+{k:'mc',q:'O que aparece na tela?',c:"n = 4\nprint('PAR' if n % 2 == 0 else 'ÍMPAR')",o:['PAR','ÍMPAR','True','0'],a:0,e:'4 % 2 é 0, então a condição é True.'},
+{k:'mc',q:'O que aparece na tela?',c:'print(5 != 5)',o:['False','True','5','Erro'],a:0,e:'!= significa diferente. 5 não é diferente de 5.'},
+{k:'mc',q:'O que aparece na tela?',c:"n1 = 8\nn2 = 5\nmedia = (n1 + n2) / 2\nif media >= 6:\n    print('Aprovado')\nelse:\n    print('Reprovado')",o:['Aprovado','Reprovado','6.5','Aprovado e Reprovado'],a:0,e:'(8 + 5) / 2 = 6.5, que é maior ou igual a 6.'},
+{k:'ord',q:'Monte a condição simplificada.',a:['print(',"'Aprovado'",'if','media >= 6','else',"'Reprovado'",')'],x:['elif'],e:"print('Aprovado' if media >= 6 else 'Reprovado')"}],
+proj:'Leia duas notas, calcule a média e mostre "Aprovado" se for 6 ou mais, senão "Reprovado". Depois reescreva usando a condição simplificada.'},
+
+{id:'cond2',aula:'12',t:'Condições aninhadas',why:'if, elif e else (como no Weird / Not Weird)',p:'alta',min:8,
+teo:[
+{t:'elif: mais de dois caminhos',p:"`elif` quer dizer \"senão, se\". O Python testa de cima para baixo e executa **só o primeiro bloco verdadeiro**. O `else` pega o que sobrou.",c:"nome = input('Qual é seu nome? ')\nif nome == 'Gustavo':\n    print('Que nome bonito!')\nelif nome == 'Pedro' or nome == 'Maria':\n    print('Seu nome é bem popular no Brasil.')\nelse:\n    print('Seu nome é bem normal.')\nprint('Tenha um bom dia, {}!'.format(nome))"},
+{t:'Weird / Not Weird',p:"O desafio clássico: n ímpar é \"Weird\". Par de 2 a 5, \"Not Weird\". Par de 6 a 20, \"Weird\". Par maior que 20, \"Not Weird\". O Python aceita comparação encadeada, como `2 <= n <= 5`.",c:WEIRD},
+{t:'if dentro de if',p:"Também dá para colocar um if dentro de outro. Cada nível ganha mais 4 espaços de recuo.",c:"if n % 2 == 0:\n    if n > 20:\n        print('Par grande')\n    else:\n        print('Par pequeno')\nelse:\n    print('Ímpar')"}],
+ex:[
+{k:'mc',q:'Com n = 3, o que aparece?',c:WEIRD,o:['Weird','Not Weird'],a:0,e:'3 é ímpar: 3 % 2 == 1.'},
+{k:'mc',q:'Com n = 4, o que aparece?',c:WEIRD,o:['Not Weird','Weird'],a:0,e:'4 é par e está entre 2 e 5.'},
+{k:'mc',q:'Com n = 18, o que aparece?',c:WEIRD,o:['Weird','Not Weird'],a:0,e:'18 é par e está entre 6 e 20.'},
+{k:'mc',q:'Com n = 24, o que aparece?',c:WEIRD,o:['Not Weird','Weird'],a:0,e:'24 é par e maior que 20: cai no else.'},
+{k:'in',q:'Complete com a palavra que significa "senão, se".',c:"if n > 0:\n    print('positivo')\n___ n < 0:\n    print('negativo')\nelse:\n    print('zero')",a:['elif'],e:'elif testa outra condição quando a anterior foi False.'},
+{k:'mc',q:'Com n = 15, o que aparece?',c:"if n > 10:\n    print('A')\nelif n > 5:\n    print('B')\nelse:\n    print('C')",o:['Só A','A e B','A, B e C','Só B'],a:0,e:'15 > 5 também é True, mas o Python para no primeiro bloco verdadeiro.'},
+{k:'mc',q:'Com n = 8, o que aparece?',c:"if n % 2 == 0:\n    if n > 20:\n        print('Par grande')\n    else:\n        print('Par pequeno')\nelse:\n    print('Ímpar')",o:['Par pequeno','Par grande','Ímpar','Nada'],a:0,e:'8 é par, então entra no primeiro if. Como 8 não é maior que 20, cai no else de dentro.'},
+{k:'mc',q:'Com v = 95, o que aparece?',c:"v = 95\nif v > 80:\n    multa = (v - 80) * 7\n    print('Multa de R${}'.format(multa))\nelse:\n    print('Boa viagem!')",o:['Multa de R$105','Multa de R$15','Boa viagem!','Multa de R$665'],a:0,e:'(95 - 80) * 7 = 15 * 7 = 105.'},
+{k:'ord',ln:1,q:'Coloque as linhas na ordem certa.',a:['if n % 2 == 1:',"    print('Weird')",'elif n > 20:',"    print('Not Weird')",'else:',"    print('Depende')"],e:'if primeiro, depois elif, e o else sempre por último.'}],
+proj:'Leia um inteiro n e resolva o Weird / Not Weird. Teste com 3, 4, 18 e 24 e confira se bate com a regra.'}
+]},
+
+{id:'m2',n:'Mundo 2',t:'Repetição',c:'#e8590c',cd:'#a63d05',d:'Fazer o computador repetir por você.',L:[
+{id:'for',aula:'13',t:'Estrutura de repetição for',why:'for e range',p:'alta',min:7,
+teo:[
+{t:'Repetir um número conhecido de vezes',p:"O `for` percorre uma sequência. `range(início, fim)` gera números do início até **antes** do fim.",c:"for c in range(1, 6):\n    print(c)\nprint('FIM')\n# 1 2 3 4 5 FIM"},
+{t:'range com passo',p:"O terceiro valor é o **passo**. Passo negativo conta de trás para frente. `range(5)` é o mesmo que `range(0, 5)`.",c:"for c in range(0, 11, 2):   # 0 2 4 6 8 10\n    print(c, end=' ')\nfor c in range(6, 0, -1):   # 6 5 4 3 2 1\n    print(c, end=' ')"},
+{t:'Acumulando valores',p:"Uma variável começa em 0 antes do laço e vai somando a cada volta. O `for` também percorre as letras de uma string.",c:"s = 0\nfor c in range(0, 4):\n    n = int(input('Digite um valor: '))\n    s += n\nprint('O somatório de todos os valores foi {}'.format(s))"}],
+ex:[
+{k:'mc',q:'Quantos números são mostrados?',c:'for c in range(1, 6):\n    print(c)',o:['5','6','4','1'],a:0,e:'1, 2, 3, 4 e 5. O 6 fica de fora.'},
+{k:'mc',q:'O que aparece na tela?',c:'print(list(range(0, 10, 3)))',o:['[0, 3, 6, 9]','[0, 3, 6, 9, 12]','[3, 6, 9]','[0, 3, 6]'],a:0,e:'Começa em 0 e pula de 3 em 3 enquanto for menor que 10.'},
+{k:'mc',q:'O que aparece na tela?',c:"for c in range(5, 0, -1):\n    print(c, end=' ')",o:['5 4 3 2 1','5 4 3 2 1 0','4 3 2 1 0','1 2 3 4 5'],a:0,e:'Passo -1 conta para trás e para antes do 0.'},
+{k:'in',q:'Complete a palavra que falta.',c:"for c ___ range(5):\n    print(c)",a:['in'],e:'for variável in sequência:'},
+{k:'mc',q:'O que aparece na tela?',c:'s = 0\nfor c in range(1, 4):\n    s += c\nprint(s)',o:['6','3','4','10'],a:0,e:'1 + 2 + 3 = 6.'},
+{k:'mc',q:'Quantas vezes aparece "Oi"?',c:"for c in range(3):\n    print('Oi')",o:['3','2','4','0'],a:0,e:'range(3) gera 0, 1 e 2: três voltas.'},
+{k:'mc',q:'O que aparece na tela?',c:"for letra in 'abc':\n    print(letra.upper(), end='')",o:['ABC','abc','A B C','Erro'],a:0,e:'O for percorre cada letra; end vazio deixa tudo junto.'},
+{k:'mc',q:'O que aparece na tela?',c:'cont = 0\nfor n in range(1, 11):\n    if n % 2 == 0:\n        cont += 1\nprint(cont)',o:['5','10','6','4'],a:0,e:'Os pares de 1 a 10 são 2, 4, 6, 8 e 10.'},
+{k:'ord',q:'Monte o for que passa pelos pares de 2 a 10.',a:['for','c','in','range(2, 11, 2)',':'],x:['range(2, 10, 2)','while'],e:'for c in range(2, 11, 2):  o fim é 11 para incluir o 10.'}],
+proj:'Mostre uma contagem regressiva de 10 até 0 usando range com passo negativo. Depois, some todos os números ímpares que são múltiplos de 3 entre 1 e 500.'},
+
+{id:'while',aula:'14',t:'Estrutura de repetição while',why:'while',p:'media',min:6,
+teo:[
+{t:'Repetir enquanto for verdade',p:"O `while` repete **enquanto** a condição for True. Use quando você não sabe quantas vezes vai repetir.",c:"c = 1\nwhile c < 10:\n    print(c)\n    c += 1\nprint('FIM')"},
+{t:'Cuidado com o laço infinito',p:"Se nada dentro do laço muda a condição, ele nunca para. No exemplo acima, sem o `c += 1` o programa mostraria 1 para sempre."},
+{t:'Repetir até a pessoa decidir',p:"Um padrão da aula: uma resposta controla o laço. Outro é o **flag**, um valor de parada combinado (como 0 ou 999).",c:"r = 'S'\nwhile r == 'S':\n    n = int(input('Digite um valor: '))\n    r = input('Quer continuar? [S/N] ').upper()\nprint('FIM')"}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:"c = 1\nwhile c < 4:\n    print(c, end=' ')\n    c += 1",o:['1 2 3','1 2 3 4','0 1 2 3','1'],a:0,e:'Quando c chega a 4, a condição c < 4 fica False.'},
+{k:'mc',q:'O que acontece aqui?',c:"c = 1\nwhile c < 4:\n    print(c)",o:['Laço infinito: mostra 1 para sempre','Mostra 1 2 3','Erro de sintaxe','Não mostra nada'],a:0,tx:1,e:'c nunca muda, então c < 4 é sempre True.'},
+{k:'mc',q:'Para ler números até a pessoa digitar 0, o melhor é…',o:['while, porque não sei quantas vezes vou repetir','for, porque sempre é mais rápido','if, porque é uma condição','range, sozinho'],a:0,tx:1,e:'for é para quantidade conhecida; while é para "até acontecer algo".'},
+{k:'mc',q:'O que aparece na tela?',c:'c = 10\nwhile c > 0:\n    c -= 3\nprint(c)',o:['-2','1','0','-3'],a:0,e:'10 → 7 → 4 → 1 → -2. Com -2 a condição fica False.'},
+{k:'in',q:'Complete para o laço contar de 1 a 5.',c:'c = 1\nwhile c <= 5:\n    print(c)\n    c ___ 1',a:['+='],e:'c += 1 é o mesmo que c = c + 1.'},
+{k:'mc',q:'O que aparece na tela?',c:'n = 0\nwhile n < 10:\n    n += 4\nprint(n)',o:['12','8','10','4'],a:0,e:'0 → 4 → 8 → 12. 12 já não é menor que 10.'},
+{k:'mc',q:'Quantas vezes aparece "Oi"?',c:"c = 0\nwhile c < 3:\n    print('Oi')\n    c += 1",o:['3','2','4','Infinitas'],a:0,e:'c vale 0, 1 e 2 dentro do laço.'},
+{k:'ord',ln:1,q:'Coloque as linhas na ordem para mostrar 1, 2 e 3.',a:['c = 1','while c <= 3:','    print(c)','    c += 1'],e:'Primeiro cria a variável, depois o while, e dentro dele mostra e incrementa.'}],
+proj:'Peça números até a pessoa digitar 0 (o flag). No final, mostre quantos números foram digitados e a soma deles, sem contar o 0.'},
+
+{id:'break',aula:'15',t:'Interrompendo repetições while',why:'while True e break',p:'baixa',min:5,
+teo:[
+{t:'while True + break',p:"`while True` cria um laço que só termina quando encontra um `break`. Isso evita repetir o input antes e dentro do laço.",c:"s = 0\nwhile True:\n    n = int(input('Digite um número (999 para parar): '))\n    if n == 999:\n        break\n    s += n\nprint('A soma vale {}'.format(s))"},
+{t:'f-strings',p:"Nesta aula o Guanabara apresenta as **f-strings**: coloque `f` antes das aspas e escreva a variável direto entre `{}`. Formatação também funciona.",c:"nome = 'José'\nidade = 33\nsalario = 987.3\nprint(f'O {nome} tem {idade} anos e ganha R${salario:.2f}')\n# O José tem 33 anos e ganha R$987.30"}],
+ex:[
+{k:'mc',q:'O que o break faz?',o:['Sai do laço na hora','Pula só uma volta','Para o programa inteiro','Reinicia o laço'],a:0,tx:1,e:'O break encerra o laço e o programa segue na linha depois dele.'},
+{k:'mc',q:'O que aparece na tela?',c:'c = 0\nwhile True:\n    c += 1\n    if c == 3:\n        break\nprint(c)',o:['3','2','4','Laço infinito'],a:0,e:'Quando c chega a 3, o break sai do laço.'},
+{k:'mc',q:'A pessoa digita 5, depois 10, depois 999. O que aparece?',c:"s = 0\nwhile True:\n    n = int(input())\n    if n == 999:\n        break\n    s += n\nprint(s)",o:['15','1014','999','5'],a:0,e:'O break vem antes do s += n, então o 999 não entra na soma.'},
+{k:'mc',q:'O que aparece na tela?',c:"nome = 'Ana'\nprint(f'Olá, {nome}!')",o:['Olá, Ana!','Olá, {nome}!','f Olá, Ana!','Olá, nome!'],a:0,e:'O f antes das aspas troca {nome} pelo valor.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"print(f'{3.14159:.2f}')",a:['3.14'],e:':.2f mostra 2 casas decimais.'},
+{k:'mc',q:'O que aparece na tela?',c:"for c in range(10):\n    if c == 4:\n        break\n    print(c, end=' ')",o:['0 1 2 3','0 1 2 3 4','4','0 1 2 3 5 6 7 8 9'],a:0,e:'O break também funciona no for.'},
+{k:'mc',q:'O que aparece na tela?',c:"x = 7\nprint(f'{x} ao quadrado é {x ** 2}')",o:['7 ao quadrado é 49','7 ao quadrado é 14','x ao quadrado é x ** 2','Erro'],a:0,e:'Dentro das chaves pode ir uma conta.'},
+{k:'ord',ln:1,q:'Coloque as linhas na ordem.',a:['while True:',"    n = int(input('Número: '))",'    if n == 0:','        break',"print('Acabou')"],e:'O break fica dentro do if, que fica dentro do while.'}],
+proj:'Com while True, leia vários números e pare quando digitar 999 (sem somar o 999). Mostre com f-string quantos números foram digitados e a soma.'}
+]},
+
+{id:'m3',n:'Mundo 3',t:'Estruturas e funções',c:'#0c8599',cd:'#075f6e',d:'Listas, dicionários (o "hash") e funções.',L:[
+{id:'lista1',aula:'17',t:'Listas (Parte 1)',why:'criar lista, índice, append, sort, percorrer',p:'alta',min:9,
+teo:[
+{t:'Listas podem mudar',p:"Listas usam `[]` e, diferente das tuplas, podem ser alteradas. O índice começa no 0 e `-1` é o último.",c:"lanche = ['Hambúrguer', 'Suco', 'Pizza', 'Pudim']\nlanche[3] = 'Picolé'\nprint(lanche)   # ['Hambúrguer', 'Suco', 'Pizza', 'Picolé']"},
+{t:'Adicionar e remover',p:"`append` põe no final e `insert` numa posição. Para remover: `del lista[i]`, `lista.pop(i)` (sem índice tira o último) ou `lista.remove(valor)`. Teste com `in` antes de remover para não dar erro.",c:"lanche.append('Cookie')\nlanche.insert(0, 'Cachorro quente')\ndel lanche[3]\nlanche.pop()\nif 'Pizza' in lanche:\n    lanche.remove('Pizza')"},
+{t:'Criar, ordenar e medir',p:"`list(range())` cria listas de números. `sort()` ordena a própria lista e `sort(reverse=True)` ordena ao contrário. `len()` dá o tamanho.",c:"valores = list(range(4, 11))   # [4, 5, 6, 7, 8, 9, 10]\nnum = [2, 5, 9, 1]\nnum.sort()                     # [1, 2, 5, 9]\nnum.sort(reverse=True)         # [9, 5, 2, 1]\nprint(len(num))                # 4"},
+{t:'Percorrer com enumerate',p:"`enumerate` entrega a posição e o valor ao mesmo tempo.",c:"for pos, v in enumerate(num):\n    print(f'Na posição {pos} encontrei o valor {v}')"},
+{t:'Cópia ou ligação?',p:"`b = a` **não copia**: as duas variáveis passam a apontar para a mesma lista. Para copiar de verdade, use `b = a[:]`.",c:"a = [2, 3, 4, 7]\nb = a        # ligação\nb[2] = 8\nprint(a)     # [2, 3, 8, 7]\nc = a[:]     # cópia\nc[0] = 0\nprint(a)     # [2, 3, 8, 7]"}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:"lanche = ['Hambúrguer', 'Suco', 'Pizza', 'Pudim']\nprint(lanche[1])",o:['Suco','Hambúrguer','Pizza','Erro'],a:0,e:'O índice 0 é o primeiro; o 1 é o segundo.'},
+{k:'mc',q:'O que aparece na tela?',c:"lanche = ['Hambúrguer', 'Suco', 'Pizza', 'Pudim']\nprint(lanche[-1])",o:['Pudim','Hambúrguer','Erro','Pizza'],a:0,e:'-1 é sempre o último item.'},
+{k:'in',q:'Complete para adicionar no final da lista.',c:"lanche.___('Cookie')",a:['append'],e:'append adiciona no final.'},
+{k:'mc',q:'O que aparece na tela?',c:'num = [5, 9, 4]\nnum.sort()\nprint(num)',o:['[4, 5, 9]','[9, 5, 4]','[5, 9, 4]','None'],a:0,e:'sort() ordena do menor para o maior.'},
+{k:'mc',q:'O que aparece na tela?',c:'num = [5, 9, 4]\nnum.pop()\nprint(num)',o:['[5, 9]','[9, 4]','[5, 4]','[5, 9, 4]'],a:0,e:'pop() sem índice remove o último.'},
+{k:'mc',q:'O que aparece na tela?',c:'print(list(range(4, 8)))',o:['[4, 5, 6, 7]','[4, 5, 6, 7, 8]','[5, 6, 7, 8]','[4, 8]'],a:0,e:'Do 4 até antes do 8.'},
+{k:'mc',q:'O que aparece na tela?',c:'a = [2, 3, 4, 7]\nb = a\nb[2] = 8\nprint(a)',o:['[2, 3, 8, 7]','[2, 3, 4, 7]','[8, 3, 4, 7]','Erro'],a:0,e:'b = a liga as duas variáveis à mesma lista. Para copiar, use a[:].'},
+{k:'mc',q:'O que aparece na tela?',c:"lanche = ['Suco', 'Pizza']\nlanche.insert(0, 'Bolo')\nprint(lanche)",o:["['Bolo', 'Suco', 'Pizza']","['Suco', 'Pizza', 'Bolo']","['Bolo', 'Pizza']","['Suco', 'Bolo', 'Pizza']"],a:0,e:'insert(0, ...) coloca na primeira posição e empurra o resto.'},
+{k:'mc',q:'Qual é a primeira linha mostrada?',c:"for i, v in enumerate(['a', 'b']):\n    print(i, v)",o:['0 a','1 a','a 0','0 b'],a:0,e:'enumerate começa a contar do 0 e entrega (posição, valor).'},
+{k:'in',q:'Digite o que aparece na tela.',c:'print(len([4, 8, 15, 16, 23, 42]))',a:['6'],e:'São 6 itens.'},
+{k:'ord',q:'Monte a linha que remove "Pizza" pelo valor.',a:['lanche','.remove(',"'Pizza'",')'],x:['.pop(','del'],e:"lanche.remove('Pizza')"}],
+proj:'Leia 5 valores e guarde numa lista. Mostre o maior e o menor valor e em quais posições eles aparecem (use enumerate).'},
+
+{id:'lista2',aula:'18',t:'Listas (Parte 2)',why:'listas dentro de listas',p:'media',min:6,
+teo:[
+{t:'Lista dentro de lista',p:"Cada item pode ser outra lista. O primeiro índice escolhe a lista de dentro; o segundo, o item dela.",c:"pessoas = [['Pedro', 25], ['Maria', 19], ['João', 32]]\nprint(pessoas[0][0])   # Pedro\nprint(pessoas[1][1])   # 19\nprint(pessoas[2])      # ['João', 32]"},
+{t:'Percorrendo',p:"No for, cada volta entrega uma lista de dentro inteira.",c:"for p in pessoas:\n    print(f'{p[0]} tem {p[1]} anos de idade.')"},
+{t:'Montando com append e cópia',p:"Padrão da aula: preencher uma lista temporária, guardar uma **cópia** dela na principal e limpar a temporária. Sem o `[:]`, o `clear()` apagaria também o que foi guardado.",c:"galera = []\ndado = []\nfor c in range(3):\n    dado.append(input('Nome: '))\n    dado.append(int(input('Idade: ')))\n    galera.append(dado[:])\n    dado.clear()"},
+{t:'Matriz',p:"Uma matriz 3x3 é uma lista com 3 linhas, cada uma com 3 valores.",c:"matriz = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]\nmatriz[1][2] = 5    # linha 1, coluna 2"}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:"pessoas = [['Pedro', 25], ['Maria', 19], ['João', 32]]\nprint(pessoas[1][0])",o:['Maria','19','Pedro',"['Maria', 19]"],a:0,e:'pessoas[1] é a segunda pessoa; [0] é o nome dela.'},
+{k:'mc',q:'O que aparece na tela?',c:"pessoas = [['Pedro', 25], ['Maria', 19], ['João', 32]]\nprint(pessoas[2][1])",o:['32','João','19','Erro'],a:0,e:'Terceira pessoa, segundo dado.'},
+{k:'mc',q:'O que aparece na tela?',c:"pessoas = [['Pedro', 25], ['Maria', 19], ['João', 32]]\nprint(len(pessoas))",o:['3','6','2','1'],a:0,e:'len conta as listas de dentro, não os itens delas.'},
+{k:'mc',q:'O que aparece na tela?',c:'m = [[1, 2], [3, 4]]\nprint(m[1][0])',o:['3','2','1','4'],a:0,e:'Linha 1 é [3, 4]; a posição 0 dela é 3.'},
+{k:'mc',q:'Por que a aula usa galera.append(dado[:]) em vez de galera.append(dado)?',o:['Para guardar uma cópia; senão o clear() apagaria o que foi guardado','Porque append só aceita fatias','Para ordenar a lista','Não faz diferença'],a:0,tx:1,e:'Sem a cópia, galera guardaria a mesma lista que depois é limpa.'},
+{k:'in',q:'Complete para somar as idades.',c:"total = 0\nfor p in pessoas:\n    total += p[___]",a:['1'],e:'A idade fica na posição 1 de cada pessoa.'},
+{k:'mc',q:'O que aparece na tela?',c:"pessoas = [['Pedro', 25], ['Maria', 19]]\nfor p in pessoas:\n    if p[1] >= 21:\n        print(p[0])",o:['Pedro','Maria','Pedro e Maria','Nada'],a:0,e:'Só Pedro tem 21 anos ou mais.'},
+{k:'mc',q:'O que aparece na tela?',c:'m = [[1, 2, 3], [4, 5, 6]]\nprint(m[0][-1])',o:['3','6','1','4'],a:0,e:'Primeira linha, último item.'},
+{k:'mc',q:'O que aparece na tela?',c:"dados = []\ndados.append(['Ana', 7])\nprint(dados)",o:["[['Ana', 7]]","['Ana', 7]","[Ana, 7]","(['Ana', 7])"],a:0,e:'A lista principal agora tem uma lista dentro.'}],
+proj:'Cadastre várias pessoas com nome e peso numa lista de listas. No final, mostre quantas pessoas foram cadastradas, o maior e o menor peso e quem tem esses pesos.'},
+
+{id:'dict',aula:'19',t:'Dicionários',why:'chave e valor: a base do "hash"',p:'alta',min:9,
+teo:[
+{t:'Chave e valor',p:"Dicionários usam `{}`. Em vez de posição, cada valor tem uma **chave** com nome. Por dentro eles são uma tabela **hash**: o Python acha o valor direto pela chave, sem percorrer tudo, e as chaves não se repetem.",c:"dados = {'nome': 'Pedro', 'idade': 25}\nprint(dados['nome'])    # Pedro\nprint(dados['idade'])   # 25"},
+{t:'Adicionar, mudar, apagar',p:"Atribuir numa chave nova adiciona; numa chave que já existe, substitui. `del` apaga.",c:"dados['sexo'] = 'M'    # adiciona\ndados['idade'] = 26    # substitui\ndel dados['sexo']      # apaga"},
+{t:'keys, values e items',p:"`keys()` dá as chaves, `values()` os valores e `items()` os pares. O mais usado é o `items()` no for.",c:"filme = {'titulo': 'Star Wars', 'ano': 1977, 'diretor': 'George Lucas'}\nfor k, v in filme.items():\n    print(f'O {k} é {v}')"},
+{t:'Lista de dicionários',p:"Juntando listas e dicionários você monta algo parecido com uma tabela. Assim como nas listas, guarde uma **cópia** com `.copy()`.",c:"brasil = []\nestado = {}\nfor c in range(3):\n    estado['uf'] = input('Unidade federativa: ')\n    estado['sigla'] = input('Sigla do estado: ')\n    brasil.append(estado.copy())\nfor e in brasil:\n    print(e['sigla'])"},
+{t:'Extra: contando com dicionário',p:"Isto vai além da aula, mas é o uso de hash mais cobrado em entrevista: contar ocorrências. `get(chave, padrão)` devolve o padrão quando a chave ainda não existe.",c:"cont = {}\nfor letra in 'banana':\n    cont[letra] = cont.get(letra, 0) + 1\nprint(cont)   # {'b': 1, 'a': 3, 'n': 2}"}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:"dados = {'nome': 'Pedro', 'idade': 25}\nprint(dados['idade'])",o:['25','idade','Pedro','1'],a:0,e:'O valor é encontrado pela chave.'},
+{k:'mc',q:'O que acontece?',c:"dados = {'nome': 'Pedro', 'idade': 25}\nprint(dados['peso'])",o:['KeyError: a chave não existe','Mostra None','Mostra 0','Cria a chave peso'],a:0,tx:1,e:"Ler uma chave que não existe dá KeyError. Para evitar, use dados.get('peso')."},
+{k:'mc',q:'O que aparece na tela?',c:"dados = {'nome': 'Pedro'}\ndados['nome'] = 'Ana'\nprint(dados)",o:["{'nome': 'Ana'}","{'nome': 'Pedro', 'nome': 'Ana'}","{'nome': 'Pedro'}","Erro"],a:0,e:'Chaves não se repetem: o valor antigo é substituído.'},
+{k:'in',q:'Complete para percorrer chave e valor juntos.',c:"for k, v in filme.___():\n    print(k, v)",a:['items'],e:'items() entrega os pares (chave, valor).'},
+{k:'mc',q:'O que aparece na tela?',c:"filme = {'titulo': 'Star Wars', 'ano': 1977}\nprint(len(filme))",o:['2','4','1','9'],a:0,e:'len conta os pares chave-valor.'},
+{k:'mc',q:'O que aparece na tela?',c:"filme = {'titulo': 'Star Wars', 'ano': 1977}\nprint(list(filme.keys()))",o:["['titulo', 'ano']","['Star Wars', 1977]","[('titulo', 'Star Wars'), ('ano', 1977)]","2"],a:0,e:'keys() entrega só as chaves.'},
+{k:'mc',q:'Por que a aula usa brasil.append(estado.copy())?',o:['Para guardar uma cópia; senão todos os itens seriam o mesmo dicionário','Porque append não aceita dicionário','Para ordenar as chaves','Para apagar o dicionário'],a:0,tx:1,e:'É o mesmo cuidado do [:] nas listas.'},
+{k:'mc',q:'O que aparece na tela?',c:"cont = {}\nfor letra in 'banana':\n    cont[letra] = cont.get(letra, 0) + 1\nprint(cont['a'])",o:['3','1','2','6'],a:0,e:'A letra a aparece três vezes.'},
+{k:'mc',q:'Qual a vantagem de buscar um valor pela chave?',o:['O Python vai direto no valor (hash), sem percorrer tudo','Os valores ficam sempre em ordem alfabética','Ocupa menos memória que uma lista','Permite chaves repetidas'],a:0,tx:1,e:'É isso que faz o dicionário ser rápido para buscas.'},
+{k:'mc',q:'O que aparece na tela?',c:"d = {'a': 1, 'b': 2}\ndel d['a']\nprint(d)",o:["{'b': 2}","{'a': 1}","{}","{'a': None, 'b': 2}"],a:0,e:'del remove o par inteiro.'},
+{k:'mc',q:'O que aparece na tela?',c:"print('nome' in {'nome': 'Ana'})",o:['True','False','Ana','Erro'],a:0,e:'in num dicionário procura nas chaves.'},
+{k:'ord',q:'Monte a linha que adiciona a chave "sexo".',a:['dados[',"'sexo'",']','=',"'M'"],x:['.append('],e:"dados['sexo'] = 'M'"}],
+proj:'Leia o nome e a média de um aluno e guarde num dicionário. Adicione a chave "situação" (Aprovado se média >= 7, senão Reprovado) e mostre tudo com um for em items().'},
+
+{id:'func1',aula:'20',t:'Funções (Parte 1)',why:'def e parâmetros',p:'alta',min:7,
+teo:[
+{t:'def: dar nome a um bloco',p:"Uma função é um bloco de código com nome, criado com `def`. Ele só roda quando você **chama** a função. Isso evita repetir código.",c:"def lin():\n    print('-' * 30)\n\nlin()\nprint('  CURSO EM VÍDEO  ')\nlin()"},
+{t:'Parâmetros',p:"São os valores que a função recebe entre parênteses. Dá para passar na ordem ou pelo nome.",c:"def soma(a, b):\n    print(f'A = {a} e B = {b}')\n    print(f'A soma A + B = {a + b}')\n\nsoma(4, 5)\nsoma(b=8, a=9)"},
+{t:'Empacotamento com *',p:"Com `*` antes do parâmetro, a função aceita qualquer quantidade de valores. Eles chegam juntos numa **tupla**.",c:"def contador(*num):\n    print(f'Recebi {num}, são {len(num)} números')\n\ncontador(2, 1, 7)    # Recebi (2, 1, 7), são 3 números\ncontador(8, 0)"},
+{t:'Listas como parâmetro',p:"Se a função altera uma lista recebida, a lista original também muda.",c:"def dobra(lst):\n    for pos in range(len(lst)):\n        lst[pos] *= 2\n\nvalores = [6, 3, 9]\ndobra(valores)\nprint(valores)   # [12, 6, 18]"}],
+ex:[
+{k:'in',q:'Complete com a palavra que cria uma função.',c:"___ lin():\n    print('-' * 30)",a:['def'],e:'def vem de "define".'},
+{k:'mc',q:'O que aparece na tela?',c:"def lin():\n    print('-' * 5)\n\nlin()\nlin()",o:['Duas linhas de -----','Uma linha de -----','----------','Nada'],a:0,tx:1,e:'Cada chamada roda o bloco uma vez.'},
+{k:'mc',q:'Se você só define a função e nunca chama, o que acontece?',o:['Nada é executado','Ela roda uma vez sozinha','Dá erro','Ela roda infinitamente'],a:0,tx:1,e:'O def só cria a função. Quem executa é a chamada lin().'},
+{k:'mc',q:'O que aparece na tela?',c:'def soma(a, b):\n    print(a - b)\n\nsoma(b=2, a=10)',o:['8','-8','12','Erro'],a:0,e:'Passando pelo nome, a ordem não importa: a = 10 e b = 2.'},
+{k:'mc',q:'O que aparece na tela?',c:'def contador(*num):\n    print(len(num))\n\ncontador(2, 1, 7)',o:['3','1','10','Erro'],a:0,e:'Os três valores foram empacotados em num.'},
+{k:'mc',q:'Dentro de def contador(*num), qual o tipo de num?',o:['tuple','list','int','dict'],a:0,e:'O empacotamento com * gera uma tupla.'},
+{k:'mc',q:'O que aparece na tela?',c:'def dobra(lst):\n    for pos in range(len(lst)):\n        lst[pos] *= 2\n\nvalores = [6, 3, 9]\ndobra(valores)\nprint(valores)',o:['[12, 6, 18]','[6, 3, 9]','[6, 3, 9, 6, 3, 9]','None'],a:0,e:'A função mexe na mesma lista que foi passada.'},
+{k:'mc',q:'O que aparece na tela?',c:"def ola(nome):\n    print(f'Olá, {nome}!')\n\nola('Bia')",o:['Olá, Bia!','Olá, nome!','Bia','Erro'],a:0,e:'O parâmetro nome recebe Bia.'},
+{k:'ord',q:'Monte a primeira linha de uma função soma com dois parâmetros.',a:['def','soma(','a, b',')',':'],x:['func','print('],e:'def soma(a, b):'}],
+proj:'Crie uma função area(larg, comp) que mostre a área de um terreno retangular. Leia a largura e o comprimento e chame a função.'},
+
+{id:'func2',aula:'21',t:'Funções (Parte 2)',why:'return',p:'alta',min:8,
+teo:[
+{t:'return devolve um valor',p:"`print` só mostra na tela. `return` **devolve** o resultado para quem chamou, e aí você pode guardar, somar ou testar. Quando o return roda, a função termina.",c:"def somar(a=0, b=0, c=0):\n    s = a + b + c\n    return s\n\nr1 = somar(3, 2, 5)\nr2 = somar(2, 2)\nprint(f'Os resultados foram {r1} e {r2}')   # 10 e 4"},
+{t:'Parâmetros opcionais',p:"Com um valor padrão, como `a=0`, o parâmetro pode ser omitido na chamada. No exemplo acima, `somar(2, 2)` usa c = 0."},
+{t:'Sem return = None',p:"Uma função sem return devolve `None`.",c:"def mostra(x):\n    print(x)\n\nr = mostra(5)   # mostra 5\nprint(r)        # None"},
+{t:'Escopo de variáveis',p:"Variáveis criadas dentro da função são **locais**: só existem lá dentro. As de fora são **globais**. Para alterar uma global de dentro da função, declare `global x`.",c:"def teste():\n    x = 8\n    print(f'Dentro, x vale {x}')\n\nx = 2\nteste()\nprint(f'Fora, x vale {x}')   # 2"},
+{t:'Docstrings e help',p:"Um texto entre três aspas logo abaixo do def documenta a função. `help(funcao)` mostra esse texto. Funciona com qualquer função, como `help(print)`.",c:"def par(n=0):\n    \"\"\"Retorna True se n for par.\"\"\"\n    return n % 2 == 0\n\nprint(par(4))   # True\nhelp(par)"}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:'def somar(a, b):\n    return a + b\n\nprint(somar(2, 3) * 2)',o:['10','5','7','Erro'],a:0,e:'somar devolve 5, e 5 * 2 = 10.'},
+{k:'mc',q:'O que aparece na última linha?',c:'def mostra(x):\n    print(x)\n\nr = mostra(5)\nprint(r)',o:['None','5','0','Erro'],a:0,e:'Sem return, a função devolve None.'},
+{k:'mc',q:'O que aparece na tela?',c:'def somar(a=0, b=0, c=0):\n    return a + b + c\n\nprint(somar(3, 2))',o:['5','Erro: faltou o c','0','32'],a:0,e:'c usa o valor padrão 0.'},
+{k:'mc',q:'O que aparece na tela?',c:"def teste():\n    x = 8\n\nx = 2\nteste()\nprint(x)",o:['2','8','None','Erro'],a:0,e:'O x de dentro é local; o x de fora não muda.'},
+{k:'in',q:'Complete para a função devolver o resultado.',c:'def par(n):\n    ___ n % 2 == 0',a:['return'],e:'return n % 2 == 0 devolve True ou False.'},
+{k:'mc',q:'O que aparece na tela?',c:"def f():\n    return 1\n    print('oi')\n\nprint(f())",o:['1','oi e depois 1','oi','None'],a:0,e:'Depois do return, a função termina. O print nunca roda.'},
+{k:'mc',q:'Como ver a docstring de uma função chamada par?',o:['help(par)','print(par)','par.help()','doc(par)'],a:0,e:'help() mostra a documentação.'},
+{k:'mc',q:'O que aparece na tela?',c:'def fatorial(n):\n    f = 1\n    for c in range(n, 0, -1):\n        f *= c\n    return f\n\nprint(fatorial(4))',o:['24','10','4','16'],a:0,e:'4 × 3 × 2 × 1 = 24.'},
+{k:'mc',q:'O que aparece na tela?',c:"def par(n):\n    return n % 2 == 0\n\nif par(7):\n    print('par')\nelse:\n    print('ímpar')",o:['ímpar','par','False','True'],a:0,e:'par(7) devolve False, então cai no else.'},
+{k:'ord',ln:1,q:'Coloque as linhas na ordem.',a:['def dobro(n):','    return n * 2','','print(dobro(5))'],e:'Primeiro define, depois chama.'}],
+proj:'Crie uma função fatorial(n, show=False) que retorne o fatorial de n e, se show for True, mostre a conta (5 x 4 x 3 x 2 x 1). Escreva a docstring e confira com help().'},
+
+{id:'tuplas',aula:'16',t:'Tuplas',why:'parecidas com listas, mas não mudam',p:'baixa',min:5,
+teo:[
+{t:'Tuplas não mudam',p:"Tuplas usam `()` e são **imutáveis**: depois de criadas, não dá para trocar, adicionar ou remover itens.",c:"lanche = ('Hambúrguer', 'Suco', 'Pizza', 'Pudim')\nprint(lanche[1])       # Suco\nlanche[1] = 'Refri'    # TypeError!"},
+{t:'Fatiar e percorrer',p:"Igual às strings e listas: índices, fatias, `len`, `for` e `enumerate`. `sorted()` devolve uma **lista** ordenada, sem mudar a tupla.",c:"print(lanche[1:3])   # ('Suco', 'Pizza')\nprint(lanche[-2:])   # ('Pizza', 'Pudim')\nfor pos, comida in enumerate(lanche):\n    print(f'Eu vou comer {comida} na posição {pos}')\nprint(sorted(lanche))"},
+{t:'Juntar, contar, achar',p:"`+` junta tuplas, `count` conta e `index` diz a posição da primeira ocorrência. `del` apaga a tupla inteira (não um item).",c:"a = (2, 5, 4)\nb = (5, 8, 1, 2)\nc = a + b           # (2, 5, 4, 5, 8, 1, 2)\nprint(c.count(5))   # 2\nprint(c.index(8))   # 4\nprint(c.index(5))   # 1\ndel c"}],
+ex:[
+{k:'mc',q:'O que acontece?',c:"lanche = ('Hambúrguer', 'Suco', 'Pizza')\nlanche[1] = 'Refri'",o:['TypeError: tupla não aceita alteração',"Troca Suco por Refri","Adiciona Refri no final","Nada"],a:0,tx:1,e:'Tuplas são imutáveis.'},
+{k:'mc',q:'O que aparece na tela?',c:"lanche = ('Hambúrguer', 'Suco', 'Pizza', 'Pudim')\nprint(lanche[1:3])",o:["('Suco', 'Pizza')","('Suco', 'Pizza', 'Pudim')","('Hambúrguer', 'Suco')","['Suco', 'Pizza']"],a:0,e:'Da posição 1 até antes da 3.'},
+{k:'mc',q:'O que aparece na tela?',c:"lanche = ('Hambúrguer', 'Suco', 'Pizza', 'Pudim')\nprint(lanche[-2:])",o:["('Pizza', 'Pudim')","('Pudim',)","('Hambúrguer', 'Suco')","('Suco', 'Pizza')"],a:0,e:'Dos dois últimos até o fim.'},
+{k:'mc',q:'O que aparece na tela?',c:'a = (2, 5, 4)\nb = (5, 8, 1, 2)\nprint(a + b)',o:['(2, 5, 4, 5, 8, 1, 2)','(7, 13, 5, 2)','(5, 8, 1, 2, 2, 5, 4)','Erro'],a:0,e:'+ junta as tuplas na ordem.'},
+{k:'in',q:'Digite o que aparece na tela.',c:'c = (2, 5, 4, 5, 8, 1, 2)\nprint(c.count(5))',a:['2'],e:'O 5 aparece duas vezes.'},
+{k:'mc',q:'O que aparece na tela?',c:'c = (2, 5, 4, 5, 8, 1, 2)\nprint(c.index(8))',o:['4','5','8','1'],a:0,e:'O 8 está na posição 4 (contando do 0).'},
+{k:'mc',q:'O que aparece na tela?',c:'print(type(sorted((3, 1, 2))))',o:["<class 'list'>","<class 'tuple'>","<class 'int'>","(1, 2, 3)"],a:0,e:'sorted sempre devolve uma lista.'},
+{k:'mc',q:'Qual a principal diferença entre lista e tupla?',o:['A tupla não pode ser alterada','A tupla não aceita texto','A lista não tem índice','Nenhuma'],a:0,tx:1,e:'Lista usa [] e muda; tupla usa () e não muda.'},
+{k:'mc',q:'Qual destas cria uma tupla?',o:['(1, 2, 3)','[1, 2, 3]','{1, 2, 3}',"{'a': 1}"],a:0,e:'Parênteses criam tupla; colchetes, lista; chaves, conjunto ou dicionário.'}],
+proj:'Crie uma tupla com os 5 primeiros colocados de um campeonato. Mostre os 3 primeiros, os 2 últimos, a tupla em ordem alfabética e a posição de um time digitado.'}
+]}
+];
+
+/* ---------- Estrutura ---------- */
+const PRI={alta:['alta','prioridade alta'],media:['media','prioridade média'],baixa:['','prioridade baixa'],duvida:['','se tiver dúvida'],rev:['media','revisão']};
+const NODES=[],EX={};
+W.forEach(m=>{
+  m.L.forEach(l=>{l.m=m;NODES.push(l);l.ex.forEach((e,i)=>{e.id=l.id+'-'+i;e.l=l;EX[e.id]=e})});
+  NODES.push({id:'rev-'+m.id,t:'Revisão do '+m.n,rev:1,m,p:'rev',min:6,why:'10 exercícios sorteados de todas as aulas do '+m.n+'.'});
+});
+const OFF=[0,1,1.6,1,0,-1,-1.6,-1];
+const GOAL=60,KEY='trilha-python-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>fmt(new Date());
+const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent('Curso em Vídeo Python Aula '+n.aula+' '+n.t);
+
+/* destaque de sintaxe */
+const RX=/(#.*$)|((?:f)?(?:"""[\s\S]*?"""|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"))|\b(def|return|if|elif|else|for|while|in|break|True|False|None|and|or|not|del|global)\b|\b(print|input|int|float|str|bool|type|len|range|list|enumerate|sorted|help)\b(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
+function hl(code){
+  let out='',last=0,m;RX.lastIndex=0;
+  while((m=RX.exec(code))){
+    out+=esc(code.slice(last,m.index));
+    const cls=m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'f':'n';
+    out+='<span class="'+cls+'">'+esc(m[0])+'</span>';last=RX.lastIndex;
+    if(m[0]===''){RX.lastIndex++}
+  }
+  return out+esc(code.slice(last));
+}
+
+/* ---------- Estado ---------- */
+let S;
+const blank=()=>({xp:0,done:{},skip:{},wrong:[],days:[],today:{d:'',xp:0}});
+function load(h){
+  let s=null;
+  if(h&&h.done)s=h;else{try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  S=Object.assign(blank(),s||{});
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function addXP(n){
+  const t=today();
+  if(S.today.d!==t)S.today={d:t,xp:0};
+  S.xp+=n;S.today.xp+=n;
+  if(!S.days.includes(t))S.days.push(t);
+}
+function streak(){
+  let c=0;const d=new Date();
+  if(!S.days.includes(fmt(d)))d.setDate(d.getDate()-1);
+  while(S.days.includes(fmt(d))){c++;d.setDate(d.getDate()-1)}
+  return c;
+}
+const fin=n=>S.done[n.id]||S.skip[n.id];
+function st(i){
+  const n=NODES[i];
+  if(S.done[n.id])return'done';
+  if(S.skip[n.id])return'skip';
+  return(i===0||fin(NODES[i-1]))?'open':'lock';
+}
+const curIdx=()=>NODES.findIndex((n,i)=>st(i)==='open');
+
+/* ---------- Ícones ---------- */
+const IC={
+  done:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>',
+  open:'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor"/></svg>',
+  rev:'<svg viewBox="0 0 24 24"><path d="M4 9h16l-2 11H6z" fill="currentColor"/><path d="M8 9V7a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>',
+  skip:'<svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM12 6l7 6-7 6z" fill="currentColor"/></svg>',
+  trophy:'<svg class="trophy" viewBox="0 0 120 120"><ellipse cx="60" cy="110" rx="34" ry="6" fill="currentColor" opacity=".12"/><rect x="40" y="92" width="40" height="12" rx="3" fill="#24577f"/><rect x="52" y="74" width="16" height="20" fill="#c99a00"/><path d="M30 18h60v22a30 30 0 0 1-60 0z" fill="#ffd43b"/><path d="M30 18h12v26a30 30 0 0 0 18 26 30 30 0 0 1-30-30z" fill="#c99a00" opacity=".55"/><path d="M30 26H18a14 14 0 0 0 14 18M90 26h12a14 14 0 0 1-14 18" stroke="#ffd43b" stroke-width="6" fill="none"/><path d="M60 30l4 8 9 1-6.5 6 1.5 9-8-4.4-8 4.4 1.5-9-6.5-6 9-1z" fill="#fff"/></svg>',
+  heart:'<svg class="trophy" viewBox="0 0 120 120"><path d="M60 104S16 78 16 46a22 22 0 0 1 44-8 22 22 0 0 1 44 8c0 32-44 58-44 58z" fill="#d63c41"/><path d="M38 36a10 10 0 0 0-10 10" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/><path d="M60 40 52 60h12l-8 22" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>'
+};
+
+/* ---------- Tela principal ---------- */
+function renderHome(){
+  const cur=curIdx();
+  let h='';
+  W.forEach(m=>{
+    const ns=NODES.filter(n=>n.m===m);
+    const dn=ns.filter(fin).length;
+    h+='<section class="unit" style="--u:'+m.c+';--ud:'+m.cd+'"><div class="uhead"><div><p class="uk">'+m.n+'</p><h2>'+esc(m.t)+'</h2><p class="ud">'+esc(m.d)+'</p></div><div class="uprog"><b>'+dn+'/'+ns.length+'</b><span>feitas</span></div></div><ol class="path">';
+    ns.forEach((n,k)=>{
+      const i=NODES.indexOf(n),s=st(i);
+      const icon=s==='done'?IC.done:s==='skip'?IC.skip:s==='lock'?IC.lock:n.rev?IC.rev:IC.open;
+      const pr=PRI[n.p];
+      h+='<li style="--x:'+OFF[k%OFF.length]+'">'+(i===cur?'<span class="bub">Começar</span>':'')+
+        '<button class="node '+s+(i===cur?' cur':'')+'" data-i="'+i+'" aria-label="'+esc(n.t)+'">'+icon+'</button>'+
+        '<span class="nl">'+(n.aula?'Aula '+n.aula+' · ':'')+esc(n.t)+'</span>'+
+        '<span class="pill '+pr[0]+'">'+pr[1]+'</span></li>';
+    });
+    h+='</ol></section>';
+  });
+  $('#path').innerHTML=h;
+
+  const total=NODES.length,done=NODES.filter(fin).length;
+  $('#sStreak').textContent=streak();
+  $('#sXp').textContent=S.xp;
+  $('#sDone').textContent=done+'/'+total;
+  const tx=S.today.d===today()?S.today.xp:0;
+  $('#gBar').style.width=Math.min(100,tx/GOAL*100)+'%';
+  $('#gTxt').textContent=tx+'/'+GOAL+' XP';
+  const left=NODES.filter(n=>!fin(n));
+  $('#pLeft').textContent=left.length;
+  $('#pMin').textContent=left.reduce((a,n)=>a+n.min,0);
+  $('#pRows').innerHTML=W.map(m=>{const ns=NODES.filter(n=>n.m===m),d=ns.filter(fin).length;return'<div class="row"><span>'+m.n+'</span><span class="b"><i style="width:'+(d/ns.length*100)+'%;background:'+m.c+'"></i></span><span>'+d+'/'+ns.length+'</span></div>'}).join('');
+  const nw=S.wrong.filter(id=>EX[id]).length;
+  $('#errTxt').textContent=nw?nw+' exercício'+(nw>1?'s':'')+' para treinar de novo.':'Os exercícios que você errar ficam guardados aqui para treinar de novo.';
+  $('#errBtn').disabled=!nw;
+}
+
+function openSheet(i){
+  const n=NODES[i],s=st(i),pr=PRI[n.p];
+  let b='<p class="meta"><span>'+n.m.n+'</span>'+(n.aula?'<span>· Aula '+n.aula+'</span>':'')+'<span>· '+n.min+' min</span><span class="pill '+pr[0]+'">'+pr[1]+'</span></p>';
+  b+='<h3>'+esc(n.t)+'</h3><p>'+esc(n.why)+'</p>';
+  if(!n.rev)b+='<ul>'+n.teo.map(t=>'<li>'+esc(t.t)+'</li>').join('')+'</ul><p class="meta">'+n.ex.length+' exercícios</p>';
+  if(S.done[n.id])b+='<p class="meta">Concluída com '+S.done[n.id].acc+'% de acerto</p>';
+  b+='<div class="acts">';
+  if(s==='lock')b+='<button class="btn w" disabled>Termine a lição anterior primeiro</button>';
+  else b+='<button class="btn w" data-go="'+i+'">'+(s==='done'?'Praticar de novo':s==='skip'?'Fazer agora':'Começar')+' · +'+(n.rev?15:10)+' XP</button>';
+  if(n.aula)b+='<a class="btn w ghost" href="'+yt(n)+'" target="_blank" rel="noopener">Assistir a aula '+n.aula+' no YouTube</a>';
+  if(s==='open'&&(n.p==='duvida'||n.p==='baixa'))b+='<button class="btn w ghost" data-skip="'+i+'">Já sei isso, pular</button>';
+  b+='<button class="lnk" data-close>Fechar</button></div>';
+  const c=$('#shc');c.style.setProperty('--u',n.m.c);c.innerHTML=b;
+  $('#sh').hidden=false;c.querySelector('button:not([disabled]),a')?.focus();
+}
+const closeSheet=()=>{$('#sh').hidden=true};
+
+/* ---------- Lição ---------- */
+let R=null;
+function start(node,list){
+  R={node,q:list.map(e=>({e,tries:0})),pos:0,hearts:5,miss:0,solved:0,uniq:list.length,teo:node.teo?0:-1,phase:node.teo?'teo':'ex',t0:Date.now()};
+  closeSheet();
+  if(R.phase==='ex')prep();
+  $('#ls').hidden=false;document.body.style.overflow='hidden';
+  draw();
+}
+function startNode(i){
+  const n=NODES[i];
+  const list=n.rev?shuffle(n.m.L.flatMap(l=>l.ex)).slice(0,10):n.ex.slice();
+  start(n,list);
+}
+function startWrong(){
+  const list=shuffle(S.wrong.map(id=>EX[id]).filter(Boolean)).slice(0,12);
+  if(list.length)start({id:'erros',t:'Revisar erros',rev:1,special:1,m:W[0]},list);
+}
+function prep(){
+  const it=R.q[R.pos],e=it.e;
+  R.sel=null;R.res=null;R.val='';
+  if(e.k==='mc')R.order=shuffle(e.o.map((_,i)=>i));
+  if(e.k==='ord'){R.bank=shuffle(e.a.concat(e.x||[]).map((t,i)=>({t,i})));R.pick=[]}
+}
+function closeLesson(){$('#ls').hidden=true;document.body.style.overflow='';R=null;renderHome()}
+
+function draw(){
+  $('#lh').textContent=R.hearts;
+  const prog=R.phase==='teo'?0:R.phase==='end'?1:R.solved/R.uniq;
+  $('#lb').style.width=(prog*100)+'%';
+  const body=$('#lbody'),foot=$('#lfoot');
+  foot.className='lfoot';
+  if(R.phase==='teo'){
+    const T=R.node.teo,t=T[R.teo];
+    body.innerHTML='<div class="lin teo"><div class="dots">'+T.map((_,i)=>'<i class="'+(i<=R.teo?'on':'')+'"></i>').join('')+'</div><span class="tag">Teoria '+(R.teo+1)+' de '+T.length+' · Aula '+R.node.aula+'</span><h2>'+esc(t.t)+'</h2><p>'+md(t.p)+'</p>'+(t.c?'<pre class="code">'+hl(t.c)+'</pre>':'')+(R.teo===0?'<p><a href="'+yt(R.node)+'" target="_blank" rel="noopener">Ver a aula completa no YouTube</a></p>':'')+'</div>';
+    foot.innerHTML='<div class="fin"><button class="btn ghost" id="fBack"'+(R.teo===0?' disabled':'')+'>Voltar</button><button class="btn" id="fNext">'+(R.teo===T.length-1?'Praticar':'Próximo')+'</button></div>';
+    return;
+  }
+  if(R.phase==='end'){
+    const n=R.node,acc=Math.round(R.solvedOk/R.uniq*100),secs=Math.round((Date.now()-R.t0)/1000);
+    body.innerHTML='<div class="lin end">'+IC.trophy+'<h2>'+(n.special?'Erros revisados!':'Lição concluída!')+'</h2><div class="tiles"><div class="tile"><span>XP ganho</span><b>+'+R.gain+'</b></div><div class="tile"><span>Acerto</span><b>'+acc+'%</b></div><div class="tile"><span>Tempo</span><b>'+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')+'</b></div></div>'+
+      (n.proj?'<div class="proj"><b>Agora no seu editor</b>'+esc(n.proj)+'</div>':'')+'</div>';
+    foot.innerHTML='<div class="fin"><span></span><button class="btn" id="fDone">Continuar</button></div>';
+    return;
+  }
+  if(R.phase==='fail'){
+    body.innerHTML='<div class="lin end">'+IC.heart+'<h2>Acabaram as vidas</h2><p>Sem problema: releia a teoria e tente de novo. Os erros ficaram salvos em "Revisar erros".</p></div>';
+    foot.innerHTML='<div class="fin"><button class="btn ghost" id="fQuit">Sair</button><button class="btn" id="fRetry">Tentar de novo</button></div>';
+    return;
+  }
+  const it=R.q[R.pos],e=it.e,done=!!R.res;
+  let h='<div class="lin">'+(it.tries?'<span class="tag">Revendo um erro</span>':R.node.rev?'<span class="tag">'+esc(e.l.t)+'</span>':'')+'<p class="q">'+esc(e.q)+'</p>';
+  if(e.k==='in'){
+    let code=hl(e.c);
+    const cls=done?(R.res.ok?'okk':'bad'):'';
+    const inp='<input id="blank" class="'+cls+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Resposta" value="'+esc(R.val)+'"'+(done?' readonly':'');
+    if(code.includes('___'))h+='<pre class="code">'+code.replace('___',inp+' style="width:'+Math.max(4,(R.val.length||3)+2)+'ch">')+'</pre>';
+    else h+='<pre class="code">'+code+'</pre><label class="out">Saída<span class="code">'+inp+' placeholder="digite aqui">'+'</span></label>';
+  }else if(e.c)h+='<pre class="code">'+hl(e.c)+'</pre>';
+  if(e.k==='mc'){
+    h+='<div class="opts">'+R.order.map((oi,k)=>{
+      let c='op';
+      if(done){if(oi===e.a)c+=' r';else if(oi===R.sel)c+=' w'}
+      else if(oi===R.sel)c+=' sel';
+      return'<button class="'+c+'" data-o="'+oi+'"'+(done?' disabled':'')+'><span class="num">'+(k+1)+'</span><span class="ot'+(e.tx?'':' mono')+'">'+esc(e.o[oi])+'</span></button>';
+    }).join('')+'</div>';
+  }
+  if(e.k==='ord'){
+    const ln=e.ln?' ln':'';
+    h+='<div class="ans'+ln+'">'+R.pick.map((bi,k)=>'<button class="chip" data-p="'+k+'"'+(done?' disabled':'')+'>'+(esc(R.bank[bi].t)||'&nbsp;')+'</button>').join('')+'</div>';
+    h+='<div class="bank'+ln+'">'+R.bank.map((b,bi)=>'<button class="chip'+(R.pick.includes(bi)?' used':'')+'" data-b="'+bi+'"'+(done?' disabled':'')+'>'+(esc(b.t)||'(linha em branco)')+'</button>').join('')+'</div>';
+  }
+  body.innerHTML=h+'</div>';
+  drawFoot();
+  const inp=$('#blank');
+  if(inp&&!done){inp.focus();inp.addEventListener('input',()=>{R.val=inp.value;if(inp.closest('pre'))inp.style.width=Math.max(4,inp.value.length+2)+'ch';drawFoot()})}
+}
+function ready(){
+  const e=R.q[R.pos].e;
+  return e.k==='mc'?R.sel!==null:e.k==='in'?R.val.trim()!=='':R.pick.length>0;
+}
+function drawFoot(){
+  const foot=$('#lfoot');
+  if(!R.res){
+    foot.className='lfoot';
+    foot.innerHTML='<div class="fin"><button class="lnk" id="fSkipQ">Não sei</button><button class="btn" id="fCheck"'+(ready()?'':' disabled')+'>Verificar</button></div>';
+    return;
+  }
+  const e=R.q[R.pos].e,ok=R.res.ok;
+  foot.className='lfoot '+(ok?'good':'bad');
+  const right=e.k==='mc'?e.o[e.a]:e.k==='in'?e.a[0]:(e.ln?e.a.join(' / '):e.a.join(' '));
+  foot.innerHTML='<div class="fin"><div class="fb" role="status"><h4>'+(ok?['Mandou bem!','Isso aí!','Certinho!'][Math.floor(Math.random()*3)]:'Resposta certa:')+'</h4>'+
+    (ok?'':'<p class="mono" style="font-weight:700;margin-bottom:4px">'+esc(right)+'</p>')+(e.e?'<p>'+esc(e.e)+'</p>':'')+'</div><button class="btn" id="fCont">Continuar</button></div>';
+  $('#fCont').focus();
+}
+const norm=s=>String(s).trim().replace(/"/g,"'").replace(/\s+/g,'');
+function check(giveUp){
+  const it=R.q[R.pos],e=it.e;let ok=false;
+  if(!giveUp){
+    if(e.k==='mc')ok=R.sel===e.a;
+    else if(e.k==='in')ok=e.a.some(a=>norm(a)===norm(R.val));
+    else ok=R.pick.map(bi=>R.bank[bi].t).join('\u0001')===e.a.join('\u0001');
+  }
+  R.res={ok};
+  if(ok){
+    R.solved++;if(!it.tries)R.solvedOk=(R.solvedOk||0)+1;
+    if(R.node.special)S.wrong=S.wrong.filter(id=>id!==e.id);
+  }else{
+    R.hearts--;R.miss++;
+    if(!S.wrong.includes(e.id))S.wrong.push(e.id);
+    if(it.tries<2)R.q.push({e,tries:it.tries+1});else R.solved++;
+    save();
+  }
+  draw();
+}
+function next(){
+  if(R.hearts<=0){R.phase='fail';draw();return}
+  R.pos++;
+  if(R.pos>=R.q.length){finish();return}
+  prep();draw();$('#lbody').scrollTop=0;
+}
+function finish(){
+  const n=R.node;
+  R.solvedOk=R.solvedOk||0;
+  let gain=n.rev?15:10;if(R.miss===0)gain+=5;
+  R.gain=gain;addXP(gain);
+  if(!n.special){
+    const acc=Math.round(R.solvedOk/R.uniq*100);
+    S.done[n.id]={acc:Math.max(acc,S.done[n.id]?.acc||0),at:Date.now()};
+    delete S.skip[n.id];
+  }
+  save();R.phase='end';draw();
+}
+
+/* ---------- Eventos ---------- */
+$('#path').addEventListener('click',ev=>{const b=ev.target.closest('.node');if(b)openSheet(+b.dataset.i)});
+$('#sh').addEventListener('click',ev=>{
+  const t=ev.target;
+  if(t===$('#sh')||t.closest('[data-close]'))return closeSheet();
+  const g=t.closest('[data-go]');if(g)return startNode(+g.dataset.go);
+  const s=t.closest('[data-skip]');if(s){S.skip[NODES[+s.dataset.skip].id]=1;save();closeSheet();renderHome()}
+});
+$('#errBtn').addEventListener('click',startWrong);
+$('#reset').addEventListener('click',ev=>{
+  const b=ev.currentTarget;
+  if(b.dataset.c){S=blank();save();renderHome();b.textContent='Progresso apagado';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Clique de novo para confirmar';
+  setTimeout(()=>{delete b.dataset.c;b.textContent='Apagar meu progresso'},4000);
+});
+$('#xq').addEventListener('click',closeLesson);
+$('#lbody').addEventListener('click',ev=>{
+  if(!R||R.res)return;
+  const o=ev.target.closest('[data-o]');if(o){R.sel=+o.dataset.o;draw();return}
+  const b=ev.target.closest('[data-b]');if(b){const bi=+b.dataset.b;if(!R.pick.includes(bi)){R.pick.push(bi);draw()}return}
+  const p=ev.target.closest('[data-p]');if(p){R.pick.splice(+p.dataset.p,1);draw()}
+});
+$('#lfoot').addEventListener('click',ev=>{
+  const id=ev.target.closest('button')?.id;if(!id||!R)return;
+  if(id==='fNext'){if(R.teo<R.node.teo.length-1){R.teo++;draw()}else{R.phase='ex';prep();draw()}$('#lbody').scrollTop=0}
+  else if(id==='fBack'){if(R.teo>0){R.teo--;draw()}}
+  else if(id==='fCheck'){if(ready())check()}
+  else if(id==='fSkipQ')check(true);
+  else if(id==='fCont')next();
+  else if(id==='fDone'||id==='fQuit')closeLesson();
+  else if(id==='fRetry'){const n=R.node;if(n.special)startWrong();else startNode(NODES.indexOf(n))}
+});
+document.addEventListener('keydown',ev=>{
+  if(!$('#sh').hidden&&ev.key==='Escape'){closeSheet();return}
+  if(!R)return;
+  if(ev.key==='Escape'){closeLesson();return}
+  if(ev.key==='Enter'){
+    const b=$('#fCont')||$('#fCheck:not([disabled])')||$('#fNext')||$('#fDone')||$('#fRetry');
+    if(b){ev.preventDefault();b.click()}
+    return;
+  }
+  if(R.phase==='ex'&&!R.res&&R.q[R.pos].e.k==='mc'&&/^[1-4]$/.test(ev.key)){
+    const oi=R.order[+ev.key-1];if(oi!==undefined){R.sel=oi;draw()}
+  }
+});
+
+/* ---------- Início ---------- */
+function boot(h){load(h);renderHome()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
