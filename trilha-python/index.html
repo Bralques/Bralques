@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trilha Python</title>
-<meta name="claude:search" content="Trilha de estudo de Python em lições crescentes, no estilo de um app de idiomas: um caminho de bolinhas por oito mundos (fundamentos, repetição, estruturas e funções, entrevista técnica, testes de software, segurança, AWS e integrações, IA e arquitetura). Cada lição tem teoria curta e exercícios de múltipla escolha, completar código, montar linhas e escrever funções testadas com Python no navegador, com vidas, XP, sequência de dias e revisão de erros. Baseada nas aulas de Python do Curso em Vídeo.">
+<meta name="claude:search" content="Trilha de estudo de Python em lições crescentes, no estilo de um app de idiomas: um caminho de bolinhas por oito mundos (fundamentos, repetição, estruturas e funções, entrevista técnica, testes de software, segurança, AWS e integrações, IA e arquitetura). Cada lição tem teoria curta e exercícios de múltipla escolha, completar código, montar linhas e escrever funções testadas com Python no navegador, com vidas, XP, sequência de dias e revisão de erros. Inclui aulas escritas: cada aula do Curso em Vídeo documentada em texto a partir da transcrição, com os exemplos do vídeo, e um resumo de leitura para as lições dos outros mundos, incluindo hash por dentro (colisões, chaves hashable, Counter, agrupar anagramas). Baseada nas aulas de Python do Curso em Vídeo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -90,7 +90,25 @@ svg{display:block}
 
 /* folha de detalhes */
 .sheet{position:fixed;inset:0;background:rgba(5,12,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
-.sheet[hidden],.ls[hidden]{display:none}
+.sheet[hidden],.ls[hidden],.rd[hidden]{display:none}
+.rd{position:fixed;inset:0;background:var(--bg);z-index:25;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.rd .lt b{font-size:18px;font-weight:900}
+.rdb{overflow:auto;padding:8px max(4vw,16px) 48px}
+.rda{max-width:720px;margin:0 auto}
+.rda h1{font-size:clamp(28px,4vw,38px);font-weight:900;line-height:1.15;margin:6px 0 10px}
+.rda h2{font-size:22px;font-weight:900;margin:30px 0 10px;padding-left:12px;border-left:5px solid var(--u,var(--blue))}
+.rda p,.rda li{font-size:18px;line-height:1.65}
+.rda p{margin:0 0 14px}
+.rda ul{padding-left:22px;margin:0 0 16px}.rda li{margin-bottom:6px}
+.rda .lead{color:var(--mut);font-size:19px}
+.rda .meta{color:var(--mut);font-weight:700;font-size:14px;margin:8px 0 0}
+.rda code{background:var(--card);border-radius:6px;padding:1px 6px;font-size:.92em}
+.rda pre.code{font-size:14.5px}
+.rdl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.rdi{display:grid;gap:4px;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-left:6px solid var(--u);border-radius:14px;padding:12px 14px;font:inherit;min-height:44px;cursor:pointer}
+.rdi b{font-size:16px;line-height:1.3}
+.rdn,.rdk{font-size:13px;font-weight:800;color:var(--mut)}
+.rdnav{display:grid;gap:10px;margin-top:34px}
 .shc{background:var(--bg);border-radius:22px;padding:22px;width:100%;max-width:520px;border-top:8px solid var(--u);max-height:90vh;overflow:auto}
 .shc h3{font-size:26px;font-weight:900;margin:4px 0 8px}
 .shc .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mut);font-weight:700;font-size:14px}
@@ -192,6 +210,11 @@ pre.sol{max-height:34vh;overflow:auto;margin:6px 0;font-size:13px;padding:12px 1
       <div id="pRows"></div>
       <p style="margin-top:12px">Comece pelo nó amarelo piscando. As aulas marcadas "se tiver dúvida" e "baixa" podem ser puladas se você já domina o tema.</p>
     </div>
+    <div class="box">
+      <h3>Aulas escritas</h3>
+      <p>Todas as aulas em texto, com os exemplos do vídeo, para ler e aprender lendo.</p>
+      <button class="btn w y" id="rdBtn">Abrir as aulas escritas</button>
+    </div>
     <div class="box" id="errBox">
       <h3>Revisar erros</h3>
       <p id="errTxt">Os exercícios que você errar ficam guardados aqui para treinar de novo.</p>
@@ -204,6 +227,11 @@ pre.sol{max-height:34vh;overflow:auto;margin:6px 0;font-size:13px;padding:12px 1
     </div>
   </aside>
 </main>
+
+<div class="rd" id="rd" hidden role="dialog" aria-modal="true" aria-label="Aulas escritas">
+  <div class="lt"><button class="x" id="rdX" aria-label="Fechar as aulas escritas"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><b>Aulas escritas</b></div>
+  <div class="rdb" id="rdb"></div>
+</div>
 
 <div class="sheet" id="sh" hidden><div class="shc" id="shc" role="dialog" aria-modal="true"></div></div>
 
@@ -862,6 +890,72 @@ ex:[
     return sorted(pessoas, key=lambda p: (p[1], p[0]))`,e:'A tupla (idade, nome) no key faz o desempate automaticamente.'}],
 proj:'Escreva também o bubble sort e o merge sort e compare os três com uma lista de 2.000 números aleatórios, medindo o tempo com o módulo time.'},
 
+{id:'hashin',aula:'',tag:'HackerRank',t:'Hash por dentro',why:'por que dict e set são rápidos, quando deixam de ser e os problemas clássicos que usam hash',p:'alta',min:14,
+teo:[
+{t:'A função de hash escolhe a gaveta',p:"Por dentro, um `dict` é uma fileira de **gavetas** (slots). Para guardar uma chave, o Python calcula `hash(chave)`, um número inteiro, e usa esse número para escolher a gaveta. Para buscar, ele faz a mesma conta e vai **direto** na gaveta certa, sem olhar as outras. Por isso a busca custa **O(1)** em média, tenha o dicionário 10 ou 10 milhões de itens. O `set` funciona igual, só que guarda só as chaves.",c:`print(hash('python'))   # um número grande (muda entre execuções)
+print(hash(42))         # 42: inteiros pequenos são o próprio hash
+idx = hash('python') % 8   # a ideia: o número vira uma das 8 gavetas`},
+{t:'Colisões e o pior caso O(n)',p:"Duas chaves diferentes podem cair na mesma gaveta: é uma **colisão**. O Python então procura outra gaveta livre, numa sequência combinada. Com poucas colisões, quase nada muda. Mas, se **todas** as chaves colidissem, cada busca teria de passar por todas: o pior caso é **O(n)**. Para manter as colisões raras, o dicionário **cresce** e redistribui tudo quando fica com cerca de 2/3 das gavetas ocupadas. Resposta de entrevista: \"busca em dict é O(1) em média e O(n) no pior caso\"."},
+{t:'Só chaves imutáveis: unhashable type',p:"Se uma chave mudasse depois de guardada, o hash dela mudaria e ela ficaria na gaveta errada, impossível de achar. Por isso só valem chaves **hashable**: `int`, `float`, `str`, `bool` e `tuple` (se o que estiver dentro também for). `list`, `dict` e `set` são mutáveis e dão erro. Quando precisar de uma lista como chave, converta para `tuple`.",c:`pontos = {}
+pontos[(2, 3)] = 'A'       # ok: tupla
+pontos[[2, 3]] = 'B'       # TypeError: unhashable type: 'list'
+pontos[tuple([2, 3])]      # 'A'`},
+{t:'Counter, defaultdict e setdefault',p:"Três atalhos do dia a dia:\n\n`Counter` conta tudo de uma vez e tem `most_common`. `defaultdict(list)` cria a lista vazia sozinho na primeira vez que a chave aparece. `setdefault(chave, padrão)` faz o mesmo num dict comum. Todos usam hash por baixo, então continuam O(1) por item.",c:`from collections import Counter, defaultdict
+c = Counter('banana')
+print(c['a'], c.most_common(1))   # 3 [('a', 3)]
+
+grupos = defaultdict(list)
+grupos['par'].append(2)          # não precisa criar a lista antes
+
+d = {}
+d.setdefault('impar', []).append(3)`},
+{t:'Padrão: agrupar anagramas',p:"Palavras que são anagramas têm as **mesmas letras ordenadas**: `sorted('ate')` e `sorted('tea')` dão a mesma coisa. Então essa versão ordenada vira a **chave** do dicionário. Como `sorted` devolve lista (unhashable), junte as letras numa string com `''.join` ou use `tuple`. Cada palavra custa O(k log k), sendo k o tamanho da palavra; o agrupamento todo é O(n · k log k).",c:`def agrupar_anagramas(palavras):
+    grupos = {}
+    for p in palavras:
+        chave = ''.join(sorted(p))
+        grupos.setdefault(chave, []).append(p)
+    return list(grupos.values())`},
+{t:'Memória em troca de velocidade',p:"Usar um `set` de \"já vistos\" transforma um problema O(n²) (comparar todos com todos) em **O(n)**, pagando O(n) de memória. É a troca mais comum das entrevistas. Bônus: `list(dict.fromkeys(lista))` remove repetidos **mantendo a ordem** original, coisa que `set` não garante.",c:`def tem_repetido(nums):
+    vistos = set()
+    for n in nums:
+        if n in vistos:      # O(1) em média
+            return True
+        vistos.add(n)
+    return False
+
+print(list(dict.fromkeys([3, 1, 3, 2, 1])))   # [3, 1, 2]`}],
+ex:[
+{k:'mc',q:'Como o dicionário encontra uma chave sem olhar todas as outras?',o:['Calcula o hash da chave e vai direto na gaveta','Faz busca binária nas chaves ordenadas','Percorre as chaves do começo ao fim','Guarda as chaves numa árvore'],a:0,tx:1,e:'O hash aponta para a gaveta; por isso a busca é O(1) em média.'},
+{k:'mc',q:'Qual é o custo de buscar uma chave num dict?',o:['O(1) em média, O(n) no pior caso','Sempre O(1)','O(log n)','Sempre O(n)'],a:0,tx:1,e:'Com muitas colisões, a busca pode passar por todas as chaves.'},
+{k:'mc',q:"O que acontece em d = {}; d[[1, 2]] = 'x'?",o:["TypeError: unhashable type: 'list'","Funciona e a chave vira (1, 2)","KeyError","Funciona normalmente"],a:0,tx:1,e:'Lista é mutável, então não pode ser chave. Use (1, 2).'},
+{k:'mc',q:'Por que uma tupla pode ser chave de dict e uma lista não?',o:['A tupla é imutável, então seu hash nunca muda','A tupla é menor na memória','A lista não tem índices','O Python só aceita tuplas com dois itens'],a:0,tx:1,e:'Se a chave mudasse, ficaria perdida na gaveta errada.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"from collections import Counter\nprint(Counter('arara')['a'])",a:['3'],e:"'arara' tem três letras a."},
+{k:'in',q:'Complete para criar a lista vazia automaticamente.',c:"from collections import defaultdict\ngrupos = defaultdict(___)\ngrupos['x'].append(1)",a:['list'],e:'defaultdict(list) chama list() na primeira vez que a chave aparece.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"print(''.join(sorted('roma')) == ''.join(sorted('amor')))",a:['True'],e:'Anagramas têm as mesmas letras ordenadas: amor.'},
+{k:'mc',q:'Qual linha remove repetidos de [3, 1, 3, 2] mantendo a ordem [3, 1, 2]?',o:['list(dict.fromkeys(nums))','list(set(nums))','sorted(set(nums))','nums.sort()'],a:0,tx:1,e:'O dict guarda a ordem de inserção e ignora chaves repetidas.'},
+{k:'ord',q:'Monte a linha que acrescenta p ao grupo da sua chave.',a:['grupos','.setdefault(','chave',',','[]',')','.append(','p',')'],x:['.get(','{}'],e:'grupos.setdefault(chave, []).append(p)'},
+{k:'code',q:'Escreva agrupar_anagramas(palavras): devolve uma lista de grupos de anagramas, na ordem em que cada grupo apareceu pela primeira vez; dentro do grupo, as palavras ficam na ordem original.',c:`def agrupar_anagramas(palavras):
+    pass`,t:[["agrupar_anagramas(['eat', 'tea', 'tan', 'ate', 'nat', 'bat'])","[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]"],['agrupar_anagramas([])','[]'],["agrupar_anagramas(['amor', 'roma', 'ramo', 'mar'])","[['amor', 'roma', 'ramo'], ['mar']]"]],sol:`def agrupar_anagramas(palavras):
+    grupos = {}
+    for p in palavras:
+        chave = ''.join(sorted(p))
+        grupos.setdefault(chave, []).append(p)
+    return list(grupos.values())`,e:'As letras ordenadas são a chave; o dict mantém a ordem em que cada grupo apareceu.'},
+{k:'code',q:'Escreva primeira_repeticao(nums): devolve o primeiro número que aparece pela segunda vez ao percorrer a lista. Se nenhum repetir, devolve None.',c:`def primeira_repeticao(nums):
+    pass`,t:[['primeira_repeticao([2, 5, 1, 2, 3, 5, 1])','2'],['primeira_repeticao([1, 2, 2, 1])','2'],['primeira_repeticao([1, 2, 3])','None'],['primeira_repeticao([])','None']],sol:`def primeira_repeticao(nums):
+    vistos = set()
+    for n in nums:
+        if n in vistos:
+            return n
+        vistos.add(n)
+    return None`,e:'Um set de vistos resolve em O(n): na primeira vez que o número já estiver lá, é ele.'},
+{k:'code',q:'Escreva contar_palavras(texto): devolve um dict com quantas vezes cada palavra aparece, ignorando maiúsculas.',c:`def contar_palavras(texto):
+    pass`,t:[["contar_palavras('O gato e o rato')","{'o': 2, 'gato': 1, 'e': 1, 'rato': 1}"],["contar_palavras('')",'{}'],["contar_palavras('Ana ANA ana')","{'ana': 3}"]],sol:`from collections import Counter
+
+def contar_palavras(texto):
+    return dict(Counter(texto.lower().split()))`,e:'Counter faz a contagem com hash; lower() junta Ana e ANA.'}],
+proj:'Implemente sua própria tabela hash: uma classe com 8 gavetas (listas), put(chave, valor) e get(chave) usando hash(chave) % 8, tratando colisões com uma lista em cada gaveta. Depois faça ela dobrar de tamanho quando passar de 2/3 de ocupação.'},
+
 {id:'simul',aula:'',t:'Simulado de entrevista',why:'6 problemas para escrever do zero, como no dia',p:'alta',min:25,
 teo:[
 {t:'Como fazer o simulado',p:"Aqui só tem problemas de código. Leia, pense em voz alta, escreva e rode os testes quantas vezes quiser: só conta como erro se você pedir a solução. Tente fazer cada um em até 15 minutos e, antes de rodar, preveja o resultado de um teste na cabeça."}],
@@ -1382,6 +1476,448 @@ W.forEach(m=>{
 const OFF=[0,1,1.6,1,0,-1,-1.6,-1];
 const GOAL=60,KEY='trilha-python-v1';
 const $=s=>document.querySelector(s);
+
+const AULAS={
+tipos:[
+{h:'Do que trata a aula',p:"A Aula 06 junta duas coisas que você vai usar em todo programa: **ler dados do teclado** e **entender de que tipo eles são**. O Guanabara começa com um programa que lê dois números e mostra a soma, e o resultado sai estranho. Entender por que é o objetivo da aula."},
+{h:'O problema do "3 + 2 = 32"',p:"O primeiro programa da aula lê dois valores com `input()` e soma. Digitando 3 e 2, aparece **32**. O motivo: `input()` sempre devolve **texto** (`str`), não importa o que foi digitado. E o `+` entre dois textos não soma, **junta** (concatena): `'3' + '2'` vira `'32'`.\n\nA correção é converter o que foi lido antes de fazer conta, colocando `int()` em volta do `input()`.",c:`n1 = input('Digite um valor: ')          # digitou 3 -> '3'
+n2 = input('Digite outro: ')             # digitou 2 -> '2'
+print(n1 + n2)                           # 32 (juntou os textos)
+
+n1 = int(input('Digite um valor: '))     # 3 (número)
+n2 = int(input('Digite outro: '))        # 2
+s = n1 + n2
+print('A soma vale', s)                  # A soma vale 5`},
+{h:'Os tipos primitivos',p:"A aula apresenta os quatro tipos primitivos:\n\n- **int**: números inteiros, positivos ou negativos (7, -4, 0).\n- **float**: números reais, com ponto decimal (4.5, 7.0, -0.25). Em Python o separador é o **ponto**, não a vírgula.\n- **bool**: lógico, só dois valores: `True` e `False`, sempre com a **primeira letra maiúscula**.\n- **str**: texto (string), sempre entre aspas simples ou duplas.\n\nUm detalhe que o Guanabara destaca: **7 e 7.0 têm o mesmo valor, mas são tipos diferentes**. O primeiro é int; o segundo, float. E `'7'` entre aspas é texto."},
+{h:'Descobrindo o tipo com type()',p:"A função `type()` mostra o tipo de qualquer valor ou variável. É ótima para tirar dúvida quando um programa se comporta de forma estranha.",c:`print(type(7))        # <class 'int'>
+print(type(7.0))      # <class 'float'>
+print(type('7'))      # <class 'str'>
+print(type(True))     # <class 'bool'>`},
+{h:'Convertendo: int(), float(), bool() e str()',p:"Cada tipo tem uma função com o mesmo nome que converte um valor para ele. Exemplos da aula: `float(input())` com 4 digitado mostra **4.0**, porque float sempre exibe a parte decimal. Já `bool()` de um texto vazio dá **False**, e de qualquer texto com conteúdo dá **True**.",c:`n = float(input('Digite: '))   # digitou 4
+print(n)                       # 4.0
+print(bool(''))                # False
+print(bool('oi'))              # True`},
+{h:'Mostrando valores com format',p:"Para montar a frase de saída, a aula usa `{}` como espaço reservado e o método `.format()` para preencher. Cada `{}` recebe um valor, na ordem. Também dá para numerar as chaves (`{0}`, `{1}`) para escolher qual valor vai em cada lugar.",c:`n1, n2 = 3, 2
+s = n1 + n2
+print('A soma vale {}'.format(s))
+print('A soma entre {} e {} vale {}'.format(n1, n2, s))
+print('A soma entre {0} e {1} vale {2}'.format(n1, n2, s))`},
+{h:'Perguntando coisas sobre o que foi digitado',p:"Textos têm métodos que respondem **True ou False**. A aula mostra:\n\n- `isnumeric()`: só tem números?\n- `isalpha()`: só tem letras?\n- `isalnum()`: só letras e números?\n- `isupper()` / `islower()`: está todo em maiúsculas / minúsculas?\n- `isspace()`: só tem espaços?\n- `istitle()`: está capitalizado como título?\n\nEsses métodos funcionam em cima do texto lido, **antes** de converter.",c:`a = input('Digite algo: ')     # digitou 42
+print(a.isnumeric())           # True
+print(a.isalpha())             # False
+print(a.isalnum())             # True`},
+{h:'Erros comuns',p:"- Somar o que veio do `input()` sem converter, e ganhar uma concatenação.\n- Escrever `true` ou `false` em minúsculo: Python não reconhece.\n- Usar vírgula como separador decimal (`4,5`): em Python é `4.5`.\n- Fazer `int(input())` e a pessoa digitar letras: o programa quebra com `ValueError` (você aprende a tratar isso no Mundo 4)."},
+{h:'Desafios da aula',p:"**Desafio 03**: leia dois números e mostre a soma.\n\n**Desafio 04**: leia algo pelo teclado e mostre na tela o seu tipo primitivo e todas as informações possíveis sobre ele (é numérico? alfabético? alfanumérico? está em maiúsculas? só tem espaços?)."}],
+
+ops:[
+{h:'Do que trata a aula',p:"A Aula 07 mostra como o Python faz contas: os **operadores aritméticos**, a **ordem de precedência** e alguns recursos de formatação da saída. É a base do par e ímpar, que você vai usar o tempo todo."},
+{h:'Os sete operadores',p:"- `+` adição\n- `-` subtração\n- `*` multiplicação\n- `/` divisão (o resultado é sempre **float**)\n- `**` potência\n- `//` divisão inteira (descarta a parte decimal)\n- `%` resto da divisão\n\nAtenção: `==` não é operador aritmético. Ele **compara** se dois valores são iguais; o `=` sozinho **atribui** um valor a uma variável.",c:`print(5 + 2)    # 7
+print(5 - 2)    # 3
+print(5 * 2)    # 10
+print(5 / 2)    # 2.5
+print(5 ** 2)   # 25
+print(5 // 2)   # 2
+print(5 % 2)    # 1`},
+{h:'Divisão inteira e resto',p:"A aula insiste nesses dois porque são os mais úteis. Pense na divisão que você aprendeu na escola: 19 dividido por 2 dá **9** e sobra **1**. O `//` devolve o 9 (o quociente) e o `%` devolve o 1 (o resto).\n\nExemplos da aula: `19 // 2 = 9`, `18 % 2 = 0`, `122 % 3 = 2`. Quando o resto da divisão por 2 é 0, o número é **par**; quando é 1, é **ímpar**."},
+{h:'Ordem de precedência',p:"Quando há vários operadores, o Python segue esta ordem:\n\n1. `()` parênteses\n2. `**` potência\n3. `*`, `/`, `//`, `%` (da esquerda para a direita)\n4. `+`, `-`\n\nOs exemplos da aula mostram como os parênteses mudam tudo.",c:`print(5 + 3 * 2)           # 11  (multiplica antes)
+print(3 * 5 + 4 ** 2)      # 31  (16 primeiro, depois 15, depois soma)
+print(3 * (5 + 4) ** 2)    # 243 (9, depois 81, depois 3 * 81)`},
+{h:'Potência e raiz',p:"Além do `**`, existe a função `pow(base, expoente)`. Para raiz, use potência de fração: raiz quadrada é `** (1/2)` e raiz cúbica é `** (1/3)`.",c:`print(pow(4, 3))       # 64
+print(81 ** (1/2))     # 9.0
+print(127 ** (1/3))    # 5.026...`},
+{h:'Operadores com texto',p:"Alguns operadores também funcionam com strings. Multiplicar um texto por um número **repete** o texto. A aula usa isso para desenhar linhas.",c:`print('Oi' * 5)     # OiOiOiOiOi
+print('=' * 20)     # ====================`},
+{h:'Formatando a saída',p:"Dentro das chaves do format dá para controlar a aparência:\n\n- `{:20}` reserva 20 espaços\n- `{:>20}` alinha à direita, `{:<20}` à esquerda, `{:^20}` centraliza\n- `{:=^20}` centraliza preenchendo com `=`\n- `{:.3f}` mostra um float com 3 casas decimais\n\nNo `print`, o parâmetro `end=' '` troca a quebra de linha por um espaço, e `\\n` dentro do texto força uma quebra de linha.",c:`nome = 'Ana'
+print('Prazer, {:=^20}!'.format(nome))   # Prazer, ========Ana=========!
+print('{:.3f}'.format(10 / 3))           # 3.333
+print('Olá', end=' ')
+print('Mundo')                           # Olá Mundo`},
+{h:'Erros comuns',p:"- Esquecer que `/` sempre dá float: `10 / 2` é `5.0`, não `5`.\n- Confiar na ordem de leitura em vez da precedência: na dúvida, use parênteses.\n- Confundir `//` (quociente) com `%` (resto)."},
+{h:'Desafios da aula',p:"Do **05** ao **13**: antecessor e sucessor de um número; dobro, triplo e raiz quadrada; média de duas notas; conversão de metros para centímetros e milímetros; tabuada de um número; conversão de reais para dólares (com US$ 1 = R$ 3,27, cotação da época); quantidade de tinta para pintar uma parede (cada litro pinta 2 m²); preço com 5% de desconto; salário com 15% de aumento."}],
+
+texto:[
+{h:'Do que trata a aula',p:"A Aula 09 é sobre **manipulação de texto**. O Guanabara mostra que uma string é uma **cadeia de caracteres** em que cada caractere tem uma posição, e apresenta quatro grupos de operações: fatiamento, análise, transformação, e divisão e junção. Todos os exemplos usam a mesma frase.",c:`frase = 'Curso em Vídeo Python'`},
+{h:'Cada caractere tem uma posição',p:"A contagem começa no **0**. Na frase do exemplo, o `C` é a posição 0, o `V` é a 9, o `P` é a 15 e o último `n` é a 20. A frase tem 21 caracteres, e os **espaços também contam**. Para pegar um caractere, use colchetes: `frase[9]` é `'V'`."},
+{h:'Fatiamento',p:"A forma geral é `frase[início:fim:passo]`. O fatiamento vai do início até **antes** do fim. Sem início, começa do 0; sem fim, vai até o final; o passo diz de quanto em quanto pular.",c:`frase[9:13]     # 'Víde'  (o 13 fica de fora)
+frase[9:21]     # 'Vídeo Python'
+frase[9:21:2]   # 'VdoPto' (de 2 em 2)
+frase[:5]       # 'Curso'
+frase[15:]      # 'Python'
+frase[9::3]     # 'VePh'
+frase[::-1]     # a frase invertida`},
+{h:'Análise',p:"Funções e métodos que **respondem perguntas** sobre o texto:\n\n- `len(frase)`: quantos caracteres (21).\n- `frase.count('o')`: quantas vezes aparece (3). Também aceita um intervalo: `frase.count('o', 0, 13)` conta só até antes da posição 13 (1).\n- `frase.find('deo')`: em que posição começa (11). Se não encontrar, devolve **-1**: `frase.find('Android')` dá -1.\n- `'Curso' in frase`: existe? Devolve `True` ou `False`."},
+{h:'Transformação',p:"Métodos que **geram uma nova string**:\n\n- `replace('Python', 'Android')` troca um trecho por outro.\n- `upper()` deixa tudo maiúsculo, `lower()` tudo minúsculo.\n- `capitalize()` deixa só a primeira letra da frase maiúscula.\n- `title()` deixa a primeira letra de cada palavra maiúscula.\n- `strip()` tira os espaços do começo e do fim; `rstrip()` só da direita; `lstrip()` só da esquerda.\n\nO ponto mais importante da aula: **strings são imutáveis**. O `replace` não muda a variável; ele devolve uma string nova. Se você quer guardar o resultado, precisa atribuir de novo.",c:`frase.replace('Python', 'Android')
+print(frase)                  # Curso em Vídeo Python (não mudou!)
+frase = frase.replace('Python', 'Android')
+print(frase)                  # Curso em Vídeo Android
+
+frase[0] = 'J'                # TypeError: string não aceita troca por posição`},
+{h:'Divisão e junção',p:"`split()` quebra a frase nos espaços e devolve uma **lista** de palavras. `join()` faz o contrário: junta os itens de uma lista usando um separador. Como o resultado do split é uma lista de strings, dá para usar dois índices: o primeiro escolhe a palavra, o segundo a letra.",c:`dividido = frase.split()
+print(dividido)              # ['Curso', 'em', 'Vídeo', 'Python']
+print(dividido[2])           # Vídeo
+print(dividido[2][3])        # e
+print('-'.join(dividido))    # Curso-em-Vídeo-Python`},
+{h:'Textos longos',p:"Para mostrar um texto com várias linhas, a aula usa **três aspas** (simples ou duplas). Tudo entre elas é mostrado como está, com as quebras de linha."},
+{h:'Erros comuns',p:"- Esquecer que a contagem começa no 0 e pegar o caractere errado.\n- Achar que o fim do fatiamento entra no resultado.\n- Chamar `frase.upper()` e esperar que `frase` mude sem atribuir de novo.\n- Contar letras sem descontar os espaços: use `len(frase.replace(' ', ''))`."},
+{h:'Desafios da aula',p:"Do **22** ao **27**. O **22**: leia o nome completo de uma pessoa e mostre o nome em maiúsculas, em minúsculas, quantas letras tem sem contar os espaços e quantas letras tem o primeiro nome. Os seguintes trabalham separar dígitos de um número, verificar se uma cidade começa com \"Santo\", procurar \"Silva\" num nome, contar e achar a letra A numa frase, e mostrar o primeiro e o último nome."}],
+
+cond1:[
+{h:'Do que trata a aula',p:"A Aula 10 apresenta as **estruturas condicionais**: o programa deixa de seguir sempre o mesmo caminho e passa a escolher o que fazer conforme uma condição."},
+{h:'A analogia do carro',p:"O Guanabara compara o programa a um carro numa estrada. Até aqui a estrada era reta: uma instrução depois da outra. Agora aparece uma **bifurcação**: se uma condição for verdadeira, o carro vai por um lado; se não, vai pelo outro. Depois, os dois caminhos se juntam de novo e o programa continua."},
+{h:'if e else',p:"A linha do `if` testa uma condição e termina com **dois-pontos**. O que vai ser executado fica **indentado** (recuado, normalmente 4 espaços) logo abaixo. O `else` também termina com dois-pontos e tem seu próprio bloco. O que estiver sem recuo depois roda sempre.",c:`tempo = int(input('Quantos anos tem seu carro? '))
+if tempo <= 3:
+    print('carro novo')
+else:
+    print('carro velho')
+print('--FIM--')`},
+{h:'Operadores de comparação',p:"As condições usam comparações que dão `True` ou `False`: `==` igual, `!=` diferente, `>` maior, `<` menor, `>=` maior ou igual, `<=` menor ou igual. Repetindo o alerta da aula 07: `=` atribui, `==` compara."},
+{h:'Condição simplificada',p:"Quando o if e o else só escolhem entre dois valores, a aula mostra que dá para escrever tudo em uma linha.",c:`print('carro novo' if tempo <= 3 else 'carro velho')`},
+{h:'Mais exemplos da aula',p:"Comparando texto: se o nome digitado for igual a `'Gustavo'`, o programa elogia o nome; senão, diz que o nome é normal. E com números: ler duas notas, calcular a média e dizer se o aluno foi aprovado (média de 6 ou mais), mostrando a média com uma casa decimal.",c:`nome = str(input('Qual é seu nome? '))
+if nome == 'Gustavo':
+    print('Que nome lindo você tem!')
+else:
+    print('Seu nome é tão normal!')
+print('Bom dia, {}!'.format(nome))
+
+n1 = float(input('Primeira nota: '))
+n2 = float(input('Segunda nota: '))
+m = (n1 + n2) / 2
+print('Sua média foi {:.1f}'.format(m))
+print('PARABÉNS' if m >= 6 else 'ESTUDE MAIS')`},
+{h:'Erros comuns',p:"- Esquecer os dois-pontos no `if` ou no `else`.\n- Não indentar o bloco: dá `IndentationError`.\n- Usar `=` no lugar de `==` dentro do if.\n- Comparar texto com diferença de maiúsculas: `'gustavo' == 'Gustavo'` é False."},
+{h:'Desafios da aula',p:"Do **28** ao **35**: o jogo de adivinhação (o computador \"pensa\" num número de 0 a 5), multa por excesso de velocidade, par ou ímpar, preço da passagem conforme a distância, ano bissexto, maior e menor de três números, aumento de salário conforme a faixa e se três segmentos formam um triângulo."}],
+
+cond2:[
+{h:'Do que trata a aula',p:"A Aula 12 amplia as condições: e quando há **mais de dois caminhos**? Entra o `elif`, que permite testar várias condições em sequência. É a estrutura do clássico Weird / Not Weird."},
+{h:'elif: senão, se',p:"`elif` é a junção de **else** com **if**. O Python testa de cima para baixo e executa **só o primeiro bloco verdadeiro**; os outros são ignorados. Regras da aula:\n\n- pode haver quantos `elif` você quiser;\n- o `else` no final é **opcional** e pega tudo que sobrou;\n- **nunca** existe `elif` sem um `if` antes."},
+{h:'O exemplo da aula',p:"O programa lê um nome e responde de formas diferentes. Repare no `in` com um texto: ele verifica se o nome digitado aparece dentro daquela frase.",c:`nome = str(input('Qual é seu nome? '))
+if nome == 'Gustavo':
+    print('Que nome bonito!')
+elif nome == 'Pedro' or nome == 'Maria' or nome == 'Paulo':
+    print('Seu nome é bem popular no Brasil.')
+elif nome in 'Ana Cláudia Jéssica Juliana':
+    print('Belo nome feminino.')
+else:
+    print('Seu nome é bem normal.')
+print('Tenha um bom dia, {}!'.format(nome))`},
+{h:'Um cuidado com o or',p:"Para comparar com vários nomes, cada comparação precisa estar completa: `nome == 'Pedro' or nome == 'Maria'`. Escrever `nome == 'Pedro' or 'Maria'` parece funcionar, mas está errado: `'Maria'` sozinho é um texto não vazio, que o Python considera **True**, então a condição vira sempre verdadeira."},
+{h:'Condições aninhadas',p:"Também dá para colocar um `if` dentro de outro. Cada nível ganha mais 4 espaços de recuo. Use quando uma decisão só faz sentido depois de outra.",c:`if n % 2 == 0:
+    if n > 20:
+        print('Par grande')
+    else:
+        print('Par pequeno')
+else:
+    print('Ímpar')`},
+{h:'Weird / Not Weird',p:"Regras: se n é ímpar, \"Weird\"; se é par entre 2 e 5, \"Not Weird\"; par entre 6 e 20, \"Weird\"; par maior que 20, \"Not Weird\". O Python aceita **comparação encadeada**, como `2 <= n <= 5`.",c:`n = int(input())
+if n % 2 == 1:
+    print('Weird')
+elif 2 <= n <= 5:
+    print('Not Weird')
+elif 6 <= n <= 20:
+    print('Weird')
+else:
+    print('Not Weird')`},
+{h:'Erros comuns',p:"- Colocar a condição mais ampla primeiro: ela \"engole\" as outras, porque só o primeiro bloco verdadeiro roda.\n- O `or` incompleto explicado acima.\n- Esquecer que o `else` pega **tudo** que sobrou, inclusive valores que você não imaginou."},
+{h:'Desafios da aula',p:"Do **36** ao **45**: aprovar empréstimo de casa (a prestação não pode passar de 30% do salário), conversor de bases (binário, octal, hexadecimal), qual de dois números é o maior, alistamento militar aos 18 anos, média com faixas de 5 e 7, categorias da natação por idade, tipos de triângulo (equilátero, isósceles, escaleno; é o Desafio 35 refeito), cálculo do IMC, formas de pagamento (à vista com desconto, parcelado com juros) e o jogo de jokenpô."}],
+
+for:[
+{h:'Do que trata a aula',p:"A Aula 13 apresenta a primeira **estrutura de repetição**, o `for`. Ela serve para repetir um bloco um número **conhecido** de vezes, sem copiar e colar o mesmo código."},
+{h:'Por que repetir',p:"O Guanabara mostra o problema: para fazer algo 10 vezes, você escreveria a mesma linha 10 vezes. Com o laço, você escreve uma vez e diz quantas vezes repetir. Na analogia da estrada, é como dar voltas num circuito."},
+{h:'for com range',p:"`range(início, fim)` gera uma sequência de números do início até **antes** do fim. A cada volta, a variável do laço (a aula usa `c`, de contador) recebe o próximo número.",c:`for c in range(1, 6):
+    print(c)
+print('FIM')
+# 1 2 3 4 5 FIM  (o 6 fica de fora)
+
+for c in range(0, 6):
+    print('Oi')        # roda 6 vezes: c vale 0, 1, 2, 3, 4, 5`},
+{h:'Passo e contagem regressiva',p:"O terceiro valor do range é o **passo**. Com passo negativo, a contagem vai de trás para frente.",c:`for c in range(0, 7, 2):
+    print(c)           # 0 2 4 6
+
+for c in range(6, 0, -1):
+    print(c)           # 6 5 4 3 2 1`},
+{h:'Limites digitados pelo usuário',p:"A aula lê o início, o fim e o passo pelo teclado. Repare no `f + 1`: sem ele, o último número digitado ficaria de fora.",c:`i = int(input('Início: '))
+f = int(input('Fim: '))
+p = int(input('Passo: '))
+for c in range(i, f + 1, p):
+    print(c)`},
+{h:'Lendo e acumulando dentro do laço',p:"Um padrão muito usado: criar uma variável **antes** do laço, começando em 0, e somar nela a cada volta. O `+=` é a forma curta de `s = s + n`.",c:`s = 0
+for c in range(0, 4):
+    n = int(input('Digite um valor: '))
+    s += n
+print('O somatório de todos os valores foi {}'.format(s))`},
+{h:'Erros comuns',p:"- Esquecer que o fim do range não entra.\n- Criar o acumulador **dentro** do laço: ele volta a zero a cada volta.\n- Usar passo positivo com início maior que o fim: o laço não roda nenhuma vez."},
+{h:'Desafios da aula',p:"Do **46** ao **56**, entre eles: contagem regressiva para os fogos de artifício (de 10 a 0), números pares de 1 a 50, soma dos ímpares múltiplos de 3 entre 1 e 500, tabuada com for, verificar se um número é primo, verificar se uma frase é palíndromo, e o 56, que lê nome, idade e sexo de 4 pessoas e mostra a média de idade, o homem mais velho e quantas mulheres têm menos de 20 anos."}],
+
+while:[
+{h:'Do que trata a aula',p:"A Aula 14 apresenta o `while`, a repetição com **teste lógico**. Use quando você **não sabe** quantas vezes vai repetir: o laço continua enquanto a condição for verdadeira."},
+{h:'for x while',p:"O `for` é para quando o número de voltas é conhecido (\"repita 10 vezes\"). O `while` é para quando depende de algo que acontece durante a execução (\"repita até a pessoa digitar 0\"). Tudo que um for faz, um while também faz; o contrário não."},
+{h:'A estrutura',p:"A condição é testada **antes** de cada volta. Dentro do laço, alguma coisa precisa mudar a condição; senão, o laço nunca termina (laço infinito).",c:`c = 1
+while c < 10:
+    print(c)
+    c += 1        # sem esta linha, mostraria 1 para sempre
+print('FIM')`},
+{h:'Flag: o valor de parada',p:"Um padrão da aula é combinar um **valor de parada** (o flag), como 0. O programa lê números até a pessoa digitar o flag. No exemplo, ele conta pares e ímpares, sem contar o 0.",c:`n = 1
+par = impar = 0
+while n != 0:
+    n = int(input('Digite um valor (0 para parar): '))
+    if n != 0:
+        if n % 2 == 0:
+            par += 1
+        else:
+            impar += 1
+print('Você digitou {} pares e {} ímpares'.format(par, impar))`},
+{h:'Repetir enquanto a pessoa quiser',p:"Outro padrão: perguntar se quer continuar. A aula trata a resposta com `strip()` (tira espaços), `upper()` (maiúsculas) e `[0]` (só a primeira letra), para aceitar \"s\", \"sim\" ou \" S\".",c:`r = 'S'
+while r == 'S':
+    n = int(input('Digite um valor: '))
+    r = str(input('Quer continuar? [S/N] ')).strip().upper()[0]
+print('Fim')`},
+{h:'Erros comuns',p:"- Esquecer de atualizar a variável da condição: laço infinito.\n- Contar o flag como se fosse um valor válido.\n- Começar a variável com um valor que já torna a condição falsa: o laço nem começa."},
+{h:'Desafios da aula',p:"Do **57** ao **65**, entre eles: validar o sexo digitado (só aceita M ou F), o jogo de adivinhação do Desafio 28 melhorado (conta as tentativas), um menu de opções, fatorial, Fibonacci, uma progressão aritmética em que a pessoa escolhe quantos termos mais quer ver, e ler vários números mostrando a média, o maior e o menor."}],
+
+break:[
+{h:'Do que trata a aula',p:"A Aula 15 mostra como **interromper** um laço no meio com `break`, usando o padrão `while True`. De bônus, apresenta as **f-strings**, a forma mais moderna de formatar texto."},
+{h:'while True e break',p:"`while True` cria um laço que, sozinho, nunca termina. Quem encerra é o `break`, colocado dentro de um `if`. A vantagem: o `input` aparece uma vez só, dentro do laço, em vez de antes e dentro. O `break` sai do laço na hora, e o programa continua na primeira linha depois dele.",c:`n = s = 0
+while True:
+    n = int(input('Digite um número (999 para parar): '))
+    if n == 999:
+        break
+    s += n
+print('A soma vale {}'.format(s))`},
+{h:'Por que a ordem importa',p:"No exemplo, o `if n == 999: break` vem **antes** do `s += n`. Assim, o 999 nunca entra na soma. Se a ordem fosse invertida, o flag seria somado."},
+{h:'f-strings',p:"A partir do Python 3.6, basta colocar um `f` antes das aspas e escrever as variáveis **direto entre chaves**. A formatação que você já conhece continua valendo depois dos dois-pontos.",c:`nome = 'José'
+idade = 33
+sal = 987.3
+print(f'O {nome} tem {idade} anos e ganha R\${sal:.2f}')
+print(f'{nome:^20}')    # centralizado em 20 casas
+print(f'{nome:-^20}')   # centralizado, preenchido com -`},
+{h:'Três formas de formatar',p:"A aula compara as três gerações:\n\n- a antiga, com `%`: `'%s tem %d anos' % (nome, idade)`\n- o `.format()`: `'{} tem {} anos'.format(nome, idade)`\n- a f-string: `f'{nome} tem {idade} anos'`\n\nTodas funcionam; a f-string é a mais legível e é a que se usa hoje."},
+{h:'Erros comuns',p:"- Esquecer o `f` antes das aspas: as chaves aparecem literalmente.\n- Colocar o `break` fora do `if`: o laço para na primeira volta.\n- Processar o valor antes de testar o flag."},
+{h:'Desafios da aula',p:"Do **66** ao **71**: somar números até digitar 999 (o flag); tabuada de vários números, parando quando digitar um negativo; jogo de par ou ímpar contra o computador, contando as vitórias seguidas; estatísticas de pessoas (quantos maiores de 18, quantos homens, quantas mulheres com menos de 20); uma loja que soma as compras, conta produtos acima de R$ 1000 e mostra o mais barato; e o caixa eletrônico, que entrega o saque com o menor número de cédulas de 50, 20, 10 e 1."}],
+
+lista1:[
+{h:'Do que trata a aula',p:"A Aula 17 começa as **listas**, a primeira variável composta mutável. Uma lista guarda vários valores numa variável só e, diferente das tuplas da aula anterior, **pode ser alterada**."},
+{h:'Criando e alterando',p:"Listas usam **colchetes**. Cada item tem uma posição começando em 0, e dá para trocar um item atribuindo à posição.",c:`lanche = ['Hambúrguer', 'Suco', 'Pizza', 'Pudim']
+lanche[3] = 'Picolé'
+print(lanche)   # ['Hambúrguer', 'Suco', 'Pizza', 'Picolé']`},
+{h:'Adicionando',p:"`append(item)` coloca no **final**. `insert(posição, item)` coloca numa posição específica e empurra os outros para a direita.",c:`lanche.append('Cookie')
+lanche.insert(0, 'Cachorro-quente')   # vira o primeiro`},
+{h:'Removendo',p:"Três jeitos:\n\n- `del lanche[3]` apaga pela **posição**;\n- `lanche.pop(3)` também apaga pela posição; sem número, `pop()` tira o **último**;\n- `lanche.remove('Pizza')` apaga pelo **valor** (a primeira ocorrência).\n\nSe o valor não existir, o `remove` dá erro. Por isso a aula testa antes com `in`.",c:`if 'Pizza' in lanche:
+    lanche.remove('Pizza')
+else:
+    print('Não achei pizza')`},
+{h:'Criando com range e ordenando',p:"`list(range(4, 11))` cria a lista `[4, 5, 6, 7, 8, 9, 10]`. `sort()` ordena a **própria** lista; `sort(reverse=True)` ordena ao contrário. `len()` dá o tamanho.",c:`valores = [8, 2, 5, 4, 9, 3, 0]
+valores.sort()
+print(valores)                 # [0, 2, 3, 4, 5, 8, 9]
+valores.sort(reverse=True)
+print(len(valores))            # 7`},
+{h:'Percorrendo com enumerate',p:"No `for`, `enumerate` entrega a posição e o valor ao mesmo tempo. A aula também lê valores pelo teclado com `append` dentro do laço.",c:`valores = []
+for cont in range(0, 5):
+    valores.append(int(input('Digite um valor: ')))
+for c, v in enumerate(valores):
+    print(f'Na posição {c} encontrei o valor {v}!')`},
+{h:'Ligação x cópia',p:"Parte mais traiçoeira da aula: `b = a` **não cria uma lista nova**. As duas variáveis passam a apontar para a mesma lista, e mudar uma muda a outra. Para copiar de verdade, use o fatiamento completo `a[:]`.",c:`a = [2, 3, 4, 7]
+b = a          # ligação
+b[2] = 8
+print(a)       # [2, 3, 8, 7]  (mudou também!)
+
+a = [2, 3, 4, 7]
+b = a[:]       # cópia
+b[2] = 8
+print(a)       # [2, 3, 4, 7]`},
+{h:'Desafios da aula',p:"Do **78** ao **83**: maior e menor valores de uma lista e suas posições; valores únicos (não cadastra repetidos) e em ordem; lista ordenada sem usar `sort` (insere cada valor na posição certa); extraindo dados (quantos valores, ordem decrescente, se o 5 foi digitado); dividindo valores em listas de pares e ímpares; e validar se os parênteses de uma expressão estão fechados corretamente."}],
+
+tuplas:[
+{h:'Do que trata a aula',p:"A Aula 16 abre o Mundo 3 com as **variáveis compostas**. Até aqui, cada variável guardava um valor só. Uma **tupla** guarda vários valores numa variável, cada um na sua posição. A característica central: tuplas são **imutáveis**."},
+{h:'Criando e acessando',p:"Tuplas usam **parênteses**. Cada item tem um índice começando em 0. Índices negativos contam do fim, e o fatiamento funciona igual ao das strings (o fim não entra).",c:`lanche = ('Hambúrguer', 'Suco', 'Pizza', 'Pudim')
+print(lanche[1])     # Suco
+print(lanche[-1])    # Pudim
+print(lanche[1:3])   # ('Suco', 'Pizza')
+print(lanche[2:])    # ('Pizza', 'Pudim')
+print(len(lanche))   # 4`},
+{h:'Imutável',p:"Tentar trocar um item dá erro. A tupla nasce pronta e não muda durante a execução.",c:`lanche[1] = 'Refrigerante'
+# TypeError: 'tuple' object does not support item assignment`},
+{h:'Três jeitos de percorrer',p:"A aula mostra o `for` direto nos itens, o `for` com `range(len(...))` quando você precisa da posição, e o `enumerate`, que entrega posição e item juntos.",c:`for comida in lanche:
+    print(f'Eu vou comer {comida}')
+
+for cont in range(0, len(lanche)):
+    print(f'Eu vou comer {lanche[cont]} na posição {cont}')
+
+for pos, comida in enumerate(lanche):
+    print(f'Eu vou comer {comida} na posição {pos}')`},
+{h:'sorted devolve uma lista',p:"Como a tupla não muda, `sorted(lanche)` não ordena a tupla: ele devolve uma **lista** nova, ordenada, e a tupla continua igual.",c:`print(sorted(lanche))   # ['Hambúrguer', 'Pizza', 'Pudim', 'Suco']`},
+{h:'Juntar, contar e procurar',p:"`+` junta duas tuplas numa nova (a ordem importa). `count` conta quantas vezes um valor aparece. `index` diz a posição da primeira ocorrência; com um segundo número, começa a procurar a partir daquela posição.",c:`a = (2, 5, 4)
+b = (5, 8, 1, 2)
+c = b + a              # (5, 8, 1, 2, 2, 5, 4)
+print(c.count(5))      # 2
+print(c.index(8))      # 1
+print(c.index(5, 1))   # 5  (procura o 5 a partir da posição 1)`},
+{h:'Tipos misturados e del',p:"Uma tupla pode guardar tipos diferentes juntos. E, embora não dê para apagar um item, dá para apagar a **tupla inteira** com `del`.",c:`pessoa = ('Gustavo', 39, 'M', 99.88)
+del pessoa
+print(pessoa)   # NameError: a variável não existe mais`},
+{h:'Desafios da aula',p:"Do **72** ao **77**: número por extenso de 0 a 20 usando uma tupla; a tabela do Campeonato Brasileiro com 20 times (os 5 primeiros, os 4 últimos, em ordem alfabética, a posição da Chapecoense); maior e menor valores numa tupla de números sorteados; análise de uma tupla (quantas vezes apareceu o 9, a posição do 3, os pares); a lista de preços com a tupla formatada; e contar as vogais de cada palavra de uma tupla."}],
+
+lista2:[
+{h:'Do que trata a aula',p:"A Aula 18 continua as listas mostrando **listas dentro de listas**. É assim que se guarda uma tabela: cada linha é uma lista, e todas ficam dentro de uma lista maior."},
+{h:'Uma lista com outra dentro',p:"Cada pessoa é uma lista `[nome, idade]`. A lista `pessoas` guarda várias delas. Para chegar num dado, use **dois índices**: o primeiro escolhe a pessoa, o segundo escolhe o dado.",c:`pessoas = [['Pedro', 25], ['Maria', 19], ['João', 32]]
+print(pessoas[0][0])   # Pedro
+print(pessoas[1][1])   # 19
+print(pessoas[2])      # ['João', 32]`},
+{h:'O cuidado com a cópia',p:"Para montar a lista lendo dados, a aula usa uma lista auxiliar `dado`. O ponto crítico: colocar `dado` direto na lista grande cria uma **ligação**. Quando `dado` for limpo, a pessoa some também. Por isso se usa `dado[:]`, que coloca uma **cópia**.",c:`galera = []
+dado = []
+for c in range(0, 3):
+    dado.append(str(input('Nome: ')))
+    dado.append(int(input('Idade: ')))
+    galera.append(dado[:])   # cópia!
+    dado.clear()             # limpa só a auxiliar
+print(galera)`},
+{h:'Percorrendo e analisando',p:"No `for`, cada `p` é uma lista interna, então `p[0]` é o nome e `p[1]` é a idade. A aula conta quantos são maiores de idade.",c:`totmai = totmen = 0
+for p in galera:
+    if p[1] >= 21:
+        print(f'{p[0]} é maior de idade.')
+        totmai += 1
+    else:
+        print(f'{p[0]} é menor de idade.')
+        totmen += 1
+print(f'Temos {totmai} maiores e {totmen} menores de idade.')`},
+{h:'Erros comuns',p:"- Fazer `galera.append(dado)` sem `[:]` e depois `dado.clear()`: a lista grande fica cheia de listas vazias.\n- Trocar a ordem dos índices: `pessoas[0][1]` é a idade da primeira pessoa, não o nome da segunda."},
+{h:'Desafios da aula',p:"Do **84** ao **89**: cadastro de nomes e pesos mostrando os mais pesados e os mais leves; uma lista única com os valores separados em pares e ímpares (`[[pares], [ímpares]]`); uma matriz 3x3 preenchida pelo teclado; a matriz com mais análises (soma dos pares, soma da terceira coluna, maior valor da segunda linha); palpites da Mega Sena (jogos de 6 números sorteados); e o boletim com nome, duas notas e média, permitindo consultar as notas de cada aluno."}],
+
+dict:[
+{h:'Do que trata a aula',p:"A Aula 19 apresenta os **dicionários**. Na lista, cada valor tem uma posição numérica. No dicionário, cada valor tem uma **chave** com nome, o que deixa os dados bem mais legíveis."},
+{h:'Criando e acessando',p:"Dicionários usam **chaves** `{}` (ou `dict()`), com pares `chave: valor`. Para acessar, use o nome da chave entre colchetes. Para adicionar, basta atribuir a uma chave nova.",c:`dados = {'nome': 'Pedro', 'idade': 25}
+print(dados['nome'])    # Pedro
+dados['sexo'] = 'M'     # adiciona
+del dados['idade']      # remove`},
+{h:'values, keys e items',p:"`values()` dá os valores, `keys()` dá as chaves e `items()` dá os pares. No `for`, `items()` permite pegar chave e valor de uma vez, como o `enumerate` faz nas listas.",c:`filme = {'titulo': 'Star Wars', 'ano': 1977, 'diretor': 'George Lucas'}
+for k, v in filme.items():
+    print(f'O {k} é {v}')`},
+{h:'Lista de dicionários',p:"Combinando as estruturas: cada filme é um dicionário, e a locadora é uma lista deles. Primeiro o índice da lista, depois a chave.",c:`locadora = [
+    {'titulo': 'Star Wars', 'ano': 1977},
+    {'titulo': 'Avengers', 'ano': 2012},
+]
+print(locadora[0]['ano'])     # 1977
+print(locadora[1]['titulo'])  # Avengers`},
+{h:'Aspas dentro da f-string',p:"Para usar uma chave dentro de uma f-string feita com aspas simples, use **aspas duplas** na chave (ou o contrário). Senão as aspas se fecham no meio.",c:`print(f'O {dados["nome"]} tem {dados["idade"]} anos')`},
+{h:'Copiando: .copy()',p:"Como nas listas, colocar o dicionário direto numa lista cria uma ligação. Mas o fatiamento `[:]` **não funciona** em dicionários. A cópia é feita com `.copy()`.",c:`estado = {}
+brasil = []
+for c in range(0, 3):
+    estado['uf'] = str(input('Unidade Federativa: '))
+    estado['sigla'] = str(input('Sigla do Estado: '))
+    brasil.append(estado.copy())
+for e in brasil:
+    for v in e.values():
+        print(v, end=' ')
+    print()`},
+{h:'Desafios da aula',p:"Do **90** ao **95**: dicionário em Python com nome, média e situação do aluno; jogo de dados com 4 jogadores e ranking ordenado (usando `sorted` com `itemgetter`); cadastro de trabalhador com carteira de trabalho e cálculo da aposentadoria; cadastro de jogador de futebol com os gols de cada partida; cadastro de pessoas com média de idade, lista das mulheres e de quem está acima da média; e o aproveitamento de vários jogadores, permitindo ver os detalhes de cada um."}],
+
+func1:[
+{h:'Do que trata a aula',p:"A Aula 20 ensina a criar suas próprias **funções**, as rotinas. Uma função é um bloco de código com nome, que você define uma vez e chama quantas vezes quiser. É o fim do copiar e colar."},
+{h:'Definindo e chamando',p:"Use `def`, o nome, parênteses e dois-pontos. O corpo fica indentado. A aula pede **duas linhas em branco** antes e depois da definição, como recomenda o padrão do Python.",c:`def lin():
+    print('-' * 30)
+
+
+lin()
+print('CURSO EM VÍDEO')
+lin()`},
+{h:'Parâmetros',p:"Entre os parênteses vão os **parâmetros**: valores que a função recebe para trabalhar. Assim ela serve para casos diferentes.",c:`def titulo(txt):
+    print('-' * 30)
+    print(txt)
+    print('-' * 30)
+
+
+titulo('CURSO EM VÍDEO')
+titulo('APRENDA PYTHON')`},
+{h:'Vários parâmetros e nomes',p:"Os valores entram na ordem dos parâmetros. Também dá para passá-los **pelo nome**, em qualquer ordem. Passar a quantidade errada de valores é erro.",c:`def soma(a, b):
+    s = a + b
+    print(f'A = {a} e B = {b}, soma = {s}')
+
+
+soma(4, 5)
+soma(b=4, a=5)
+soma(4)   # TypeError: falta o argumento b`},
+{h:'Empacotamento: *num',p:"Quando você não sabe quantos valores vão chegar, use `*` antes do parâmetro. Todos os valores são **empacotados numa tupla**.",c:`def contador(*num):
+    tam = len(num)
+    print(f'Recebi os valores {num} e são ao todo {tam} números')
+
+
+contador(2, 1, 7)
+contador(8, 0)
+contador(4, 4, 7, 6, 2)`},
+{h:'Listas são passadas por referência',p:"Se você passar uma lista para a função e a função alterar a lista, a mudança vale **fora** também, porque é a mesma lista.",c:`def dobra(lst):
+    pos = 0
+    while pos < len(lst):
+        lst[pos] *= 2
+        pos += 1
+
+
+valores = [6, 3, 9, 1, 0, 2]
+dobra(valores)
+print(valores)   # [12, 6, 18, 2, 0, 4]`},
+{h:'Desafios da aula',p:"Do **96** ao **100**: função `area` que calcula a área de um terreno retangular; função `escreva` que mostra uma mensagem com um tamanho adaptável de traços; função `contador` com três parâmetros (início, fim e passo), feita em três chamadas, incluindo uma personalizada pelo usuário; função `maior` que recebe vários números e diz qual é o maior; e as funções `sorteia` e `somaPar`, que trabalham sobre a mesma lista."}],
+
+func2:[
+{h:'Do que trata a aula',p:"A Aula 21 fecha o Mundo 3 aprofundando as funções: **documentação** (help e docstrings), **parâmetros opcionais**, **escopo** de variáveis e **retorno** de resultados."},
+{h:'help e docstrings',p:"`help(print)` mostra o manual de qualquer função. Você pode escrever o manual das suas funções com uma **docstring**: um texto entre três aspas logo depois do `def`. Ele aparece no `help()` e em `funcao.__doc__`.",c:`def contador(i, f, p):
+    """
+    Faz uma contagem e mostra na tela.
+    :param i: início da contagem
+    :param f: fim da contagem
+    :param p: passo da contagem
+    :return: sem retorno
+    """
+    c = i
+    while c <= f:
+        print(c, end=' ')
+        c += p
+
+
+help(contador)`},
+{h:'Parâmetros opcionais',p:"Dando um valor padrão ao parâmetro, ele vira **opcional**: se ninguém passar nada, vale o padrão.",c:`def somar(a=0, b=0, c=0):
+    s = a + b + c
+    print(f'A soma vale {s}')
+
+
+somar(3, 2, 5)   # 10
+somar(8, 4)      # 12
+somar()          # 0`},
+{h:'Escopo: local e global',p:"Uma variável criada **dentro** da função é **local**: só existe lá. Uma criada fora é **global**. Se a função atribuir a uma variável com o mesmo nome de uma global, ela cria uma local nova e a global não muda. Para mexer na global de propósito, use a palavra `global`.",c:`def teste(b):
+    global a
+    a = 8
+    b += 4
+    c = 2
+    print(f'A dentro vale {a}, B vale {b}, C vale {c}')
+
+
+a = 5
+teste(a)
+print(f'A fora vale {a}')   # 8, por causa do global`},
+{h:'Retornando valores',p:"Até aqui as funções só mostravam coisas. Com `return`, a função **devolve** um resultado, que você guarda numa variável e usa como quiser.",c:`def fatorial(num=1):
+    f = 1
+    for c in range(num, 0, -1):
+        f *= c
+    return f
+
+
+f1 = fatorial(5)
+f2 = fatorial(4)
+print(f'Os resultados são {f1} e {f2}')`},
+{h:'Retornando True ou False',p:"Uma função pode responder uma pergunta devolvendo um booleano. Assim ela entra direto num `if`.",c:`def par(n=0):
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+
+
+num = int(input('Digite um número: '))
+if par(num):
+    print('É par!')
+else:
+    print('Não é par!')`},
+{h:'Erros comuns',p:"- Achar que mudar uma variável dentro da função muda a de fora (sem `global`, não muda).\n- Usar `print` quando o exercício pede `return`: aí a função devolve `None`.\n- Esquecer que o `return` encerra a função na hora."},
+{h:'Desafios da aula',p:"Do **101** ao **106**: função `voto` que diz se o voto é negado, opcional ou obrigatório pela idade; `fatorial` com um parâmetro opcional `show` que mostra a conta; `ficha` com nome e gols opcionais; `leiaInt`, que só aceita números inteiros (uma versão própria do `input`); `notas`, que devolve um dicionário com quantidade, maior, menor, média e, opcionalmente, a situação (`sit=False`); e um mini sistema de ajuda interativo que usa o `help()`."}]
+};
+
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1491,6 +2027,7 @@ function openSheet(i){
   b+='<div class="acts">';
   if(s==='lock')b+='<button class="btn w" disabled>Termine a lição anterior primeiro</button>';
   else b+='<button class="btn w" data-go="'+i+'">'+(s==='done'?'Praticar de novo':s==='skip'?'Fazer agora':'Começar')+' · +'+(n.rev?15:10)+' XP</button>';
+  if(!n.rev)b+='<button class="btn w ghost" data-read="'+n.id+'">Ler a aula escrita</button>';
   if(n.aula)b+='<a class="btn w ghost" href="'+yt(n)+'" target="_blank" rel="noopener">Assistir a aula '+n.aula+' no YouTube</a>';
   if(s==='open'&&(n.p==='duvida'||n.p==='baixa'))b+='<button class="btn w ghost" data-skip="'+i+'">Já sei isso, pular</button>';
   b+='<button class="lnk" data-close>Fechar</button></div>';
@@ -1743,6 +2280,7 @@ $('#sh').addEventListener('click',ev=>{
   const t=ev.target;
   if(t===$('#sh')||t.closest('[data-close]'))return closeSheet();
   const g=t.closest('[data-go]');if(g)return startNode(+g.dataset.go);
+  const rr=t.closest('[data-read]');if(rr)return openReader(rr.dataset.read);
   const s=t.closest('[data-skip]');if(s){S.skip[NODES[+s.dataset.skip].id]=1;save();closeSheet();renderHome()}
 });
 $('#errBtn').addEventListener('click',startWrong);
@@ -1772,6 +2310,7 @@ $('#lfoot').addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',ev=>{
   if(!$('#sh').hidden&&ev.key==='Escape'){closeSheet();return}
+  if(!$('#rd').hidden){if(ev.key==='Escape')closeReader();return}
   if(!R)return;
   if(ev.key==='Escape'){closeLesson();return}
   if(ev.target.id==='ed'){
@@ -1795,6 +2334,63 @@ document.addEventListener('keydown',ev=>{
   if(R.phase==='ex'&&!R.res&&R.q[R.pos].e.k==='mc'&&/^[1-4]$/.test(ev.key)){
     const oi=R.order[+ev.key-1];if(oi!==undefined){R.sel=oi;draw()}
   }
+});
+
+/* ---------- Aulas escritas ---------- */
+function aulaDoc(n){
+  if(AULAS[n.id])return{full:1,s:AULAS[n.id]};
+  const s=n.teo.map(t=>({h:t.t,p:t.p,c:t.c}));
+  const pts=[...new Set(n.ex.map(e=>e.e).filter(Boolean))];
+  if(pts.length)s.push({h:'Pontos para lembrar',p:pts.map(x=>'- '+x).join('\n')});
+  if(n.proj)s.push({h:'Para praticar',p:n.proj});
+  return{full:0,s};
+}
+function rdText(p){
+  return p.split(/\n\n+/).map(b=>{
+    const ls=b.split('\n');let h='',ul=[],pp=[];
+    const flush=()=>{if(pp.length){h+='<p>'+md(pp.join(' '))+'</p>';pp=[]}if(ul.length){h+='<ul>'+ul.map(x=>'<li>'+md(x)+'</li>').join('')+'</ul>';ul=[]}};
+    ls.forEach(l=>{if(/^- /.test(l)){if(pp.length)flush();ul.push(l.slice(2))}else{if(ul.length)flush();pp.push(l)}});
+    flush();return h;
+  }).join('');
+}
+const LESS=()=>NODES.filter(n=>!n.rev&&n.teo);
+function rdToc(){
+  let h='<div class="rda"><h1>Aulas escritas</h1><p class="lead">Cada aula do Curso em Vídeo virou um texto para ler com calma, com os exemplos do vídeo. As lições dos outros mundos têm a teoria completa e os pontos para lembrar. Leia antes ou depois de praticar.</p>';
+  W.forEach(m=>{
+    const ls=m.L.filter(l=>!l.rev&&l.teo);if(!ls.length)return;
+    h+='<h2 style="--u:'+m.c+'">'+esc(m.n)+' · '+esc(m.t)+'</h2><div class="rdl">';
+    ls.forEach(l=>{
+      const d=aulaDoc(l);
+      h+='<button class="rdi" data-rd="'+l.id+'" style="--u:'+m.c+'"><span class="rdn">'+(l.aula?'Aula '+l.aula:esc(l.tag||'Lição'))+'</span><b>'+esc(l.t)+'</b><span class="rdk">'+(d.full?'Aula escrita':'Resumo')+(S.done[l.id]?' · feita':'')+'</span></button>';
+    });
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function rdArticle(id){
+  const all=LESS(),k=all.findIndex(n=>n.id===id),n=all[k],d=aulaDoc(n);
+  let h='<div class="rda" style="--u:'+n.m.c+'"><button class="lnk" data-rd="">← Todas as aulas</button>';
+  h+='<p class="meta">'+esc(n.m.n)+(n.aula?' · Aula '+n.aula:n.tag?' · '+esc(n.tag):'')+' · '+(d.full?'aula escrita a partir da transcrição':'resumo da lição')+'</p>';
+  h+='<h1>'+esc(n.t)+'</h1><p class="lead">'+esc(n.why)+'</p>';
+  if(n.aula)h+='<p><a class="btn ghost" href="'+yt(n)+'" target="_blank" rel="noopener">Assistir a aula '+n.aula+' no YouTube</a></p>';
+  d.s.forEach(s=>{h+='<h2>'+esc(s.h)+'</h2>'+rdText(s.p)+(s.c?'<pre class="code">'+hl(s.c)+'</pre>':'')});
+  h+='<div class="rdnav"><button class="btn w" data-rdgo="'+n.id+'">Praticar esta lição</button>';
+  if(all[k+1])h+='<button class="btn w ghost" data-rd="'+all[k+1].id+'">Próxima: '+esc(all[k+1].t)+'</button>';
+  if(k>0)h+='<button class="lnk" data-rd="'+all[k-1].id+'">← Anterior: '+esc(all[k-1].t)+'</button>';
+  return h+'</div></div>';
+}
+function openReader(id){
+  closeSheet();
+  const b=$('#rdb');b.innerHTML=id?rdArticle(id):rdToc();b.scrollTop=0;
+  $('#rd').hidden=false;document.body.style.overflow='hidden';
+  $('#rdX').focus();
+}
+const closeReader=()=>{$('#rd').hidden=true;document.body.style.overflow=''};
+$('#rdBtn').addEventListener('click',()=>openReader(''));
+$('#rdX').addEventListener('click',closeReader);
+$('#rdb').addEventListener('click',ev=>{
+  const r=ev.target.closest('[data-rd]');if(r)return openReader(r.dataset.rd);
+  const g=ev.target.closest('[data-rdgo]');if(g){closeReader();openSheet(NODES.findIndex(n=>n.id===g.dataset.rdgo))}
 });
 
 /* ---------- Início ---------- */
