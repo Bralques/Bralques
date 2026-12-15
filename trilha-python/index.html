@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trilha Python</title>
-<meta name="claude:search" content="Trilha de estudo de Python em lições crescentes, no estilo de um app de idiomas: um caminho de bolinhas por três mundos (fundamentos, repetição, estruturas e funções). Cada lição tem teoria curta e exercícios de múltipla escolha, completar código e montar linhas, com vidas, XP, sequência de dias e revisão de erros. Baseada nas aulas de Python do Curso em Vídeo.">
+<meta name="claude:search" content="Trilha de estudo de Python em lições crescentes, no estilo de um app de idiomas: um caminho de bolinhas por quatro mundos (fundamentos, repetição, estruturas e funções, e preparação para entrevista técnica). Cada lição tem teoria curta e exercícios de múltipla escolha, completar código, montar linhas e escrever funções testadas com Python no navegador, com vidas, XP, sequência de dias e revisão de erros. Baseada nas aulas de Python do Curso em Vídeo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -116,6 +116,15 @@ pre.code{background:#18242f;color:#e6edf3;border-radius:14px;padding:16px 18px;f
 .code .k{color:#ffd43b;font-weight:600}.code .s{color:#a5e3a6}.code .n{color:#ffab85}.code .f{color:#8cc8ff}.code .c{color:#7f8d9b;font-style:italic}
 .code input{font:inherit;font-size:16px;background:#2b3a48;color:#fff;border:0;border-bottom:3px solid var(--yel);border-radius:6px;padding:0 8px;width:8ch;min-height:32px}
 .out{display:grid;gap:6px;font-weight:800;color:var(--mut)}.out .code{display:block;background:#18242f;border-radius:14px;padding:12px}.out .code input{width:100%;min-height:44px}
+.ed{display:block;width:100%;min-height:200px;font:16px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;background:#18242f;color:#e6edf3;caret-color:var(--yel);border:0;border-radius:14px;padding:16px 18px;margin:0 0 14px;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+.ed:focus-visible{outline:3px solid var(--yel);outline-offset:2px}.ed[readonly]{opacity:.85}
+.tests{display:grid;gap:6px;margin-bottom:8px}.tests .th{font-weight:800;color:var(--mut);margin:0;font-size:14px}
+.trow{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:2px 8px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);font-size:14px}
+.trow code{font-family:"JetBrains Mono",monospace;font-size:13px;overflow-wrap:anywhere}.trow .tw{grid-column:2;color:var(--mut)}
+.trow.ok{border-color:#51cf66}.trow.no{border-color:#ff6b6b}.trow .ti{font-weight:900}.trow.ok .ti{color:#2f9e44}.trow.no .ti{color:#e03131}
+.terr{color:#e03131;white-space:pre-wrap;margin:0 0 6px;font:13px/1.5 "JetBrains Mono",monospace}
+.hint{font-size:13px;color:var(--mut);margin:0 0 10px}
+pre.sol{max-height:34vh;overflow:auto;margin:6px 0;font-size:13px;padding:12px 14px}
 .code input.okk{border-color:#51cf66}.code input.bad{border-color:#ff6b6b}
 .opts{display:grid;gap:10px}
 .op{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 4px 0 var(--line);font-size:16px;font-weight:700}
@@ -509,6 +518,273 @@ ex:[
 {k:'mc',q:'O que aparece na tela?',c:'c = (2, 5, 4, 5, 8, 1, 2)\nprint(c.index(5, 2))',o:['3','1','5','Erro'],a:0,e:'Procura o 5 a partir da posição 2: acha na posição 3.'},
 {k:'mc',q:'Qual destas cria uma tupla?',o:['(1, 2, 3)','[1, 2, 3]','{1, 2, 3}',"{'a': 1}"],a:0,e:'Parênteses criam tupla; colchetes, lista; chaves, conjunto ou dicionário.'}],
 proj:'Desafios 72 a 77. Desafio 73: crie uma tupla com os 5 primeiros colocados de um campeonato. Mostre os 3 primeiros, os 2 últimos, a tupla em ordem alfabética e a posição de um time digitado.'}
+]},
+{id:'m4',n:'Mundo 4',t:'Entrevista',c:'#c2255c',cd:'#8c1a43',d:'Erros, comprehensions, classes e os problemas que mais caem. Aqui você escreve o código inteiro.',L:[
+{id:'erros',aula:'23',t:'Tratamento de erros',why:'try, except, else, finally e raise',p:'alta',min:8,
+teo:[
+{t:'Erros têm nome',p:"Quando algo dá errado, o Python levanta uma **exceção** e para o programa. Cada erro tem um nome, e saber reconhecer os principais ajuda muito a ler mensagens de erro na entrevista.",c:`int('abc')        # ValueError
+10 / 0            # ZeroDivisionError
+'2' + 2           # TypeError
+[1, 2][5]         # IndexError
+{'a': 1}['b']     # KeyError
+print(x)          # NameError (x não existe)`},
+{t:'try e except',p:"Coloque o código arriscado no `try`. Se der erro, o Python pula para o `except` em vez de parar. Dá para tratar cada erro separado e usar `as` para ver a mensagem.",c:`try:
+    a = int(input('Numerador: '))
+    b = int(input('Denominador: '))
+    r = a / b
+except ValueError:
+    print('Digite números inteiros.')
+except ZeroDivisionError:
+    print('Não dá para dividir por zero.')
+except Exception as erro:
+    print(f'Problema: {erro.__class__}')
+else:
+    print(f'Resultado: {r:.1f}')
+finally:
+    print('Volte sempre!')`},
+{t:'else, finally e raise',p:"`else` roda só se **não** deu erro; `finally` roda **sempre**. Com `raise` você mesmo levanta um erro, o que é útil para validar dados.",c:`def saque(saldo, valor):
+    if valor > saldo:
+        raise ValueError('Saldo insuficiente')
+    return saldo - valor`}],
+ex:[
+{k:'mc',q:'Qual erro aparece?',c:"int('dez')",o:['ValueError','TypeError','ZeroDivisionError','NameError'],a:0,e:'O tipo está certo (str), mas o valor não vira número: ValueError.'},
+{k:'mc',q:'Qual erro aparece?',c:"idade = 20\nprint('Tenho ' + idade)",o:['TypeError','ValueError','NameError','IndexError'],a:0,e:'Não dá para somar str com int: tipos que não combinam geram TypeError.'},
+{k:'mc',q:'O que aparece na tela?',c:"try:\n    x = [1, 2, 3][5]\nexcept IndexError:\n    print('fora')\nelse:\n    print('ok')\nfinally:\n    print('fim')",o:['fora e depois fim','ok e depois fim','Só fora','Só fim'],a:0,tx:1,e:'A posição 5 não existe: cai no except. O else não roda e o finally roda sempre.'},
+{k:'mc',q:'Quando o bloco else de um try roda?',o:['Quando nenhum erro aconteceu no try','Sempre','Só quando dá erro','Nunca, else é só do if'],a:0,tx:1,e:'else é o caminho "deu tudo certo"; finally é o "sempre".'},
+{k:'in',q:'Complete a palavra que captura o erro.',c:"try:\n    n = int(s)\n___ ValueError:\n    n = 0",a:['except'],e:'try tenta; except captura.'},
+{k:'mc',q:'O que aparece na tela?',c:"def f(x):\n    try:\n        return 10 // x\n    except ZeroDivisionError:\n        return -1\n\nprint(f(0), f(3))",o:['-1 3','Erro','0 3','-1 -1'],a:0,e:'f(0) cai no except e devolve -1; f(3) devolve 10 // 3 = 3.'},
+{k:'code',q:'Escreva leia_int(texto): devolve o texto convertido em int, ou None se não for um número inteiro. Use try/except, como no Desafio 113.',c:`def leia_int(texto):
+    # seu código aqui
+    pass`,t:[["leia_int('42')",'42'],["leia_int('-7')",'-7'],["leia_int('abc')",'None'],["leia_int('3.5')",'None'],["leia_int('')",'None']],sol:`def leia_int(texto):
+    try:
+        return int(texto)
+    except ValueError:
+        return None`,e:'int() levanta ValueError para qualquer texto que não seja inteiro; o except transforma isso em None.'},
+{k:'code',q:"Escreva divide(a, b): devolve a / b, ou o texto 'erro' quando b for zero.",c:`def divide(a, b):
+    pass`,t:[['divide(10, 2)','5.0'],['divide(1, 0)',"'erro'"],['divide(0, 5)','0.0'],['divide(-9, 3)','-3.0']],sol:`def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return 'erro'`,e:'Também daria com if b == 0, mas aqui o objetivo é treinar o try/except.'}],
+proj:'Desafio 113 do Curso em Vídeo: reescreva a função leiaInt() tratando os erros com try/except e crie também uma leiaFloat() do mesmo jeito.'},
+
+{id:'compr',aula:'',t:'Comprehensions e set',why:'o jeito "pythônico" que entrevistador gosta de ver',p:'alta',min:8,
+teo:[
+{t:'List comprehension',p:"Cria uma lista nova em uma linha: `[expressão for item in sequência]`. É o mesmo que um for com append, só que mais curto.",c:`quadrados = []
+for n in range(5):
+    quadrados.append(n ** 2)
+
+# o mesmo, em uma linha:
+quadrados = [n ** 2 for n in range(5)]   # [0, 1, 4, 9, 16]`},
+{t:'Com filtro',p:"Um `if` no final escolhe quais itens entram. Com chaves e `k: v` você faz o mesmo com dicionários.",c:`pares = [n for n in range(10) if n % 2 == 0]   # [0, 2, 4, 6, 8]
+nomes = ['ana', 'bia']
+maiusc = [x.upper() for x in nomes]          # ['ANA', 'BIA']
+
+idades = {'Ana': 20, 'Bia': 17}
+maiores = {k: v for k, v in idades.items() if v >= 18}   # {'Ana': 20}`},
+{t:'set: sem repetição',p:"`set` é uma coleção sem itens repetidos e sem ordem. Assim como o dicionário, usa **hash**: testar `x in conjunto` é rápido mesmo com milhões de itens. Tem união `|`, interseção `&` e diferença `-`.",c:`nums = [3, 1, 3, 2, 1]
+print(set(nums))        # {1, 2, 3}
+print(len(set(nums)))   # 3
+
+a = {1, 2, 3}
+b = {2, 3, 4}
+print(a & b)   # {2, 3}
+print(a | b)   # {1, 2, 3, 4}
+print(a - b)   # {1}
+vazio = set()  # {} sozinho cria um dict!`}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:'print([n * 2 for n in [1, 2, 3]])',o:['[2, 4, 6]','[1, 2, 3, 1, 2, 3]','[1, 2, 3]','12'],a:0,e:'Cada n vira n * 2.'},
+{k:'mc',q:'O que aparece na tela?',c:"print([c for c in 'python' if c in 'aeiou'])",o:["['o']","['p', 'y', 't', 'h', 'n']","'o'","[]"],a:0,e:'Só entram as letras que estão em aeiou.'},
+{k:'mc',q:'O que aparece na tela?',c:'print(len(set([1, 1, 2, 2, 2, 3])))',o:['3','6','1','2'],a:0,e:'O set tira as repetições: {1, 2, 3}.'},
+{k:'mc',q:'O que aparece na tela?',c:'x = {}\nprint(type(x))',o:["<class 'dict'>","<class 'set'>","<class 'list'>","<class 'tuple'>"],a:0,e:'{} vazio é dicionário. Conjunto vazio se cria com set().'},
+{k:'mc',q:'O que aparece na tela?',c:'print({1, 2, 3} & {2, 3, 4})',o:['{2, 3}','{1, 2, 3, 4}','{1}','{4}'],a:0,e:'& é a interseção: o que está nos dois.'},
+{k:'in',q:'Complete para pegar só os pares.',c:'pares = [n for n in nums ___ n % 2 == 0]',a:['if'],e:'O filtro vai no final, com if.'},
+{k:'ord',q:'Monte a lista dos quadrados de 0 a 3.',a:['[','n ** 2','for','n','in','range(4)',']'],x:['if','append('],e:'[n ** 2 for n in range(4)]'},
+{k:'code',q:'Escreva tem_duplicado(nums): devolve True se algum número aparece mais de uma vez, senão False. (No LeetCode: Contains Duplicate.)',c:`def tem_duplicado(nums):
+    pass`,t:[['tem_duplicado([1, 2, 3, 1])','True'],['tem_duplicado([1, 2, 3, 4])','False'],['tem_duplicado([])','False'],['tem_duplicado([7, 7])','True']],sol:`def tem_duplicado(nums):
+    return len(set(nums)) != len(nums)`,e:'Se o set ficou menor que a lista, alguma coisa se repetia. É O(n).'},
+{k:'code',q:'Escreva quadrados_pares(nums): devolve uma lista com o quadrado de cada número par, na mesma ordem. Tente em uma linha.',c:`def quadrados_pares(nums):
+    pass`,t:[['quadrados_pares([1, 2, 3, 4])','[4, 16]'],['quadrados_pares([])','[]'],['quadrados_pares([5, 7])','[]'],['quadrados_pares([-2, 0])','[4, 0]']],sol:`def quadrados_pares(nums):
+    return [n ** 2 for n in nums if n % 2 == 0]`,e:'Expressão (n ** 2), laço (for n in nums) e filtro (if n % 2 == 0).'}],
+proj:'Pegue um desafio de listas que você já fez, como o 82 (separar pares e ímpares), e reescreva usando list comprehension.'},
+
+{id:'poo',aula:'',t:'Classes e objetos',why:'class, __init__, self e métodos',p:'media',min:9,
+teo:[
+{t:'Classe é o molde, objeto é a coisa',p:"Uma **classe** descreve como algo é (atributos) e o que ele faz (métodos). Cada **objeto** criado a partir dela tem os próprios valores. Por convenção, o nome da classe começa com maiúscula.",c:`class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+    def apresentar(self):
+        return f'Oi, eu sou {self.nome}'
+
+p = Pessoa('Ana', 25)
+print(p.nome)           # Ana
+print(p.apresentar())   # Oi, eu sou Ana`},
+{t:'__init__ e self',p:"`__init__` roda sozinho quando o objeto é criado e guarda os dados iniciais. `self` é o próprio objeto: é por ele que um método acessa os atributos. Todo método recebe `self` como primeiro parâmetro, mas você não passa ele na chamada."},
+{t:'Métodos mudam o estado',p:"Métodos podem alterar os atributos do objeto. O exemplo mais clássico de entrevista é a conta bancária.",c:`class Conta:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def depositar(self, valor):
+        self.saldo += valor
+
+c = Conta('Bia')
+c.depositar(50)
+print(c.saldo)   # 50`}],
+ex:[
+{k:'mc',q:'O que aparece na tela?',c:"class Gato:\n    def __init__(self, nome):\n        self.nome = nome\n\ng = Gato('Mia')\nprint(g.nome)",o:['Mia','nome','Gato','Erro'],a:0,e:'O __init__ guardou Mia em self.nome.'},
+{k:'mc',q:'Para que serve o self?',o:['Representa o próprio objeto dentro dos métodos','É o nome da classe','Cria uma cópia do objeto','Só é obrigatório no print'],a:0,tx:1,e:'É por self que o método lê e muda os atributos daquele objeto.'},
+{k:'mc',q:'Quando o __init__ roda?',o:['Automaticamente, ao criar o objeto','Só quando você chama obj.__init__()','Quando o programa termina','Nunca'],a:0,tx:1,e:'Gato(\'Mia\') já chama o __init__ por baixo dos panos.'},
+{k:'mc',q:'O que aparece na tela?',c:"class Contador:\n    def __init__(self):\n        self.n = 0\n\n    def soma(self):\n        self.n += 1\n\na = Contador()\nb = Contador()\na.soma()\na.soma()\nb.soma()\nprint(a.n, b.n)",o:['2 1','3 3','1 1','2 0'],a:0,e:'Cada objeto tem o próprio n.'},
+{k:'in',q:'Complete o primeiro parâmetro.',c:"class Carro:\n    def __init__(___, modelo):\n        self.modelo = modelo",a:['self'],e:'O primeiro parâmetro de todo método é self.'},
+{k:'code',q:'Complete a classe Conta: depositar(valor) soma ao saldo; sacar(valor) tira do saldo e devolve True, mas, se não houver saldo suficiente, não muda nada e devolve False.',c:`class Conta:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def depositar(self, valor):
+        pass
+
+    def sacar(self, valor):
+        pass`,t:[["c = Conta('Ana', 100)\nc.depositar(50)\nc.saldo",'150'],["c = Conta('Ana', 100)\nc.sacar(30)",'True'],["c = Conta('Ana', 100)\nc.sacar(30)\nc.saldo",'70'],["c = Conta('Ana', 100)\nc.sacar(500)",'False'],["c = Conta('Ana', 100)\nc.sacar(500)\nc.saldo",'100']],sol:`class Conta:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def depositar(self, valor):
+        self.saldo += valor
+
+    def sacar(self, valor):
+        if valor > self.saldo:
+            return False
+        self.saldo -= valor
+        return True`,e:'Repare que o saque recusado não mexe no saldo: o return False sai antes.'},
+{k:'code',q:'Crie a classe Retangulo(larg, alt) com os métodos area() e perimetro().',c:`class Retangulo:
+    # crie o __init__, area e perimetro
+    pass`,t:[['Retangulo(3, 4).area()','12'],['Retangulo(3, 4).perimetro()','14'],['Retangulo(5, 5).area()','25'],['Retangulo(2, 7).perimetro()','18']],sol:`class Retangulo:
+    def __init__(self, larg, alt):
+        self.larg = larg
+        self.alt = alt
+
+    def area(self):
+        return self.larg * self.alt
+
+    def perimetro(self):
+        return 2 * (self.larg + self.alt)`,e:'O __init__ guarda as medidas; os métodos usam self para ler.'}],
+proj:'Crie uma classe Aluno com nome e uma lista de notas, um método adicionar_nota(n) e um método media(). Crie dois alunos e mostre a média de cada um.'},
+
+{id:'algo',aula:'',t:'Problemas clássicos',why:'dicionário como hash, complexidade e os problemas que mais caem',p:'alta',min:14,
+teo:[
+{t:'Complexidade em uma frase',p:"O entrevistador quer saber quanto tempo seu código leva quando a entrada cresce. Um for passando pela lista é **O(n)**. Um for dentro de outro é **O(n²)**: com 10 mil itens, são 100 milhões de passos. Buscar numa lista com `in` é O(n); buscar num **dict** ou **set** é **O(1)**, por causa do hash.",c:`nums = list(range(1_000_000))
+999_999 in nums      # lento: olha item por item
+vistos = set(nums)
+999_999 in vistos    # rápido: vai direto pelo hash`},
+{t:'Padrão 1: contar com dicionário',p:"Muito problema se resolve contando ocorrências: anagramas, letra mais frequente, item repetido.",c:`def contar(texto):
+    cont = {}
+    for c in texto:
+        cont[c] = cont.get(c, 0) + 1
+    return cont
+
+contar('arara')   # {'a': 3, 'r': 2}`},
+{t:'Padrão 2: guardar o que já viu',p:"O famoso **Two Sum**: achar as posições de dois números que somam o alvo. Com dois for é O(n²). Guardando cada número já visto num dicionário (valor → posição), basta uma passada: O(n).",c:`def two_sum(nums, alvo):
+    vistos = {}
+    for i, n in enumerate(nums):
+        falta = alvo - n
+        if falta in vistos:
+            return [vistos[falta], i]
+        vistos[n] = i
+    return []`},
+{t:'Como se comportar',p:"Antes de codar, repita o problema com suas palavras e pergunte sobre os casos-limite (lista vazia? números negativos?). Fale em voz alta. Faça primeiro a solução simples que funciona e depois melhore. No fim, teste com um exemplo na mão."}],
+ex:[
+{k:'mc',q:'Qual é a complexidade?',c:'for a in nums:\n    for b in nums:\n        print(a, b)',o:['O(n²)','O(n)','O(1)','O(2n)'],a:0,e:'Para cada item, passa por todos de novo: n × n.'},
+{k:'mc',q:'Por que x in conjunto é mais rápido que x in lista?',o:['O set usa hash e vai direto ao item','O set fica sempre ordenado','A lista não aceita in','Não é mais rápido'],a:0,tx:1,e:'A lista é percorrida item por item; o set calcula onde o item estaria.'},
+{k:'mc',q:'O que aparece na tela?',c:"cont = {}\nfor c in 'banana':\n    cont[c] = cont.get(c, 0) + 1\nprint(cont['n'])",o:['2','3','1','KeyError'],a:0,e:'b-a-n-a-n-a: dois n.'},
+{k:'mc',q:'Com a função two_sum da teoria, o que two_sum([3, 2, 4], 6) devolve?',o:['[1, 2]','[0, 0]','[0, 2]','[]'],a:0,e:'2 + 4 = 6, nas posições 1 e 2. O 3 não pode ser usado duas vezes.'},
+{k:'code',q:"Escreva fizzbuzz(n): devolve uma lista de textos de 1 até n, trocando múltiplos de 3 por 'Fizz', de 5 por 'Buzz' e de ambos por 'FizzBuzz'.",c:`def fizzbuzz(n):
+    pass`,t:[['fizzbuzz(5)',"['1', '2', 'Fizz', '4', 'Buzz']"],['fizzbuzz(15)[-1]',"'FizzBuzz'"],['len(fizzbuzz(30))','30'],['fizzbuzz(0)','[]']],sol:`def fizzbuzz(n):
+    res = []
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            res.append('FizzBuzz')
+        elif i % 3 == 0:
+            res.append('Fizz')
+        elif i % 5 == 0:
+            res.append('Buzz')
+        else:
+            res.append(str(i))
+    return res`,e:'Teste o 15 primeiro: se testar o 3 antes, o 15 vira só Fizz.'},
+{k:'code',q:'Escreva eh_anagrama(a, b): True se as duas palavras têm exatamente as mesmas letras nas mesmas quantidades, sem diferenciar maiúsculas de minúsculas.',c:`def eh_anagrama(a, b):
+    pass`,t:[["eh_anagrama('amor', 'roma')",'True'],["eh_anagrama('Roma', 'Amor')",'True'],["eh_anagrama('abc', 'abd')",'False'],["eh_anagrama('aab', 'abb')",'False'],["eh_anagrama('ab', 'abc')",'False']],sol:`def eh_anagrama(a, b):
+    return sorted(a.lower()) == sorted(b.lower())`,e:'Ordenar é O(n log n). Contando letras com dicionário fica O(n), e vale comentar isso na entrevista.'},
+{k:'code',q:'Escreva two_sum(nums, alvo): devolve [i, j] com as posições de dois números diferentes que somam o alvo, ou [] se não houver. Tente fazer em uma passada só.',c:`def two_sum(nums, alvo):
+    pass`,t:[['two_sum([2, 7, 11, 15], 9)','[0, 1]'],['two_sum([3, 2, 4], 6)','[1, 2]'],['two_sum([3, 3], 6)','[0, 1]'],['two_sum([1, 2], 7)','[]']],sol:`def two_sum(nums, alvo):
+    vistos = {}
+    for i, n in enumerate(nums):
+        falta = alvo - n
+        if falta in vistos:
+            return [vistos[falta], i]
+        vistos[n] = i
+    return []`,e:'O dicionário guarda valor → posição. Para cada número, pergunta se o que falta já apareceu.'},
+{k:'code',q:'Escreva eh_palindromo(s): True se o texto é igual de trás para frente, ignorando espaços e maiúsculas.',c:`def eh_palindromo(s):
+    pass`,t:[["eh_palindromo('arara')",'True'],["eh_palindromo('A sacada da casa')",'True'],["eh_palindromo('python')",'False'],["eh_palindromo('')",'True']],sol:`def eh_palindromo(s):
+    limpo = s.replace(' ', '').lower()
+    return limpo == limpo[::-1]`,e:'[::-1] inverte a string: é o fatiamento com passo negativo da aula 09.'},
+{k:'code',q:'Escreva mais_frequente(texto): devolve a letra que mais aparece, sem contar espaços. Em caso de empate, a que apareceu primeiro.',c:`def mais_frequente(texto):
+    pass`,t:[["mais_frequente('banana')","'a'"],["mais_frequente('abcabcc')","'c'"],["mais_frequente('xyz')","'x'"],["mais_frequente('a b b')","'b'"]],sol:`def mais_frequente(texto):
+    cont = {}
+    for c in texto:
+        if c != ' ':
+            cont[c] = cont.get(c, 0) + 1
+    return max(cont, key=cont.get)`,e:'O dicionário mantém a ordem de inserção e o max devolve o primeiro maior: isso resolve o empate.'}],
+proj:'Resolva no LeetCode, sem olhar a solução: Two Sum, Valid Anagram, Contains Duplicate e Valid Palindrome. Cronometre 20 minutos para cada um e fale em voz alta enquanto resolve.'},
+
+{id:'simul',aula:'',t:'Simulado de entrevista',why:'6 problemas para escrever do zero, como no dia',p:'alta',min:25,
+teo:[
+{t:'Como fazer o simulado',p:"Aqui só tem problemas de código. Leia, pense em voz alta, escreva e rode os testes quantas vezes quiser: só conta como erro se você pedir a solução. Tente fazer cada um em até 15 minutos e, antes de rodar, preveja o resultado de um teste na cabeça."}],
+ex:[
+{k:'code',q:'Escreva inverter_palavras(frase): devolve a frase com as palavras na ordem inversa.',c:`def inverter_palavras(frase):
+    pass`,t:[["inverter_palavras('eu gosto de python')","'python de gosto eu'"],["inverter_palavras('oi')","'oi'"],["inverter_palavras('')","''"]],sol:`def inverter_palavras(frase):
+    return ' '.join(frase.split()[::-1])`,e:'split quebra, [::-1] inverte a lista e join junta de novo.'},
+{k:'code',q:'Escreva segundo_maior(nums): devolve o segundo maior valor diferente, ou None se ele não existir.',c:`def segundo_maior(nums):
+    pass`,t:[['segundo_maior([3, 1, 4, 4, 2])','3'],['segundo_maior([5, 5])','None'],['segundo_maior([7])','None'],['segundo_maior([-1, -5])','-5']],sol:`def segundo_maior(nums):
+    unicos = sorted(set(nums))
+    if len(unicos) < 2:
+        return None
+    return unicos[-2]`,e:'O set tira o 4 repetido; sem isso, [3, 1, 4, 4, 2] daria 4.'},
+{k:'code',q:'Escreva contar_vogais(s): devolve quantas vogais (a, e, i, o, u) o texto tem, sem diferenciar maiúsculas.',c:`def contar_vogais(s):
+    pass`,t:[["contar_vogais('Python')",'1'],["contar_vogais('AEIOU')",'5'],["contar_vogais('xyz')",'0'],["contar_vogais('banana')",'3']],sol:`def contar_vogais(s):
+    return sum(1 for c in s.lower() if c in 'aeiou')`,e:'Um for com contador também vale; o sum com gerador é a versão curta.'},
+{k:'code',q:'Escreva primeiro_unico(s): devolve a posição do primeiro caractere que não se repete, ou -1 se todos se repetem.',c:`def primeiro_unico(s):
+    pass`,t:[["primeiro_unico('leetcode')",'0'],["primeiro_unico('loveleetcode')",'2'],["primeiro_unico('aabb')",'-1'],["primeiro_unico('')",'-1']],sol:`def primeiro_unico(s):
+    cont = {}
+    for c in s:
+        cont[c] = cont.get(c, 0) + 1
+    for i, c in enumerate(s):
+        if cont[c] == 1:
+            return i
+    return -1`,e:'Duas passadas: uma para contar, outra para achar o primeiro com contagem 1. Continua O(n).'},
+{k:'code',q:'Escreva mesclar(a, b): recebe duas listas já ordenadas e devolve uma lista ordenada com todos os itens. Tente sem usar sort.',c:`def mesclar(a, b):
+    pass`,t:[['mesclar([1, 3, 5], [2, 4])','[1, 2, 3, 4, 5]'],['mesclar([], [1])','[1]'],['mesclar([1, 1], [1])','[1, 1, 1]'],['mesclar([4, 9], [])','[4, 9]']],sol:`def mesclar(a, b):
+    i = j = 0
+    res = []
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            res.append(a[i])
+            i += 1
+        else:
+            res.append(b[j])
+            j += 1
+    return res + a[i:] + b[j:]`,e:'Dois índices andando juntos: é a base do merge sort. O while da aula 14 em ação.'},
+{k:'code',q:'Escreva soma_digitos(n): devolve a soma dos dígitos de um inteiro não negativo.',c:`def soma_digitos(n):
+    pass`,t:[['soma_digitos(123)','6'],['soma_digitos(9)','9'],['soma_digitos(0)','0'],['soma_digitos(1001)','2']],sol:`def soma_digitos(n):
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    return total`,e:'% 10 pega o último dígito e // 10 tira ele: os operadores da aula 07. Também dá com sum(int(d) for d in str(n)).'}],
+proj:'Peça para alguém escolher 2 problemas fáceis do LeetCode que você ainda não viu e resolva com o cronômetro ligado, explicando em voz alta. É o ensaio mais próximo da entrevista de verdade.'}
 ]}
 ];
 
@@ -527,7 +803,7 @@ const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>fmt(new Date());
-const VID={'06':'hdDHg1p3YVc','07':'Vw6gLypRKmY','09':'a7DH88vk2Sk','10':'K10u3XIf1-Q','12':'j9bYDjaAYzw','13':'cL4YDtFnCt4','14':'LH6OIn2lBaI','15':'1OFp_-R2B2A','16':'0LB3FSfjvao','17':'N1hTsbW50eM','18':'YV_JQmZNFsk','19':'ZWj8o692qGY','20':'ezfr9d7wd_k','21':'etjJ_4Eqrk8'},yt=n=>'https://www.youtube.com/watch?v='+VID[n.aula];
+const VID={'06':'hdDHg1p3YVc','07':'Vw6gLypRKmY','09':'a7DH88vk2Sk','10':'K10u3XIf1-Q','12':'j9bYDjaAYzw','13':'cL4YDtFnCt4','14':'LH6OIn2lBaI','15':'1OFp_-R2B2A','16':'0LB3FSfjvao','17':'N1hTsbW50eM','18':'YV_JQmZNFsk','19':'ZWj8o692qGY','20':'ezfr9d7wd_k','21':'etjJ_4Eqrk8'},yt=n=>VID[n.aula]?'https://www.youtube.com/watch?v='+VID[n.aula]:'https://www.youtube.com/results?search_query='+encodeURIComponent('Curso em Vídeo Python Aula '+n.aula+' '+n.t);
 
 /* destaque de sintaxe */
 const RX=/(#.*$)|((?:f)?(?:"""[\s\S]*?"""|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"))|\b(def|return|if|elif|else|for|while|in|break|True|False|None|and|or|not|del|global)\b|\b(print|input|int|float|str|bool|type|len|range|list|enumerate|sorted|help)\b(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
@@ -642,6 +918,7 @@ let R=null;
 function start(node,list){
   R={node,q:list.map(e=>({e,tries:0})),pos:0,hearts:5,miss:0,solved:0,uniq:list.length,teo:node.teo?0:-1,phase:node.teo?'teo':'ex',t0:Date.now()};
   closeSheet();
+  if(list.some(e=>e.k==='code'))pyStart();
   if(R.phase==='ex')prep();
   $('#ls').hidden=false;document.body.style.overflow='hidden';
   draw();
@@ -659,6 +936,7 @@ function prep(){
   const it=R.q[R.pos],e=it.e;
   R.sel=null;R.res=null;R.val='';
   if(e.k==='mc')R.order=shuffle(e.o.map((_,i)=>i));
+  if(e.k==='code'){R.val=e.c;R.run=null;R.busy=0}
   if(e.k==='ord'){R.bank=shuffle(e.a.concat(e.x||[]).map((t,i)=>({t,i})));R.pick=[]}
 }
 function closeLesson(){$('#ls').hidden=true;document.body.style.overflow='';R=null;renderHome()}
@@ -671,7 +949,7 @@ function draw(){
   foot.className='lfoot';
   if(R.phase==='teo'){
     const T=R.node.teo,t=T[R.teo];
-    body.innerHTML='<div class="lin teo"><div class="dots">'+T.map((_,i)=>'<i class="'+(i<=R.teo?'on':'')+'"></i>').join('')+'</div><span class="tag">Teoria '+(R.teo+1)+' de '+T.length+' · Aula '+R.node.aula+'</span><h2>'+esc(t.t)+'</h2><p>'+md(t.p)+'</p>'+(t.c?'<pre class="code">'+hl(t.c)+'</pre>':'')+(R.teo===0?'<p><a href="'+yt(R.node)+'" target="_blank" rel="noopener">Ver a aula completa no YouTube</a></p>':'')+'</div>';
+    body.innerHTML='<div class="lin teo"><div class="dots">'+T.map((_,i)=>'<i class="'+(i<=R.teo?'on':'')+'"></i>').join('')+'</div><span class="tag">Teoria '+(R.teo+1)+' de '+T.length+(R.node.aula?' · Aula '+R.node.aula:' · Extra')+'</span><h2>'+esc(t.t)+'</h2><p>'+md(t.p)+'</p>'+(t.c?'<pre class="code">'+hl(t.c)+'</pre>':'')+(R.teo===0&&R.node.aula?'<p><a href="'+yt(R.node)+'" target="_blank" rel="noopener">Ver a aula completa no YouTube</a></p>':'')+'</div>';
     foot.innerHTML='<div class="fin"><button class="btn ghost" id="fBack"'+(R.teo===0?' disabled':'')+'>Voltar</button><button class="btn" id="fNext">'+(R.teo===T.length-1?'Praticar':'Próximo')+'</button></div>';
     return;
   }
@@ -695,6 +973,10 @@ function draw(){
     const inp='<input id="blank" class="'+cls+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Resposta" value="'+esc(R.val)+'"'+(done?' readonly':'');
     if(code.includes('___'))h+='<pre class="code">'+code.replace('___',inp+' style="width:'+Math.max(4,(R.val.length||3)+2)+'ch">')+'</pre>';
     else h+='<pre class="code">'+code+'</pre><label class="out">Saída<span class="code">'+inp+' placeholder="digite aqui">'+'</span></label>';
+  }else if(e.k==='code'){
+    h+='<textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Seu código" rows="'+Math.max(8,R.val.split('\n').length+2)+'"'+(done||R.busy?' readonly':'')+'>'+esc(R.val)+'</textarea>';
+    if(!done)h+='<p class="hint">Rode os testes quantas vezes quiser: só conta como erro se você pedir a solução. Ctrl+Enter também roda.</p>';
+    h+=testsHtml(e);
   }else if(e.c)h+='<pre class="code">'+hl(e.c)+'</pre>';
   if(e.k==='mc'){
     h+='<div class="opts">'+R.order.map((oi,k)=>{
@@ -712,24 +994,30 @@ function draw(){
   body.innerHTML=h+'</div>';
   drawFoot();
   const inp=$('#blank');
+  const ed=$('#ed');
+  if(ed&&!done)ed.addEventListener('input',()=>{R.val=ed.value;drawFoot()});
   if(inp&&!done){inp.focus();inp.addEventListener('input',()=>{R.val=inp.value;if(inp.closest('pre'))inp.style.width=Math.max(4,inp.value.length+2)+'ch';drawFoot()})}
 }
 function ready(){
   const e=R.q[R.pos].e;
-  return e.k==='mc'?R.sel!==null:e.k==='in'?R.val.trim()!=='':R.pick.length>0;
+  return e.k==='mc'?R.sel!==null:e.k==='in'||e.k==='code'?R.val.trim()!=='':R.pick.length>0;
 }
 function drawFoot(){
   const foot=$('#lfoot');
   if(!R.res){
     foot.className='lfoot';
+    if(R.q[R.pos].e.k==='code'){
+      foot.innerHTML='<div class="fin"><button class="lnk" id="fSkipQ"'+(R.busy?' disabled':'')+'>Ver solução</button><button class="btn" id="fRun"'+(ready()&&!R.busy?'':' disabled')+'>'+(R.busy?(PS==='ready'?'Rodando…':'Carregando o Python…'):'Rodar testes')+'</button></div>';
+      return;
+    }
     foot.innerHTML='<div class="fin"><button class="lnk" id="fSkipQ">Não sei</button><button class="btn" id="fCheck"'+(ready()?'':' disabled')+'>Verificar</button></div>';
     return;
   }
   const e=R.q[R.pos].e,ok=R.res.ok;
   foot.className='lfoot '+(ok?'good':'bad');
-  const right=e.k==='mc'?e.o[e.a]:e.k==='in'?e.a[0]:(e.ln?e.a.join(' / '):e.a.join(' '));
+  const right=e.k==='code'?e.sol:e.k==='mc'?e.o[e.a]:e.k==='in'?e.a[0]:(e.ln?e.a.join(' / '):e.a.join(' '));
   foot.innerHTML='<div class="fin"><div class="fb" role="status"><h4>'+(ok?['Mandou bem!','Isso aí!','Certinho!'][Math.floor(Math.random()*3)]:'Resposta certa:')+'</h4>'+
-    (ok?'':'<p class="mono" style="font-weight:700;margin-bottom:4px">'+esc(right)+'</p>')+(e.e?'<p>'+esc(e.e)+'</p>':'')+'</div><button class="btn" id="fCont">Continuar</button></div>';
+    (ok?'':e.k==='code'?'<pre class="code sol">'+hl(e.sol)+'</pre>':'<p class="mono" style="font-weight:700;margin-bottom:4px">'+esc(right)+'</p>')+(e.e?'<p>'+esc(e.e)+'</p>':'')+'</div><button class="btn" id="fCont">Continuar</button></div>';
   $('#fCont').focus();
 }
 const norm=s=>String(s).trim().replace(/"/g,"'").replace(/\s+/g,'');
@@ -738,6 +1026,7 @@ function check(giveUp){
   if(!giveUp){
     if(e.k==='mc')ok=R.sel===e.a;
     else if(e.k==='in')ok=e.a.some(a=>norm(a)===norm(R.val));
+    else if(e.k==='code')ok=!!R.run?.rows?.every(r=>r[0]);
     else ok=R.pick.map(bi=>R.bank[bi].t).join('\u0001')===e.a.join('\u0001');
   }
   R.res={ok};
@@ -771,6 +1060,97 @@ function finish(){
   save();R.phase='end';draw();
 }
 
+/* ---------- Python no navegador (Pyodide num Worker) ---------- */
+const PYURL='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const RUNNER=`import json, sys, io
+def __run(src, tests):
+    tests = json.loads(tests)
+    old = sys.stdout
+    sys.stdout = io.StringIO()
+    try:
+        ns = {'__name__': '__aluno__'}
+        try:
+            exec(src, ns)
+        except BaseException as ex:
+            return json.dumps({'err': type(ex).__name__ + ': ' + str(ex)})
+        out = []
+        for expr, exp in tests:
+            env = dict(ns)
+            lines = expr.split('\\n')
+            try:
+                if len(lines) > 1:
+                    exec('\\n'.join(lines[:-1]), env)
+                got = eval(lines[-1], env)
+                want = eval(exp, {})
+                if isinstance(want, bool) or want is None:
+                    ok = got is want
+                else:
+                    ok = type(got) is not bool and got == want
+                out.append([bool(ok), repr(got)])
+            except BaseException as ex:
+                out.append([False, type(ex).__name__ + ': ' + str(ex)])
+        return json.dumps({'res': out})
+    finally:
+        sys.stdout = old
+`;
+const WORKER="importScripts('"+PYURL+"pyodide.js');\nconst P=loadPyodide({indexURL:'"+PYURL+"'}).then(p=>{p.runPython("+JSON.stringify(RUNNER)+");postMessage({ready:1});return p},e=>{postMessage({fail:String(e)});throw e});\nonmessage=async m=>{let p;try{p=await P}catch(e){return}try{p.globals.set('SRC',m.data.src);p.globals.set('TESTS',m.data.tests);postMessage({id:m.data.id,r:p.runPython('__run(SRC, TESTS)')})}catch(e){postMessage({id:m.data.id,err:String(e)})}};";
+let PW=null,PS='off',PQ={},PN=0;
+function pyKill(msg){
+  if(PW)PW.terminate();PW=null;PS='off';
+  const q=PQ;PQ={};Object.values(q).forEach(f=>f({err:msg}));
+}
+const LOADFAIL='Não consegui carregar o Python. Confira a internet e tente de novo.';
+function pyStart(){
+  if(PW)return;
+  try{PW=new Worker(URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'})))}catch(e){PW=null;return}
+  PS='loading';
+  PW.onmessage=m=>{
+    const d=m.data;
+    if(d.ready){PS='ready';if(R&&R.busy)drawFoot();return}
+    if(d.fail){pyKill(LOADFAIL);return}
+    const f=PQ[d.id];if(f){delete PQ[d.id];f(d)}
+  };
+  PW.onerror=ev=>{ev.preventDefault?.();pyKill(LOADFAIL)};
+}
+function pyRun(src,tests){
+  return new Promise(res=>{
+    pyStart();
+    if(!PW)return res({err:'Este navegador não conseguiu iniciar o Python.'});
+    const id=++PN,wasReady=PS==='ready';
+    PQ[id]=res;
+    PW.postMessage({id,src,tests:JSON.stringify(tests)});
+    setTimeout(()=>{if(PQ[id]){delete PQ[id];pyKill(wasReady?'':LOADFAIL);res({err:wasReady?'Tempo esgotado (6 s). Tem algum laço que nunca termina?':LOADFAIL})}},wasReady?6000:120000);
+  });
+}
+async function runCode(){
+  if(!R||R.busy||R.res)return;
+  const e=R.q[R.pos].e;
+  R.busy=1;R.run=null;draw();
+  const d=await pyRun(R.val,e.t);
+  if(!R||R.q[R.pos]?.e!==e||R.res)return;
+  R.busy=0;
+  if(d.err)R.run={err:d.err};
+  else{const o=JSON.parse(d.r);R.run=o.err?{err:o.err}:{rows:o.res}}
+  if(R.run.rows&&R.run.rows.every(r=>r[0]))check();
+  else{draw();$('#ed')?.focus()}
+}
+function testsHtml(e){
+  const rr=R.run;
+  let h='<div class="tests"><p class="th">Testes</p>';
+  if(rr&&rr.err)h+='<p class="terr">'+esc(rr.err)+'</p>';
+  h+=e.t.map((t,i)=>{
+    const r=rr&&rr.rows&&rr.rows[i],c=r?(r[0]?' ok':' no'):'';
+    return'<div class="trow'+c+'"><span class="ti">'+(r?(r[0]?'✓':'✗'):'·')+'</span><code>'+esc(t[0].replace(/\n/g,'; '))+'</code><span class="tw">deve dar <code>'+esc(t[1])+'</code>'+(r&&!r[0]?' · deu <code>'+esc(r[1])+'</code>':'')+'</span></div>';
+  }).join('');
+  return h+'</div>';
+}
+function edIns(t,txt){
+  const a=t.selectionStart,b=t.selectionEnd;
+  t.value=t.value.slice(0,a)+txt+t.value.slice(b);
+  t.selectionStart=t.selectionEnd=a+txt.length;
+  R.val=t.value;drawFoot();
+}
+
 /* ---------- Eventos ---------- */
 $('#path').addEventListener('click',ev=>{const b=ev.target.closest('.node');if(b)openSheet(+b.dataset.i)});
 $('#sh').addEventListener('click',ev=>{
@@ -798,6 +1178,7 @@ $('#lfoot').addEventListener('click',ev=>{
   if(id==='fNext'){if(R.teo<R.node.teo.length-1){R.teo++;draw()}else{R.phase='ex';prep();draw()}$('#lbody').scrollTop=0}
   else if(id==='fBack'){if(R.teo>0){R.teo--;draw()}}
   else if(id==='fCheck'){if(ready())check()}
+  else if(id==='fRun')runCode();
   else if(id==='fSkipQ')check(true);
   else if(id==='fCont')next();
   else if(id==='fDone'||id==='fQuit')closeLesson();
@@ -807,6 +1188,19 @@ document.addEventListener('keydown',ev=>{
   if(!$('#sh').hidden&&ev.key==='Escape'){closeSheet();return}
   if(!R)return;
   if(ev.key==='Escape'){closeLesson();return}
+  if(ev.target.id==='ed'){
+    const t=ev.target;
+    if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();$('#fRun:not([disabled])')?.click();return}
+    if(t.readOnly)return;
+    if(ev.key==='Tab'&&!ev.shiftKey){ev.preventDefault();edIns(t,'    ');return}
+    if(ev.key==='Enter'){
+      ev.preventDefault();
+      const before=t.value.slice(0,t.selectionStart),line=before.slice(before.lastIndexOf('\n')+1);
+      const ind=line.match(/^ */)[0]+(/:\s*$/.test(line)?'    ':'');
+      edIns(t,'\n'+ind);
+    }
+    return;
+  }
   if(ev.key==='Enter'){
     const b=$('#fCont')||$('#fCheck:not([disabled])')||$('#fNext')||$('#fDone')||$('#fRetry');
     if(b){ev.preventDefault();b.click()}
