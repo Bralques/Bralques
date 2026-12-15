@@ -221,7 +221,7 @@ teo:[
 {t:'Os 4 tipos primitivos',p:"Todo valor em Python tem um tipo. Os primitivos da aula são `int` (inteiro), `float` (real, com ponto), `bool` (lógico: True ou False) e `str` (texto, entre aspas).",c:"idade = 25        # int\npeso = 72.5       # float\nativo = True      # bool\nnome = 'Ana'      # str"},
 {t:'input() sempre devolve texto',p:"Tudo que vem do `input()` é `str`, mesmo que a pessoa digite um número. Para fazer contas, converta com `int()` ou `float()`. Para descobrir o tipo, use `type()`.",c:"n1 = int(input('Primeiro número: '))\nn2 = int(input('Segundo número: '))\ns = n1 + n2\nprint(type(s))   # <class 'int'>"},
 {t:'Mostrando com format',p:"Na aula, o Guanabara usa `{}` como espaço reservado e `.format()` para preencher, na ordem dos valores.",c:"print('A soma entre {} e {} vale {}'.format(n1, n2, s))"},
-{t:'Perguntando sobre o texto',p:"Métodos que começam com `is` respondem True ou False: `isnumeric()`, `isalpha()`, `isalnum()`, `isupper()`, `islower()`, `isspace()`.",c:"a = input('Digite algo: ')   # digitou 42\nprint(a.isnumeric())         # True\nprint(a.isalpha())           # False"}],
+{t:'Perguntando sobre o texto',p:"Métodos que começam com `is` respondem True ou False: `isnumeric()`, `isalpha()`, `isalnum()`, `isupper()`, `islower()`, `isspace()` e `istitle()`. Lembre também da aula: `bool('')` é False, e 7 e 7.0 têm o mesmo valor mas tipos diferentes.",c:"a = input('Digite algo: ')   # digitou 42\nprint(a.isnumeric())         # True\nprint(a.isalpha())           # False"}],
 ex:[
 {k:'mc',q:'Qual é o tipo do valor 7.0?',o:['float','int','str','bool'],a:0,e:'Tem ponto decimal, então é float, mesmo terminando em .0.'},
 {k:'mc',q:'A pessoa digitou 5. O que type(n) mostra?',c:"n = input('Digite um número: ')",o:["<class 'str'>","<class 'int'>","<class 'float'>","<class 'bool'>"],a:0,e:'input() sempre devolve str, não importa o que foi digitado.'},
@@ -232,8 +232,10 @@ ex:[
 {k:'mc',q:'O que aparece na tela?',c:"a = 'Python3'\nprint(a.isalnum())",o:['True','False'],a:0,e:'isalnum() é True quando só há letras e números, sem espaços ou símbolos.'},
 {k:'in',q:'Digite o que aparece na tela.',c:"print(float('3.5') + 1)",a:['4.5'],e:'float() transforma o texto em 3.5; somando 1 dá 4.5.'},
 {k:'mc',q:'Por que este código dá erro?',c:"n = input('Número: ')\nprint(n + 1)",o:['n é str, e não dá para somar str com int','Faltou ponto e vírgula','print não aceita contas','input precisa de dois parênteses'],a:0,tx:1,e:'Converta antes: n = int(input(...)).'},
+{k:'mc',q:'O que aparece na tela?',c:"print(bool(''))",o:['False','True','None','Erro'],a:0,e:'Na aula: string vazia vira False; qualquer texto com conteúdo vira True.'},
+{k:'mc',q:'O que aparece na tela?',c:"n = float(input())   # digitou 4\nprint(n)",o:['4.0','4','\'4\'','Erro'],a:0,e:'float() sempre mostra com ponto: 4 vira 4.0.'},
 {k:'ord',q:'Monte a linha que mostra a soma usando format.',a:['print(',"'Soma: {}'",'.format(','s',')',')'],x:['input('],e:"print('Soma: {}'.format(s))"}],
-proj:'Leia algo pelo teclado e mostre o tipo primitivo e todas as informações possíveis: é numérico? é alfabético? é alfanumérico? está em maiúsculas? só tem espaços?'},
+proj:'Desafio 03: leia dois números e mostre a soma. Desafio 04: leia algo pelo teclado e mostre o tipo primitivo e todas as informações possíveis: é numérico? é alfabético? é alfanumérico? está em maiúsculas? só tem espaços?'},
 
 {id:'ops',aula:'07',t:'Operadores aritméticos',why:'+ - * /, //, % e ** (o % do par e ímpar)',p:'alta',min:7,
 teo:[
@@ -254,8 +256,13 @@ ex:[
 {k:'mc',q:'O que aparece na tela?',c:"print('{:.2f}'.format(10 / 3))",o:['3.33','3.333333','3','3.34'],a:0,e:':.2f mostra o float com 2 casas decimais.'},
 {k:'mc',q:'O que aparece na tela?',c:'print(81 ** (1/2))',o:['9.0','40.5','6561','81'],a:0,e:'Potência de 1/2 é raiz quadrada. Como 1/2 é float, o resultado é 9.0.'},
 {k:'mc',q:'Como fica a saída?',c:"print('Olá', end=' ')\nprint('Mundo')",o:['Olá Mundo, na mesma linha','Olá e Mundo em linhas separadas','Olá end Mundo','Dá erro'],a:0,tx:1,e:"end=' ' troca a quebra de linha por um espaço."},
+{k:'mc',q:'Qual o resultado?',c:'print(pow(4, 3))',o:['64','12','81','7'],a:0,e:'pow(4, 3) é o mesmo que 4 ** 3 = 64.'},
+{k:'mc',q:'Qual o resultado?',c:'print(3 * (5 + 4) ** 2)',o:['243','729','83','27'],a:0,e:'Exemplo da aula: (5 + 4) = 9, 9 ** 2 = 81, 3 * 81 = 243.'},
+{k:'in',q:'Digite o que aparece na tela.',c:'print(19 // 2)',a:['9'],e:'19 dividido por 2 dá 9 inteiro (sobra 1).'},
+{k:'mc',q:'O que aparece na tela?',c:"print('=' * 5)",o:['=====','=5','= * 5','Erro'],a:0,e:'Multiplicar string repete o texto, como o \'Oi\' * 5 da aula.'},
+{k:'mc',q:'O que {:=^20} faz com o nome?',c:"nome = 'Ana'\nprint('{:=^20}'.format(nome))",o:['Centraliza em 20 casas preenchendo com =','Alinha à direita em 20 casas','Repete o nome 20 vezes','Compara o nome com 20'],a:0,tx:1,e:'^ centraliza, 20 é a largura e = é o caractere de preenchimento.'},
 {k:'ord',q:'Monte a linha que mostra True quando n é par.',a:['print(','n','%','2','==','0',')'],x:['//','='],e:'print(n % 2 == 0)'}],
-proj:'Leia um número inteiro e mostre o dobro, o triplo e a raiz quadrada com 2 casas decimais. Depois mostre se ele é par usando o %.'},
+proj:'Desafios 05 a 13: antecessor e sucessor; dobro, triplo e raiz; média de duas notas; metros em cm e mm; tabuada; reais em dólar (US$1 = R$3,27); tinta para parede (1 litro pinta 2m²); preço com 5% de desconto; salário com 15% de aumento.'},
 
 {id:'texto',aula:'09',t:'Manipulando texto',why:'strings: posição, fatias, len, split, join, upper',p:'alta',min:9,
 teo:[
@@ -277,13 +284,18 @@ ex:[
 {k:'mc',q:'O que aparece na tela?',c:"print('banana'.count('a'))",o:['3','2','1','6'],a:0,e:'b-a-n-a-n-a: três letras a.'},
 {k:'mc',q:'O que aparece na tela?',c:FRASE+'dividido = frase.split()\nprint(dividido[2][3])',o:['e','V','d','í'],a:0,e:"dividido[2] é 'Vídeo'; a posição 3 de 'Vídeo' é 'e'."},
 {k:'mc',q:'O que aparece na tela?',c:"print('   oi   '.strip())",o:["oi","   oi","oi   ","   oi   "],a:0,e:'strip() remove os espaços das duas pontas.'},
+{k:'mc',q:'O que acontece?',c:FRASE+"frase[0] = 'J'",o:['Erro: string é imutável','frase vira Jurso em Vídeo Python','Nada muda e não dá erro','Cria uma nova variável'],a:0,tx:1,e:'Strings são imutáveis: não dá para trocar uma letra por posição.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+"frase.replace('Python', 'Android')\nprint(frase)",o:['Curso em Vídeo Python','Curso em Vídeo Android','Android','Erro'],a:0,e:'Como na aula: replace devolve uma nova string. Para mudar, faça frase = frase.replace(...).'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+"print(frase.count('o', 0, 13))",o:['1','3','0','2'],a:0,e:'Só conta do 0 até antes do 13: só o "o" de Curso.'},
+{k:'mc',q:'O que aparece na tela?',c:FRASE+'print(frase[9::3])',o:['VePh','Vdo','VídeoPython','Vído'],a:0,e:'Começa no 9 e pula de 3 em 3 até o fim.'},
 {k:'ord',q:'Monte a linha que mostra a frase toda em maiúsculas.',a:['print(','frase','.upper()',')'],x:['.lower()','.title()'],e:'print(frase.upper())'}],
-proj:'Leia o nome completo de uma pessoa e mostre: tudo em maiúsculas, tudo em minúsculas, quantas letras tem sem contar os espaços e quantas letras tem o primeiro nome.'},
+proj:'Desafios 22 a 27. Desafio 22: leia o nome completo de uma pessoa e mostre: tudo em maiúsculas, tudo em minúsculas, quantas letras tem sem contar os espaços e quantas letras tem o primeiro nome.'},
 
 {id:'cond1',aula:'10',t:'Condições (Parte 1)',why:'if e else',p:'duvida',min:6,
 teo:[
 {t:'if e else',p:"O `if` testa uma condição. Se for True, executa o bloco de baixo; se não, executa o bloco do `else`. A linha termina com `:` e o bloco é **indentado** com 4 espaços.",c:"tempo = int(input('Quantos anos tem seu carro? '))\nif tempo <= 3:\n    print('Carro novo')\nelse:\n    print('Carro velho')\nprint('--FIM--')"},
 {t:'Comparações',p:"`==` igual, `!=` diferente, `>`, `<`, `>=` e `<=`. Atenção: `=` **atribui** um valor, `==` **compara**.",c:"nota = 7\nprint(nota >= 6)   # True\nprint(nota == 10)  # False"},
+{t:'Outro exemplo da aula',p:"Comparando texto e calculando média com 1 casa decimal:",c:"nome = str(input('Qual é seu nome? '))\nif nome == 'Gustavo':\n    print('Que nome lindo você tem!')\nelse:\n    print('Seu nome é tão normal!')\nprint('Bom dia, {}!'.format(nome))\n\nmedia = (n1 + n2) / 2\nprint('Sua média foi {:.1f}'.format(media))"},
 {t:'Condição simplificada',p:"Quando o if/else é curto, a aula mostra que cabe em uma linha só:",c:"print('Carro novo' if tempo <= 3 else 'Carro velho')"}],
 ex:[
 {k:'mc',q:'Se tempo for 2, o que aparece?',c:"if tempo <= 3:\n    print('Carro novo')\nelse:\n    print('Carro velho')\nprint('--FIM--')",o:['Carro novo e depois --FIM--','Carro velho e depois --FIM--','Só Carro novo','Só --FIM--'],a:0,tx:1,e:'2 <= 3 é True, então roda o bloco do if. O --FIM-- está fora do if e sempre roda.'},
@@ -295,11 +307,12 @@ ex:[
 {k:'mc',q:'O que aparece na tela?',c:'print(5 != 5)',o:['False','True','5','Erro'],a:0,e:'!= significa diferente. 5 não é diferente de 5.'},
 {k:'mc',q:'O que aparece na tela?',c:"n1 = 8\nn2 = 5\nmedia = (n1 + n2) / 2\nif media >= 6:\n    print('Aprovado')\nelse:\n    print('Reprovado')",o:['Aprovado','Reprovado','6.5','Aprovado e Reprovado'],a:0,e:'(8 + 5) / 2 = 6.5, que é maior ou igual a 6.'},
 {k:'ord',q:'Monte a condição simplificada.',a:['print(',"'Aprovado'",'if','media >= 6','else',"'Reprovado'",')'],x:['elif'],e:"print('Aprovado' if media >= 6 else 'Reprovado')"}],
-proj:'Leia duas notas, calcule a média e mostre "Aprovado" se for 6 ou mais, senão "Reprovado". Depois reescreva usando a condição simplificada.'},
+proj:'Desafios 28 a 35 (adivinhação, multa de velocidade, par ou ímpar, viagem, ano bissexto, maior e menor, aumento, triângulo). Para treinar agora: leia duas notas, calcule a média e mostre "Aprovado" se for 6 ou mais, senão "Reprovado". Depois reescreva usando a condição simplificada.'},
 
 {id:'cond2',aula:'12',t:'Condições aninhadas',why:'if, elif e else (como no Weird / Not Weird)',p:'alta',min:8,
 teo:[
 {t:'elif: mais de dois caminhos',p:"`elif` quer dizer \"senão, se\". O Python testa de cima para baixo e executa **só o primeiro bloco verdadeiro**. O `else` pega o que sobrou.",c:"nome = input('Qual é seu nome? ')\nif nome == 'Gustavo':\n    print('Que nome bonito!')\nelif nome == 'Pedro' or nome == 'Maria':\n    print('Seu nome é bem popular no Brasil.')\nelse:\n    print('Seu nome é bem normal.')\nprint('Tenha um bom dia, {}!'.format(nome))"},
+{t:'Muitos elifs e o in',p:"Pode haver quantos `elif` quiser, o `else` é opcional e nunca existe `elif` sem `if`. A aula também usa `in` para ver se o nome está dentro de um texto.",c:"elif nome in 'Ana Cláudia Jéssica Juliana':\n    print('Belo nome feminino')"},
 {t:'Weird / Not Weird',p:"O desafio clássico: n ímpar é \"Weird\". Par de 2 a 5, \"Not Weird\". Par de 6 a 20, \"Weird\". Par maior que 20, \"Not Weird\". O Python aceita comparação encadeada, como `2 <= n <= 5`.",c:WEIRD},
 {t:'if dentro de if',p:"Também dá para colocar um if dentro de outro. Cada nível ganha mais 4 espaços de recuo.",c:"if n % 2 == 0:\n    if n > 20:\n        print('Par grande')\n    else:\n        print('Par pequeno')\nelse:\n    print('Ímpar')"}],
 ex:[
@@ -312,7 +325,7 @@ ex:[
 {k:'mc',q:'Com n = 8, o que aparece?',c:"if n % 2 == 0:\n    if n > 20:\n        print('Par grande')\n    else:\n        print('Par pequeno')\nelse:\n    print('Ímpar')",o:['Par pequeno','Par grande','Ímpar','Nada'],a:0,e:'8 é par, então entra no primeiro if. Como 8 não é maior que 20, cai no else de dentro.'},
 {k:'mc',q:'Com v = 95, o que aparece?',c:"v = 95\nif v > 80:\n    multa = (v - 80) * 7\n    print('Multa de R${}'.format(multa))\nelse:\n    print('Boa viagem!')",o:['Multa de R$105','Multa de R$15','Boa viagem!','Multa de R$665'],a:0,e:'(95 - 80) * 7 = 15 * 7 = 105.'},
 {k:'ord',ln:1,q:'Coloque as linhas na ordem certa.',a:['if n % 2 == 1:',"    print('Weird')",'elif n > 20:',"    print('Not Weird')",'else:',"    print('Depende')"],e:'if primeiro, depois elif, e o else sempre por último.'}],
-proj:'Leia um inteiro n e resolva o Weird / Not Weird. Teste com 3, 4, 18 e 24 e confira se bate com a regra.'}
+proj:'Desafios 36 a 45 (empréstimo de até 30% do salário, conversor de bases, maior número, alistamento aos 18, média com 5 e 7, categorias da natação, tipos de triângulo, IMC, formas de pagamento, jokenpô). E resolva o Weird / Not Weird: Teste com 3, 4, 18 e 24 e confira se bate com a regra.'}
 ]},
 
 {id:'m2',n:'Mundo 2',t:'Repetição',c:'#e8590c',cd:'#a63d05',d:'Fazer o computador repetir por você.',L:[
@@ -330,8 +343,10 @@ ex:[
 {k:'mc',q:'Quantas vezes aparece "Oi"?',c:"for c in range(3):\n    print('Oi')",o:['3','2','4','0'],a:0,e:'range(3) gera 0, 1 e 2: três voltas.'},
 {k:'mc',q:'O que aparece na tela?',c:"for letra in 'abc':\n    print(letra.upper(), end='')",o:['ABC','abc','A B C','Erro'],a:0,e:'O for percorre cada letra; end vazio deixa tudo junto.'},
 {k:'mc',q:'O que aparece na tela?',c:'cont = 0\nfor n in range(1, 11):\n    if n % 2 == 0:\n        cont += 1\nprint(cont)',o:['5','10','6','4'],a:0,e:'Os pares de 1 a 10 são 2, 4, 6, 8 e 10.'},
+{k:'mc',q:'Quantas vezes o laço roda?',c:"for c in range(0, 6):\n    print('Oi')",o:['6','5','7','0'],a:0,e:'Como na aula: range(0, 6) gera 0 a 5, seis voltas.'},
+{k:'mc',q:'O que aparece na tela? (como na aula: i=1, f=10, p=3)',c:"i, f, p = 1, 10, 3\nfor c in range(i, f + 1, p):\n    print(c, end=' ')",o:['1 4 7 10','1 4 7','1 3 5 7 9','0 3 6 9'],a:0,e:'O f + 1 da aula serve para incluir o último valor.'},
 {k:'ord',q:'Monte o for que passa pelos pares de 2 a 10.',a:['for','c','in','range(2, 11, 2)',':'],x:['range(2, 10, 2)','while'],e:'for c in range(2, 11, 2):  o fim é 11 para incluir o 10.'}],
-proj:'Mostre uma contagem regressiva de 10 até 0 usando range com passo negativo. Depois, some todos os números ímpares que são múltiplos de 3 entre 1 e 500.'},
+proj:'Desafios 46 a 56. Desafio 46: contagem regressiva de 10 até 0 (range com passo negativo). Depois, some todos os números ímpares que são múltiplos de 3 entre 1 e 500.'},
 
 {id:'while',aula:'14',t:'Estrutura de repetição while',why:'while',p:'media',min:6,
 teo:[
@@ -346,8 +361,9 @@ ex:[
 {k:'in',q:'Complete para o laço contar de 1 a 5.',c:'c = 1\nwhile c <= 5:\n    print(c)\n    c ___ 1',a:['+='],e:'c += 1 é o mesmo que c = c + 1.'},
 {k:'mc',q:'O que aparece na tela?',c:'n = 0\nwhile n < 10:\n    n += 4\nprint(n)',o:['12','8','10','4'],a:0,e:'0 → 4 → 8 → 12. 12 já não é menor que 10.'},
 {k:'mc',q:'Quantas vezes aparece "Oi"?',c:"c = 0\nwhile c < 3:\n    print('Oi')\n    c += 1",o:['3','2','4','Infinitas'],a:0,e:'c vale 0, 1 e 2 dentro do laço.'},
+{k:'mc',q:'O que .strip().upper()[0] faz com a resposta " sim"?',c:"r = input('Quer continuar? [S/N] ').strip().upper()[0]",o:["Guarda só 'S'","Guarda 'SIM'","Guarda ' s'",'Dá erro'],a:0,tx:1,e:'Tira os espaços, passa para maiúsculas e pega a primeira letra, como na aula.'},
 {k:'ord',ln:1,q:'Coloque as linhas na ordem para mostrar 1, 2 e 3.',a:['c = 1','while c <= 3:','    print(c)','    c += 1'],e:'Primeiro cria a variável, depois o while, e dentro dele mostra e incrementa.'}],
-proj:'Peça números até a pessoa digitar 0 (o flag). No final, mostre quantos números foram digitados e a soma deles, sem contar o 0.'},
+proj:'Desafios 57 a 65. Exemplo da aula: peça números até a pessoa digitar 0 (o flag) e conte quantos foram pares e ímpares. Depois, mostre quantos números foram digitados e a soma deles, sem contar o 0.'},
 
 {id:'break',aula:'15',t:'Interrompendo repetições while',why:'while True e break',p:'baixa',min:5,
 teo:[
@@ -361,8 +377,10 @@ ex:[
 {k:'in',q:'Digite o que aparece na tela.',c:"print(f'{3.14159:.2f}')",a:['3.14'],e:':.2f mostra 2 casas decimais.'},
 {k:'mc',q:'O que aparece na tela?',c:"for c in range(10):\n    if c == 4:\n        break\n    print(c, end=' ')",o:['0 1 2 3','0 1 2 3 4','4','0 1 2 3 5 6 7 8 9'],a:0,e:'O break também funciona no for.'},
 {k:'mc',q:'O que aparece na tela?',c:"x = 7\nprint(f'{x} ao quadrado é {x ** 2}')",o:['7 ao quadrado é 49','7 ao quadrado é 14','x ao quadrado é x ** 2','Erro'],a:0,e:'Dentro das chaves pode ir uma conta.'},
+{k:'mc',q:'Qual forma é a mais antiga, mostrada na aula para comparar com f-string?',o:["print('%s tem %d anos' % (nome, idade))","print(f'{nome} tem {idade} anos')","print('{} tem {} anos'.format(nome, idade))","print(nome + ' tem ' + idade)"],a:0,tx:1,e:'A formatação com % é do Python antigo; depois veio o .format e, no 3.6, a f-string.'},
+{k:'mc',q:'O que aparece na tela?',c:"nome = 'Ana'\nprint(f'{nome:-^9}')",o:['---Ana---','Ana------','------Ana','-Ana-'],a:0,e:'^ centraliza em 9 casas e - é o preenchimento.'},
 {k:'ord',ln:1,q:'Coloque as linhas na ordem.',a:['while True:',"    n = int(input('Número: '))",'    if n == 0:','        break',"print('Acabou')"],e:'O break fica dentro do if, que fica dentro do while.'}],
-proj:'Com while True, leia vários números e pare quando digitar 999 (sem somar o 999). Mostre com f-string quantos números foram digitados e a soma.'}
+proj:'Desafios 66 a 71 (flag 999, tabuada até negativo, par ou ímpar, estatísticas, loja, caixa eletrônico com cédulas de 50, 20, 10 e 1). Desafio 66: com while True, leia vários números e pare quando digitar 999 (sem somar o 999). Mostre com f-string quantos números foram digitados e a soma.'}
 ]},
 
 {id:'m3',n:'Mundo 3',t:'Estruturas e funções',c:'#0c8599',cd:'#075f6e',d:'Listas, dicionários (o "hash") e funções.',L:[
@@ -384,8 +402,11 @@ ex:[
 {k:'mc',q:'O que aparece na tela?',c:"lanche = ['Suco', 'Pizza']\nlanche.insert(0, 'Bolo')\nprint(lanche)",o:["['Bolo', 'Suco', 'Pizza']","['Suco', 'Pizza', 'Bolo']","['Bolo', 'Pizza']","['Suco', 'Bolo', 'Pizza']"],a:0,e:'insert(0, ...) coloca na primeira posição e empurra o resto.'},
 {k:'mc',q:'Qual é a primeira linha mostrada?',c:"for i, v in enumerate(['a', 'b']):\n    print(i, v)",o:['0 a','1 a','a 0','0 b'],a:0,e:'enumerate começa a contar do 0 e entrega (posição, valor).'},
 {k:'in',q:'Digite o que aparece na tela.',c:'print(len([4, 8, 15, 16, 23, 42]))',a:['6'],e:'São 6 itens.'},
+{k:'mc',q:'O que aparece na tela?',c:'a = [2, 3, 4, 7]\nb = a[:]\nb[2] = 8\nprint(a)',o:['[2, 3, 4, 7]','[2, 3, 8, 7]','[8, 3, 4, 7]','Erro'],a:0,e:'Com a[:] a aula faz uma cópia: mudar b não mexe em a.'},
+{k:'mc',q:'O que aparece na tela?',c:"lanche = ['Hambúrguer', 'Suco', 'Pizza', 'Pudim']\ndel lanche[3]\nprint(lanche)",o:["['Hambúrguer', 'Suco', 'Pizza']","['Hambúrguer', 'Suco', 'Pudim']","['Suco', 'Pizza', 'Pudim']",'Erro'],a:0,e:'del lanche[3] apaga o item da posição 3, o Pudim.'},
+{k:'mc',q:'O que aparece na tela?',c:'valores = [8, 2, 5]\nvalores.sort(reverse=True)\nprint(valores)',o:['[8, 5, 2]','[2, 5, 8]','[5, 2, 8]','None'],a:0,e:'reverse=True ordena do maior para o menor.'},
 {k:'ord',q:'Monte a linha que remove "Pizza" pelo valor.',a:['lanche','.remove(',"'Pizza'",')'],x:['.pop(','del'],e:"lanche.remove('Pizza')"}],
-proj:'Leia 5 valores e guarde numa lista. Mostre o maior e o menor valor e em quais posições eles aparecem (use enumerate).'},
+proj:'Desafios 78 a 83. Desafio 78: leia 5 valores e guarde numa lista. Mostre o maior e o menor valor e em quais posições eles aparecem (use enumerate).'},
 
 {id:'lista2',aula:'18',t:'Listas (Parte 2)',why:'listas dentro de listas',p:'media',min:6,
 teo:[
@@ -402,8 +423,9 @@ ex:[
 {k:'in',q:'Complete para somar as idades.',c:"total = 0\nfor p in pessoas:\n    total += p[___]",a:['1'],e:'A idade fica na posição 1 de cada pessoa.'},
 {k:'mc',q:'O que aparece na tela?',c:"pessoas = [['Pedro', 25], ['Maria', 19]]\nfor p in pessoas:\n    if p[1] >= 21:\n        print(p[0])",o:['Pedro','Maria','Pedro e Maria','Nada'],a:0,e:'Só Pedro tem 21 anos ou mais.'},
 {k:'mc',q:'O que aparece na tela?',c:'m = [[1, 2, 3], [4, 5, 6]]\nprint(m[0][-1])',o:['3','6','1','4'],a:0,e:'Primeira linha, último item.'},
+{k:'mc',q:'O que aparece na tela?',c:"pessoas = [['Pedro', 25], ['Maria', 19], ['João', 32]]\nprint(pessoas[1])",o:["['Maria', 19]",'Maria','19',"[['Maria', 19]]"],a:0,e:'Só um índice entrega a lista de dentro inteira, como na aula.'},
 {k:'mc',q:'O que aparece na tela?',c:"dados = []\ndados.append(['Ana', 7])\nprint(dados)",o:["[['Ana', 7]]","['Ana', 7]","[Ana, 7]","(['Ana', 7])"],a:0,e:'A lista principal agora tem uma lista dentro.'}],
-proj:'Cadastre várias pessoas com nome e peso numa lista de listas. No final, mostre quantas pessoas foram cadastradas, o maior e o menor peso e quem tem esses pesos.'},
+proj:'Desafios 84 a 89 (pesos, pares e ímpares, matriz 3x3, mega sena, boletim). Desafio 84: cadastre várias pessoas com nome e peso numa lista de listas. No final, mostre quantas pessoas foram cadastradas, o maior e o menor peso e quem tem esses pesos.'},
 
 {id:'dict',aula:'19',t:'Dicionários',why:'chave e valor: a base do "hash"',p:'alta',min:9,
 teo:[
@@ -424,8 +446,10 @@ ex:[
 {k:'mc',q:'Qual a vantagem de buscar um valor pela chave?',o:['O Python vai direto no valor (hash), sem percorrer tudo','Os valores ficam sempre em ordem alfabética','Ocupa menos memória que uma lista','Permite chaves repetidas'],a:0,tx:1,e:'É isso que faz o dicionário ser rápido para buscas.'},
 {k:'mc',q:'O que aparece na tela?',c:"d = {'a': 1, 'b': 2}\ndel d['a']\nprint(d)",o:["{'b': 2}","{'a': 1}","{}","{'a': None, 'b': 2}"],a:0,e:'del remove o par inteiro.'},
 {k:'mc',q:'O que aparece na tela?',c:"print('nome' in {'nome': 'Ana'})",o:['True','False','Ana','Erro'],a:0,e:'in num dicionário procura nas chaves.'},
+{k:'mc',q:'O que aparece na tela?',c:"locadora = [{'titulo': 'Star Wars', 'ano': 1977}, {'titulo': 'Avengers', 'ano': 2012}]\nprint(locadora[1]['ano'])",o:['2012','1977','Avengers','Erro'],a:0,e:'Como na aula: primeiro a posição na lista, depois a chave.'},
+{k:'mc',q:'Qual linha funciona dentro de uma f-string?',o:['print(f"{pessoa[\'nome\']}")',"print(f'{pessoa['nome']}')",'print(f{pessoa[nome]})','print(f"{pessoa.nome}")'],a:0,tx:1,e:'A aula mostra: se a f-string usa aspas simples por dentro, use aspas duplas por fora.'},
 {k:'ord',q:'Monte a linha que adiciona a chave "sexo".',a:['dados[',"'sexo'",']','=',"'M'"],x:['.append('],e:"dados['sexo'] = 'M'"}],
-proj:'Leia o nome e a média de um aluno e guarde num dicionário. Adicione a chave "situação" (Aprovado se média >= 7, senão Reprovado) e mostre tudo com um for em items().'},
+proj:'Desafios 90 a 95. Desafio 90: leia o nome e a média de um aluno e guarde num dicionário. Adicione a chave "situação" (Aprovado se média >= 7, senão Reprovado) e mostre tudo com um for em items().'},
 
 {id:'func1',aula:'20',t:'Funções (Parte 1)',why:'def e parâmetros',p:'alta',min:7,
 teo:[
@@ -442,8 +466,9 @@ ex:[
 {k:'mc',q:'Dentro de def contador(*num), qual o tipo de num?',o:['tuple','list','int','dict'],a:0,e:'O empacotamento com * gera uma tupla.'},
 {k:'mc',q:'O que aparece na tela?',c:'def dobra(lst):\n    for pos in range(len(lst)):\n        lst[pos] *= 2\n\nvalores = [6, 3, 9]\ndobra(valores)\nprint(valores)',o:['[12, 6, 18]','[6, 3, 9]','[6, 3, 9, 6, 3, 9]','None'],a:0,e:'A função mexe na mesma lista que foi passada.'},
 {k:'mc',q:'O que aparece na tela?',c:"def ola(nome):\n    print(f'Olá, {nome}!')\n\nola('Bia')",o:['Olá, Bia!','Olá, nome!','Bia','Erro'],a:0,e:'O parâmetro nome recebe Bia.'},
+{k:'mc',q:'O que acontece?',c:'def soma(a, b):\n    print(a + b)\n\nsoma(4, 5, 6)',o:['Erro: a função espera 2 valores e recebeu 3','Mostra 15','Mostra 9 e ignora o 6','Mostra 4 5 6'],a:0,tx:1,e:'Sem o *, o número de argumentos precisa bater.'},
 {k:'ord',q:'Monte a primeira linha de uma função soma com dois parâmetros.',a:['def','soma(','a, b',')',':'],x:['func','print('],e:'def soma(a, b):'}],
-proj:'Crie uma função area(larg, comp) que mostre a área de um terreno retangular. Leia a largura e o comprimento e chame a função.'},
+proj:'Desafios 96 a 100 (área, escreva, contador, maior com *, sorteia e somaPar). Desafio 96: crie uma função area(larg, comp) que mostre a área de um terreno retangular. Leia a largura e o comprimento e chame a função.'},
 
 {id:'func2',aula:'21',t:'Funções (Parte 2)',why:'return',p:'alta',min:8,
 teo:[
@@ -462,8 +487,9 @@ ex:[
 {k:'mc',q:'Como ver a docstring de uma função chamada par?',o:['help(par)','print(par)','par.help()','doc(par)'],a:0,e:'help() mostra a documentação.'},
 {k:'mc',q:'O que aparece na tela?',c:'def fatorial(n):\n    f = 1\n    for c in range(n, 0, -1):\n        f *= c\n    return f\n\nprint(fatorial(4))',o:['24','10','4','16'],a:0,e:'4 × 3 × 2 × 1 = 24.'},
 {k:'mc',q:'O que aparece na tela?',c:"def par(n):\n    return n % 2 == 0\n\nif par(7):\n    print('par')\nelse:\n    print('ímpar')",o:['ímpar','par','False','True'],a:0,e:'par(7) devolve False, então cai no else.'},
+{k:'mc',q:'O que aparece na tela?',c:'def teste():\n    global x\n    x = 8\n\nx = 2\nteste()\nprint(x)',o:['8','2','None','Erro'],a:0,e:'Com global x, a função muda a variável de fora, como na aula.'},
 {k:'ord',ln:1,q:'Coloque as linhas na ordem.',a:['def dobro(n):','    return n * 2','','print(dobro(5))'],e:'Primeiro define, depois chama.'}],
-proj:'Crie uma função fatorial(n, show=False) que retorne o fatorial de n e, se show for True, mostre a conta (5 x 4 x 3 x 2 x 1). Escreva a docstring e confira com help().'},
+proj:'Desafios 101 a 106 (voto, fatorial, ficha, leiaInt, notas, mini help). Desafio 102: crie uma função fatorial(n, show=False) que retorne o fatorial de n e, se show for True, mostre a conta (5 x 4 x 3 x 2 x 1). Escreva a docstring e confira com help().'},
 
 {id:'tuplas',aula:'16',t:'Tuplas',why:'parecidas com listas, mas não mudam',p:'baixa',min:5,
 teo:[
@@ -479,8 +505,10 @@ ex:[
 {k:'mc',q:'O que aparece na tela?',c:'c = (2, 5, 4, 5, 8, 1, 2)\nprint(c.index(8))',o:['4','5','8','1'],a:0,e:'O 8 está na posição 4 (contando do 0).'},
 {k:'mc',q:'O que aparece na tela?',c:'print(type(sorted((3, 1, 2))))',o:["<class 'list'>","<class 'tuple'>","<class 'int'>","(1, 2, 3)"],a:0,e:'sorted sempre devolve uma lista.'},
 {k:'mc',q:'Qual a principal diferença entre lista e tupla?',o:['A tupla não pode ser alterada','A tupla não aceita texto','A lista não tem índice','Nenhuma'],a:0,tx:1,e:'Lista usa [] e muda; tupla usa () e não muda.'},
+{k:'mc',q:'Qual é a primeira linha mostrada?',c:"lanche = ('Hambúrguer', 'Suco', 'Pizza', 'Pudim')\nfor pos, comida in enumerate(lanche):\n    print(f'Vou comer {comida} na posição {pos}')",o:['Vou comer Hambúrguer na posição 0','Vou comer Hambúrguer na posição 1','Vou comer 0 na posição Hambúrguer','Erro: tupla não tem enumerate'],a:0,tx:1,e:'enumerate funciona em tuplas e começa no 0.'},
+{k:'mc',q:'O que aparece na tela?',c:'c = (2, 5, 4, 5, 8, 1, 2)\nprint(c.index(5, 2))',o:['3','1','5','Erro'],a:0,e:'Procura o 5 a partir da posição 2: acha na posição 3.'},
 {k:'mc',q:'Qual destas cria uma tupla?',o:['(1, 2, 3)','[1, 2, 3]','{1, 2, 3}',"{'a': 1}"],a:0,e:'Parênteses criam tupla; colchetes, lista; chaves, conjunto ou dicionário.'}],
-proj:'Crie uma tupla com os 5 primeiros colocados de um campeonato. Mostre os 3 primeiros, os 2 últimos, a tupla em ordem alfabética e a posição de um time digitado.'}
+proj:'Desafios 72 a 77. Desafio 73: crie uma tupla com os 5 primeiros colocados de um campeonato. Mostre os 3 primeiros, os 2 últimos, a tupla em ordem alfabética e a posição de um time digitado.'}
 ]}
 ];
 
@@ -499,7 +527,7 @@ const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>fmt(new Date());
-const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent('Curso em Vídeo Python Aula '+n.aula+' '+n.t);
+const VID={'06':'hdDHg1p3YVc','07':'Vw6gLypRKmY','09':'a7DH88vk2Sk','10':'K10u3XIf1-Q','12':'j9bYDjaAYzw','13':'cL4YDtFnCt4','14':'LH6OIn2lBaI','15':'1OFp_-R2B2A','16':'0LB3FSfjvao','17':'N1hTsbW50eM','18':'YV_JQmZNFsk','19':'ZWj8o692qGY','20':'ezfr9d7wd_k','21':'etjJ_4Eqrk8'},yt=n=>'https://www.youtube.com/watch?v='+VID[n.aula];
 
 /* destaque de sintaxe */
 const RX=/(#.*$)|((?:f)?(?:"""[\s\S]*?"""|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"))|\b(def|return|if|elif|else|for|while|in|break|True|False|None|and|or|not|del|global)\b|\b(print|input|int|float|str|bool|type|len|range|list|enumerate|sorted|help)\b(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
