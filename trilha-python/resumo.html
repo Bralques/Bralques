@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resumo para a entrevista</title>
-<meta name="claude:search" content="Resumo rápido para memorizar antes de uma entrevista técnica júnior de Python: fundamentos do Curso em Vídeo, estruturas de dados, complexidade Big O, hash, padrões de algoritmo com código, perguntas clássicas com resposta escondida para treinar, testes, segurança, HTTP e APIs, AWS, IA e arquitetura, roteiro para resolver um problema ao vivo e frases prontas.">
+<meta name="claude:search" content="Resumo rápido para memorizar antes de uma entrevista técnica júnior de Python: fundamentos do Curso em Vídeo, estruturas de dados, complexidade Big O, hash, padrões de algoritmo com código, perguntas clássicas com resposta escondida para treinar, testes, segurança, HTTP e APIs, AWS, IA e arquitetura, roteiro para resolver um problema ao vivo com perguntas de esclarecimento, perguntas conceituais de APIs, AWS e arquitetura com resposta escondida, e frases prontas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ details.ok .got{background:#51cf66;color:#0b2a12;border-color:#51cf66}
 <header class="top"><h1>Resumo para a entrevista</h1><p>Tudo o que a trilha ensinou, curto, para ler e memorizar. Nas perguntas, tente responder em voz alta antes de abrir.</p></header>
 <div class="wrap">
 <nav class="idx" aria-label="Seções">
-<a href="#calma">Antes de tudo</a><a href="#roteiro">Roteiro ao vivo</a><a href="#python">Python</a><a href="#estruturas">Estruturas</a><a href="#bigo">Big O</a><a href="#padroes">Padrões</a><a href="#perguntas">Perguntas</a><a href="#testes">Testes</a><a href="#seg">Segurança</a><a href="#web">HTTP e AWS</a><a href="#ia">IA e arquitetura</a><a href="#frases">Frases prontas</a>
+<a href="#calma">Antes de tudo</a><a href="#roteiro">Roteiro ao vivo</a><a href="#python">Python</a><a href="#estruturas">Estruturas</a><a href="#bigo">Big O</a><a href="#padroes">Padrões</a><a href="#perguntas">Perguntas</a><a href="#conceitos">APIs e AWS</a><a href="#testes">Testes</a><a href="#seg">Segurança</a><a href="#web">HTTP e AWS</a><a href="#ia">IA e arquitetura</a><a href="#frases">Frases prontas</a>
 </nav>
 <div class="bar"><button id="all">Abrir todas as respostas</button><button class="g" id="none">Fechar todas</button><span id="cnt"></span></div>
 
@@ -65,7 +65,14 @@ details.ok .got{background:#51cf66;color:#0b2a12;border-color:#51cf66}
 
 <h2 id="roteiro">Roteiro para resolver um problema ao vivo</h2>
 <ol>
-<li><b>Repita o problema</b> com suas palavras e pergunte: a entrada pode ser vazia? tem negativos? repetidos? qual o tamanho?</li>
+<li><b>Repita o problema</b> com suas palavras e faça 1 ou 2 perguntas:
+<ul>
+<li>"A lista pode vir vazia? O que devolvo nesse caso?"</li>
+<li>"E se houver empate, devolvo qual?"</li>
+<li>"Pode ter negativos ou repetidos?"</li>
+<li>"Devolvo só o valor ou também a posição/quantidade?"</li>
+<li>"Devo ignorar maiúsculas e espaços?" (textos)</li>
+</ul></li>
 <li><b>Faça um exemplo</b> pequeno à mão e diga a saída esperada.</li>
 <li><b>Diga a força bruta</b> e o custo dela ("dois for, O(n²)"). Já é uma resposta.</li>
 <li><b>Otimize</b>: "dá para trocar a busca por um dict/set?", "se ordenar, ajuda?", "dois ponteiros?".</li>
@@ -130,6 +137,25 @@ for x in itens:
             return [vistos[alvo - n], i]
         vistos[n] = i
     return []</code></pre>
+<h3>Mais frequente (contar + maior) — O(n)</h3>
+<pre><code>def mais_frequente(nums):
+    contagem = {}
+    for n in nums:
+        contagem[n] = contagem.get(n, 0) + 1
+    maior, resp = 0, None
+    for n, c in contagem.items():      # .items() dá chave e valor
+        if c &gt; maior:
+            maior, resp = c, n
+    return resp</code></pre>
+<h3>Primeiro caractere único (contar + procurar na ordem)</h3>
+<pre><code>def primeiro_unico(texto):
+    contagem = {}
+    for letra in texto:
+        contagem[letra] = contagem.get(letra, 0) + 1
+    for letra in texto:
+        if contagem[letra] == 1:
+            return letra
+    return None</code></pre>
 <h3>Primeira repetição (set) — O(n)</h3>
 <pre><code>def primeira_repeticao(nums):
     vistos = set()
@@ -200,6 +226,24 @@ max(nums), min(nums), sum(nums) / len(nums)
 <details><summary>O que é Git e os comandos básicos?</summary><div>Controle de versão. <code>git clone</code>, <code>status</code>, <code>add</code>, <code>commit -m</code>, <code>push</code>, <code>pull</code>, <code>checkout -b</code> (nova branch), PR para revisão antes do merge.</div></details>
 </div>
 
+<h2 id="conceitos">Perguntas de APIs, AWS e arquitetura</h2>
+<p>Responda em voz alta antes de abrir. Sempre que der, ligue a resposta com o que o seu time usa no estágio.</p>
+<div id="qs2">
+<details><summary>O que acontece quando você digita uma URL no navegador?</summary><div>O navegador descobre o IP pelo <b>DNS</b>, abre uma conexão segura (<b>HTTPS/TLS</b>) e manda uma <b>requisição HTTP</b> (GET). O servidor processa e devolve a <b>resposta</b> com status (200) e o conteúdo (HTML/JSON). O navegador monta a página.</div></details>
+<details><summary>O que é uma API REST?</summary><div>Forma de sistemas conversarem por HTTP. Cada recurso tem uma URL (<code>/usuarios/7</code>) e o método diz a ação: GET lê, POST cria, PUT/PATCH altera, DELETE apaga. Troca JSON e não guarda estado entre chamadas.</div></details>
+<details><summary>Diferença entre 401 e 403?</summary><div><b>401</b>: não sei quem você é (falta login/token). <b>403</b>: sei quem você é, mas você não tem permissão.</div></details>
+<details><summary>Como uma API sabe que você está logado?</summary><div>Depois do login o servidor devolve um <b>token</b> (ex.: JWT) ou um <b>cookie de sessão</b>, que o cliente manda em cada requisição, geralmente em <code>Authorization: Bearer &lt;token&gt;</code>.</div></details>
+<details><summary>O que você faz ao chamar uma API externa?</summary><div>Coloco <b>timeout</b>, trato erros (status fora de 2xx, rede caiu), tento de novo com espera se fizer sentido, e guardo a chave em <b>variável de ambiente</b>, nunca no código.</div></details>
+<details><summary>Quais serviços da AWS você conhece?</summary><div><b>EC2</b> servidor virtual; <b>S3</b> arquivos; <b>Lambda</b> função sem servidor que roda quando chamada; <b>RDS</b> banco SQL gerenciado; <b>IAM</b> permissões; <b>CloudWatch</b> logs e métricas; <b>SQS</b> fila.</div></details>
+<details><summary>EC2 ou Lambda?</summary><div><b>Lambda</b> para tarefas curtas e eventuais (processar arquivo, webhook): paga só quando roda. <b>EC2</b> para aplicações ligadas o tempo todo ou que rodam muito tempo.</div></details>
+<details><summary>O que é Docker?</summary><div>Empacota a aplicação com tudo o que ela precisa (versão do Python, bibliotecas) num <b>container</b> que roda igual em qualquer máquina. Acaba com o "na minha máquina funciona".</div></details>
+<details><summary>O que é CI/CD?</summary><div><b>CI</b>: a cada push, roda os testes automaticamente. <b>CD</b>: se passou, publica automaticamente. Pega erro cedo e torna o deploy rotineiro.</div></details>
+<details><summary>Monólito ou microsserviços?</summary><div><b>Monólito</b>: um app só, simples de começar e testar. <b>Microsserviços</b>: partes independentes que escalam e são publicadas separadas, mas com mais complexidade (rede, monitoramento). Para começar, um monólito bem organizado costuma ser melhor.</div></details>
+<details><summary>Como fazer um sistema aguentar mais acessos?</summary><div><b>Cache</b> (Redis) para o que é muito lido; <b>escalar horizontalmente</b> (mais servidores + <b>load balancer</b>); <b>fila</b> para trabalho pesado em segundo plano; <b>índice</b> no banco para consultas lentas.</div></details>
+<details><summary>SQL ou NoSQL?</summary><div><b>SQL</b> (Postgres, MySQL) quando há relações e precisa de consistência, como pedidos e pagamentos. <b>NoSQL</b> (DynamoDB, MongoDB) para dados flexíveis e muito volume com acesso simples.</div></details>
+<details><summary>E se perguntarem algo que você não sabe?</summary><div>Não invente. "Não trabalhei diretamente com isso, mas pelo que entendo serve para... No meu estágio vi algo parecido quando..." Ligar com o estágio é o que mais pesa.</div></details>
+</div>
+
 <h2 id="testes">Testes</h2>
 <ul>
 <li><b>Níveis:</b> unitário (uma função, rápido, a maioria) → integração (partes juntas, banco, API) → ponta a ponta (fluxo do usuário, poucos). Pirâmide.</li>
@@ -255,7 +299,7 @@ max(nums), min(nums), sum(nums) / len(nums)
 </div>
 <script>
 {
-const KEY='resumo-entrevista-sei',all=[...document.querySelectorAll('#qs details')];
+const KEY='resumo-entrevista-sei',all=[...document.querySelectorAll('#qs details, #qs2 details')];
 let sei={};try{sei=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const cnt=()=>{document.getElementById('cnt').textContent=Object.keys(sei).filter(k=>sei[k]).length+' de '+all.length+' perguntas marcadas como "sei"'};
 all.forEach((d,i)=>{
