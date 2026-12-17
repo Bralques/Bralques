@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resumo para a entrevista</title>
-<meta name="claude:search" content="Resumo rápido para memorizar antes de uma entrevista técnica júnior de Python: fundamentos do Curso em Vídeo, estruturas de dados, complexidade Big O, hash, padrões de algoritmo com código, perguntas clássicas com resposta escondida para treinar, testes, segurança, HTTP e APIs, AWS, IA e arquitetura, roteiro para resolver um problema ao vivo com perguntas de esclarecimento, perguntas conceituais de APIs, AWS e arquitetura com resposta escondida, e frases prontas.">
+<meta name="claude:search" content="Resumo rápido para memorizar antes de uma entrevista técnica júnior de Python: fundamentos do Curso em Vídeo, estruturas de dados, complexidade Big O, hash, padrões de algoritmo com código, perguntas clássicas com resposta escondida para treinar, testes, segurança, HTTP e APIs, AWS, IA e arquitetura, roteiro para resolver um problema ao vivo com perguntas de esclarecimento, perguntas conceituais de APIs, AWS e arquitetura com resposta escondida, e frases prontas. Traz também a retrospectiva de um case de entrevista sobre um sistema de pedidos (cálculo com desconto, classes, API com autorização, investigação de bug e assistente de IA) com respostas modelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ details.ok .got{background:#51cf66;color:#0b2a12;border-color:#51cf66}
 <header class="top"><h1>Resumo para a entrevista</h1><p>Tudo o que a trilha ensinou, curto, para ler e memorizar. Nas perguntas, tente responder em voz alta antes de abrir.</p></header>
 <div class="wrap">
 <nav class="idx" aria-label="Seções">
-<a href="#calma">Antes de tudo</a><a href="#roteiro">Roteiro ao vivo</a><a href="#python">Python</a><a href="#estruturas">Estruturas</a><a href="#bigo">Big O</a><a href="#padroes">Padrões</a><a href="#perguntas">Perguntas</a><a href="#conceitos">APIs e AWS</a><a href="#testes">Testes</a><a href="#seg">Segurança</a><a href="#web">HTTP e AWS</a><a href="#ia">IA e arquitetura</a><a href="#frases">Frases prontas</a>
+<a href="#calma">Antes de tudo</a><a href="#case">Case de pedidos</a><a href="#roteiro">Roteiro ao vivo</a><a href="#python">Python</a><a href="#estruturas">Estruturas</a><a href="#bigo">Big O</a><a href="#padroes">Padrões</a><a href="#perguntas">Perguntas</a><a href="#conceitos">APIs e AWS</a><a href="#testes">Testes</a><a href="#seg">Segurança</a><a href="#web">HTTP e AWS</a><a href="#ia">IA e arquitetura</a><a href="#frases">Frases prontas</a>
 </nav>
 <div class="bar"><button id="all">Abrir todas as respostas</button><button class="g" id="none">Fechar todas</button><span id="cnt"></span></div>
 
@@ -62,6 +62,32 @@ details.ok .got{background:#51cf66;color:#0b2a12;border-color:#51cf66}
 <li>Faça 2 ou 3 problemas da seção Padrões à mão, sem olhar.</li>
 <li>Durma. Memória se fixa dormindo; virar a noite piora o desempenho.</li>
 </ul>
+
+<h2 id="case">Retrospectiva: o case do sistema de pedidos</h2>
+<p>A entrevista não teve código ao vivo: foi um case em 5 etapas para explicar o raciocínio. Abaixo, cada etapa com o que você respondeu bem e a resposta completa para treinar. O <b>Mundo 9 da trilha</b> constrói esse sistema passo a passo.</p>
+<div id="qs3">
+<details><summary>Etapa 1. Como calcular o valor final do pedido (soma, 10% acima de R$ 200, qualquer quantidade de itens)?</summary><div><p><b>Você acertou:</b> o total (260 com desconto = 234) e a aplicação da regra.</p>
+<p><b>Resposta completa:</b> cada item guarda quantidade e preço do momento da compra. Para cada item, subtotal = quantidade × preço; soma tudo; se o total for <b>superior</b> a 200 (<code>&gt;</code>, não <code>&gt;=</code>), aplica 10%; devolve o total.</p>
+<pre><code>total = 0
+para cada item: total += qtd × preço
+se total &gt; 200: total = total × 0.9
+devolve total</code></pre>
+<p><b>Pontos extras:</b> perguntar se R$ 200,00 exatos têm desconto; pedido vazio dá 0; quantidade inválida é recusada; dinheiro em <b>centavos inteiros</b> ou <code>Decimal</code>, nunca <code>float</code>.</p></div></details>
+<details><summary>Etapa 2. Como organizar o sistema com classes para crescer (frete, descontos, status, histórico)?</summary><div><p><b>Você levantou</b> os dados de frete, status e descontos. Faltou organizar em <b>entidades com responsabilidades</b>.</p>
+<ul><li><b>Cliente</b>: id, nome, endereço.</li><li><b>Produto</b>: id, nome, preço atual.</li><li><b>ItemPedido</b>: produto, quantidade, preço da compra → <code>subtotal()</code>.</li><li><b>Pedido</b>: id, cliente, itens, status → <code>calcular_total()</code>, <code>mudar_status()</code>.</li><li><b>Desconto</b> (uma classe por tipo) → <code>aplicar(total)</code>.</li><li><b>CalculadoraFrete</b> → <code>calcular(endereço)</code>.</li><li><b>Histórico</b>: consulta os pedidos do cliente.</li></ul>
+<p><b>A ideia-chave:</b> cada desconto é uma classe com o mesmo método <code>aplicar()</code>. Desconto novo = classe nova, sem mexer no Pedido (<b>polimorfismo</b>). Status com <b>transições permitidas</b> (enviado não volta para pendente).</p></div></details>
+<details><summary>Etapa 3. Como o aplicativo consulta o pedido? E se não existir? Como proteger os dados?</summary><div><p><b>Você acertou:</b> API REST com GET, 404 quando não encontra, e foi além com a arquitetura na AWS (Route 53 → Load Balancer → ECS → banco + IAM).</p>
+<p><b>Ajuste:</b> o app chama a <b>API</b> (<code>GET /pedidos/123</code>), e a API consulta o banco; o app nunca fala direto com o banco.</p>
+<p><b>O que faltou, e é o principal:</b> <b>autorização</b>. Sem ela, a Maria troca <code>/pedidos/123</code> por <code>/124</code> e vê o pedido de outra pessoa (falha IDOR).</p>
+<ul><li><b>Autenticação:</b> token (JWT) do usuário logado; sem token, 401.</li><li><b>Autorização:</b> a API confere se o pedido é daquele usuário; se não, 403 ou 404.</li><li><b>HTTPS</b> e devolver só os campos necessários.</li></ul></div></details>
+<details><summary>Etapa 4. Os totais estão errados em produção. Como investigar, resolver e evitar que volte?</summary><div><p><b>Você acertou:</b> reproduzir em QA, testar cenários e fazer teste de regressão depois da correção.</p>
+<p><b>Resposta completa:</b></p>
+<ul><li><b>Começar pelos dados:</b> o pedido reclamado, calculado à mão, comparado com o sistema; <b>logs</b>; <b>o que mudou</b> (deploy recente?).</li><li><b>Achar o padrão:</b> todos os pedidos ou só alguns? Só acima de 200? Só com quantidade &gt; 1?</li><li><b>Hipóteses:</b> <code>&gt;=</code> × <code>&gt;</code>; quantidade não multiplicada; preço atual em vez do preço da compra; arredondamento de float.</li><li><b>Corrigir:</b> teste automatizado que reproduz o bug (falha), corrige (passa), roda a regressão.</li><li><b>Evitar que volte</b> (o que mais queriam ouvir): testes das bordas no <b>CI</b>, <b>code review</b> e <b>alerta</b> quando o total salvo diverge do recalculado.</li></ul></div></details>
+<details><summary>Etapa 5. Como usar IA num assistente de pedidos?</summary><div><p><b>Você acertou:</b> RAG com a documentação e o valor de atender volume alto, liberando pessoas.</p>
+<p><b>Ajuste importante:</b> RAG é para <b>conhecimento</b> (política de cancelamento, prazos). <b>Status do pedido é dado em tempo real:</b> o assistente <b>chama a API</b> (ferramenta / function calling) e responde com o que ela devolver.</p>
+<ul><li>Responde só com dados da API ou dos documentos; sem informação, diz que não sabe e <b>transfere para um humano</b>.</li><li><b>Ações</b> (cancelar) pedem confirmação, e a regra "pode cancelar?" é <b>verificada pelo sistema</b>, não pela IA.</li></ul></div></details>
+</div>
+<div class="tip">Padrão que vale para qualquer case: <b>pergunte as bordas</b>, <b>separe responsabilidades</b>, <b>proteja quem acessa o quê</b> e <b>prove com testes automatizados</b>.</div>
 
 <h2 id="roteiro">Roteiro para resolver um problema ao vivo</h2>
 <ol>
@@ -299,7 +325,7 @@ max(nums), min(nums), sum(nums) / len(nums)
 </div>
 <script>
 {
-const KEY='resumo-entrevista-sei',all=[...document.querySelectorAll('#qs details, #qs2 details')];
+const KEY='resumo-entrevista-sei',all=[...document.querySelectorAll('#qs details, #qs2 details, #qs3 details')];
 let sei={};try{sei=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const cnt=()=>{document.getElementById('cnt').textContent=Object.keys(sei).filter(k=>sei[k]).length+' de '+all.length+' perguntas marcadas como "sei"'};
 all.forEach((d,i)=>{

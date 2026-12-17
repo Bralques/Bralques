@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trilha Python</title>
-<meta name="claude:search" content="Trilha de estudo de Python em lições crescentes, no estilo de um app de idiomas: um caminho de bolinhas por oito mundos (fundamentos, repetição, estruturas e funções, entrevista técnica, testes de software, segurança, AWS e integrações, IA e arquitetura). Cada lição tem teoria curta e exercícios de múltipla escolha, completar código, montar linhas e escrever funções testadas com Python no navegador, com vidas, XP, sequência de dias e revisão de erros. Inclui aulas escritas: cada aula do Curso em Vídeo documentada em texto a partir da transcrição, com os exemplos do vídeo, e um resumo de leitura para as lições dos outros mundos, incluindo hash por dentro (colisões, chaves hashable, Counter, agrupar anagramas). Baseada nas aulas de Python do Curso em Vídeo.">
+<meta name="claude:search" content="Trilha de estudo de Python em lições crescentes, no estilo de um app de idiomas: um caminho de bolinhas por nove mundos (fundamentos, repetição, estruturas e funções, entrevista técnica, testes de software, segurança, AWS e integrações, IA e arquitetura, e um projeto de sistema de pedidos com cálculo, classes, descontos, API, investigação de bug e assistente de IA). Cada lição tem teoria curta e exercícios de múltipla escolha, completar código, montar linhas e escrever funções testadas com Python no navegador, com vidas, XP, sequência de dias e revisão de erros. Inclui aulas escritas: cada aula do Curso em Vídeo documentada em texto a partir da transcrição, com os exemplos do vídeo, e um resumo de leitura para as lições dos outros mundos, incluindo hash por dentro (colisões, chaves hashable, Counter, agrupar anagramas). Baseada nas aulas de Python do Curso em Vídeo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -1463,6 +1463,383 @@ ex:[
 {k:'mc',q:'Um relatório pesado roda uma vez por mês por 2 minutos. Qual opção evita pagar servidor parado?',o:['Serverless (Lambda)','Uma EC2 grande ligada o mês todo','Um cluster de microsserviços','Um banco maior'],a:0,tx:1,e:'Serverless cobra pela execução: perfeito para cargas raras e curtas.'},
 {k:'ord',ln:1,q:'Monte a estrutura para contar um projeto na entrevista.',a:['Problema','O que eu fiz','Tecnologias e por quê','Resultado'],e:'Problema, ação, tecnologias e resultado: curto e com as escolhas explicadas.'}],
 proj:'Escolha dois projetos do estágio e escreva, para cada um, problema, o que você fez, tecnologias e por quê, e resultado. Treine contando em voz alta em até 2 minutos.'}
+]},
+{id:'m9',n:'Mundo 9',t:'Projeto: sistema de pedidos',c:'#5c7cfa',cd:'#3b5bdb',d:'O case da entrevista construído de verdade: cálculo, classes, descontos, API, investigação de bug e assistente com IA.',L:[
+
+{id:'pcalc',aula:'',tag:'Projeto',t:'Calcular o total do pedido',why:'etapa 1 do case: a lógica do valor final, com as bordas que o entrevistador procura',p:'alta',min:12,
+teo:[
+{t:'O pedido como dados',p:"O case começa com um pedido: identificador, cliente, itens e status. Cada **item** guarda o produto, a **quantidade** e o **preço unitário no momento da compra**. Guardar o preço no item é importante: se o preço do produto mudar amanhã, o pedido antigo não pode mudar junto. Aqui o dinheiro fica em **centavos inteiros** (R$ 50,00 vira 5000), e já vamos ver por quê.",c:`pedido = {
+    'id': 123,
+    'cliente': 'Maria',
+    'status': 'pendente',
+    'itens': [
+        {'produto': 'Produto A', 'qtd': 2, 'preco': 5000},
+        {'produto': 'Produto B', 'qtd': 3, 'preco': 2000},
+        {'produto': 'Produto C', 'qtd': 1, 'preco': 10000},
+    ],
+}`},
+{t:'O algoritmo em 4 passos',p:"1. Para cada item, o **subtotal** é quantidade × preço unitário.\n2. Some os subtotais.\n3. Se o total for **superior** a R$ 200, aplique 10% de desconto.\n4. Devolva o total.\n\nNo exemplo: 2 × 50 + 3 × 20 + 1 × 100 = **260**. Passou de 200, então 260 − 10% = **234**. Repare que a regra vale para qualquer número de itens: o `for` cuida disso.",c:`def total_pedido(itens):
+    total = 0
+    for item in itens:
+        total += item['qtd'] * item['preco']
+    if total > 20000:              # R$ 200,00 em centavos
+        total = total * 90 // 100  # 10% de desconto
+    return total`},
+{t:'As bordas que valem pontos',p:"Antes de codar, pergunte:\n\n- **\"Superior a 200\" é `>` ou `>=`?** Com exatamente R$ 200,00 há desconto? O enunciado diz superior, então `>`: sem desconto.\n- **Pedido sem itens?** Total 0.\n- **Quantidade zero ou negativa?** Deveria ser recusada antes de entrar no pedido.\n\nE o detalhe sênior: **dinheiro não se calcula com float**. `0.1 + 0.2` dá `0.30000000000000004`, e esses restos viram centavos errados. Use **centavos inteiros** ou o módulo `decimal`.",c:`print(0.1 + 0.2)          # 0.30000000000000004
+from decimal import Decimal
+print(Decimal('0.1') + Decimal('0.2'))   # 0.3`}],
+ex:[
+{k:'mc',q:'Pedido: 2 × R$ 50, 3 × R$ 20 e 1 × R$ 100. Acima de R$ 200 há 10% de desconto. Qual o valor final?',o:['R$ 234,00','R$ 260,00','R$ 250,00','R$ 170,00'],a:0,tx:1,e:'2×50 + 3×20 + 100 = 260; com 10% de desconto, 234.'},
+{k:'mc',q:'A regra diz "pedidos com valor superior a R$ 200 recebem desconto". Um pedido de exatamente R$ 200,00 recebe?',o:['Não: superior é maior que, ou seja, >','Sim: 200 já conta','Depende do cliente','Recebe 5%'],a:0,tx:1,e:'Superior é >. Na dúvida, pergunte ao entrevistador: é a borda que ele quer ver.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"print(0.1 + 0.2 == 0.3)",a:['False'],e:'O float guarda 0.1 e 0.2 com pequenos erros; por isso dinheiro usa centavos inteiros ou Decimal.'},
+{k:'mc',q:'Por que o item do pedido guarda o preço unitário em vez de buscar no cadastro do produto?',o:['Porque o preço do produto pode mudar e o pedido antigo não pode mudar junto','Porque é mais rápido','Porque o cadastro não tem preço','Não precisa guardar'],a:0,tx:1,e:'O pedido registra o preço do momento da compra.'},
+{k:'ord',ln:1,q:'Coloque os passos do cálculo na ordem.',a:['Para cada item, calcular quantidade × preço','Somar os subtotais','Ver se o total é superior a R$ 200','Aplicar 10% de desconto se for','Devolver o total'],e:'Subtotal, soma, regra, desconto, resultado.'},
+{k:'code',q:'Escreva subtotal(item): devolve quantidade × preço do item (em centavos).',c:`def subtotal(item):
+    pass`,t:[["subtotal({'produto': 'A', 'qtd': 2, 'preco': 5000})",'10000'],["subtotal({'produto': 'B', 'qtd': 3, 'preco': 2000})",'6000'],["subtotal({'produto': 'C', 'qtd': 0, 'preco': 999})",'0']],sol:`def subtotal(item):
+    return item['qtd'] * item['preco']`,e:'Abra o dicionário pelas chaves e multiplique.'},
+{k:'code',q:'Escreva total_pedido(itens): soma os subtotais e, se o total for SUPERIOR a 20000 centavos, aplica 10% de desconto com total * 90 // 100.',c:`def total_pedido(itens):
+    pass`,t:[["total_pedido([{'qtd': 2, 'preco': 5000}, {'qtd': 3, 'preco': 2000}, {'qtd': 1, 'preco': 10000}])",'23400'],['total_pedido([])','0'],["total_pedido([{'qtd': 1, 'preco': 20000}])",'20000'],["total_pedido([{'qtd': 1, 'preco': 30000}])",'27000']],sol:`def total_pedido(itens):
+    total = 0
+    for item in itens:
+        total += item['qtd'] * item['preco']
+    if total > 20000:
+        total = total * 90 // 100
+    return total`,e:'Exatamente 20000 não tem desconto: superior é >.'},
+{k:'code',q:'Escreva item_valido(item): True se a quantidade for maior que 0 e o preço não for negativo; senão False.',c:`def item_valido(item):
+    pass`,t:[["item_valido({'qtd': 2, 'preco': 5000})",'True'],["item_valido({'qtd': 0, 'preco': 5000})",'False'],["item_valido({'qtd': 1, 'preco': -1})",'False'],["item_valido({'qtd': 1, 'preco': 0})",'True']],sol:`def item_valido(item):
+    return item['qtd'] > 0 and item['preco'] >= 0`,e:'Validar a entrada antes de calcular evita totais absurdos.'}],
+proj:'Escreva total_pedido em reais com Decimal e compare com a versão em centavos para 5 pedidos diferentes. Depois some 0.1 dez vezes com float e veja o que sai.'},
+
+{id:'pclasses',aula:'',tag:'Projeto',t:'Organizando o pedido em classes',why:'etapa 2 do case: entidades, atributos e responsabilidades',p:'alta',min:14,
+teo:[
+{t:'Quais entidades existem',p:"Na entrevista, a pergunta era: quais entidades, que informação cada uma tem e o que cada uma faz. Uma resposta organizada:\n\n- **Cliente**: id, nome, endereço.\n- **Produto**: id, nome, preço atual.\n- **ItemPedido**: produto, quantidade, preço no momento da compra. Sabe calcular o próprio `subtotal()`.\n- **Pedido**: id, cliente, itens, status. Sabe `adicionar()` itens, calcular o `total()` e `mudar_status()`.\n\nA regra de ouro: **cada classe cuida do que é dela**. Quem sabe o subtotal é o item; quem sabe o total é o pedido."},
+{t:'O item em código',p:"O `__init__` monta o objeto com os dados; `self` é o próprio objeto. O método `subtotal` usa os dados do próprio item.",c:`class ItemPedido:
+    def __init__(self, produto, qtd, preco):
+        self.produto = produto
+        self.qtd = qtd
+        self.preco = preco      # preço do momento da compra
+
+    def subtotal(self):
+        return self.qtd * self.preco
+
+
+i = ItemPedido('Produto A', 2, 5000)
+print(i.subtotal())   # 10000`},
+{t:'O pedido em código',p:"O pedido guarda uma lista de itens e **pergunta a cada item** o subtotal. Ele não precisa saber como o item calcula: só chama o método. Isso é encapsulamento.",c:`class Pedido:
+    def __init__(self, id, cliente):
+        self.id = id
+        self.cliente = cliente
+        self.itens = []
+        self.status = 'pendente'
+
+    def adicionar(self, produto, qtd, preco):
+        self.itens.append(ItemPedido(produto, qtd, preco))
+
+    def total(self):
+        soma = 0
+        for item in self.itens:
+            soma += item.subtotal()
+        if soma > 20000:
+            soma = soma * 90 // 100
+        return soma`}],
+ex:[
+{k:'mc',q:'Qual entidade deve calcular quantidade × preço de uma linha do pedido?',o:['ItemPedido','Cliente','Produto','O banco de dados'],a:0,tx:1,e:'Cada classe cuida dos próprios dados: o item sabe o próprio subtotal.'},
+{k:'mc',q:'Onde fica o método que soma tudo e aplica o desconto?',o:['Pedido','ItemPedido','Cliente','Produto'],a:0,tx:1,e:'O pedido conhece todos os itens e as regras do pedido.'},
+{k:'in',q:'Complete o construtor.',c:"class Cliente:\n    def __init__(___, nome):\n        self.nome = nome",a:['self'],e:'O primeiro parâmetro de todo método é self, o próprio objeto.'},
+{k:'mc',q:'O Pedido chama item.subtotal() sem saber como o item calcula. Que pilar da POO é esse?',o:['Encapsulamento','Herança','Recursão','Compilação'],a:0,tx:1,e:'Encapsular é esconder o como e expor só o que a classe faz.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"class Produto:\n    def __init__(self, nome, preco):\n        self.nome = nome\n        self.preco = preco\n\np = Produto('Produto C', 10000)\nprint(p.nome)",a:['Produto C'],e:'p.nome lê o atributo guardado no __init__.'},
+{k:'code',q:'Escreva a classe ItemPedido com __init__(self, produto, qtd, preco) e o método subtotal().',c:`class ItemPedido:
+    def __init__(self, produto, qtd, preco):
+        pass
+
+    def subtotal(self):
+        pass`,t:[["i = ItemPedido('A', 2, 5000)\ni.subtotal()",'10000'],["i = ItemPedido('B', 3, 2000)\ni.subtotal()",'6000'],["i = ItemPedido('C', 1, 10000)\ni.produto",'"C"']],sol:`class ItemPedido:
+    def __init__(self, produto, qtd, preco):
+        self.produto = produto
+        self.qtd = qtd
+        self.preco = preco
+
+    def subtotal(self):
+        return self.qtd * self.preco`,e:'Guarde tudo em self e use self.qtd e self.preco no método.'},
+{k:'code',q:'Complete a classe Pedido: adicionar(produto, qtd, preco) cria um ItemPedido e coloca em self.itens; total() soma os subtotais e aplica 10% se passar de 20000.',c:`class ItemPedido:
+    def __init__(self, produto, qtd, preco):
+        self.produto = produto
+        self.qtd = qtd
+        self.preco = preco
+
+    def subtotal(self):
+        return self.qtd * self.preco
+
+
+class Pedido:
+    def __init__(self, id, cliente):
+        self.id = id
+        self.cliente = cliente
+        self.itens = []
+        self.status = 'pendente'
+
+    def adicionar(self, produto, qtd, preco):
+        pass
+
+    def total(self):
+        pass`,t:[["p = Pedido(123, 'Maria')\np.adicionar('A', 2, 5000)\np.adicionar('B', 3, 2000)\np.adicionar('C', 1, 10000)\np.total()",'23400'],["p = Pedido(1, 'Ana')\np.total()",'0'],["p = Pedido(2, 'Rui')\np.adicionar('A', 1, 100)\np.adicionar('B', 1, 200)\nlen(p.itens)",'2']],sol:`class ItemPedido:
+    def __init__(self, produto, qtd, preco):
+        self.produto = produto
+        self.qtd = qtd
+        self.preco = preco
+
+    def subtotal(self):
+        return self.qtd * self.preco
+
+
+class Pedido:
+    def __init__(self, id, cliente):
+        self.id = id
+        self.cliente = cliente
+        self.itens = []
+        self.status = 'pendente'
+
+    def adicionar(self, produto, qtd, preco):
+        self.itens.append(ItemPedido(produto, qtd, preco))
+
+    def total(self):
+        soma = 0
+        for item in self.itens:
+            soma += item.subtotal()
+        if soma > 20000:
+            soma = soma * 90 // 100
+        return soma`,e:'O pedido delega o subtotal a cada item e cuida só da soma e da regra.'}],
+proj:'Crie também a classe Cliente e faça o Pedido receber um objeto Cliente em vez do nome. Depois adicione um método resumo() que devolve um texto com id, cliente, quantidade de itens e total.'},
+
+{id:'pdesc',aula:'',tag:'Projeto',t:'Descontos e status sem bagunça',why:'como adicionar regras novas sem mexer no que já funciona',p:'alta',min:14,
+teo:[
+{t:'O problema do if gigante',p:"A loja cresce: desconto acima de R$ 200, desconto de primeiro pedido, cupom, frete por região... Se tudo virar `if/elif` dentro do `Pedido`, cada regra nova mexe no mesmo código e arrisca quebrar as outras. A ideia boa é **separar cada regra numa classe** com o mesmo método `aplicar(total)`."},
+{t:'Polimorfismo: várias classes, mesmo método',p:"Todas as classes de desconto têm `aplicar(total)`. O pedido recebe uma lista de descontos e chama `aplicar` em cada um, **sem saber qual é qual**. Para criar um desconto novo, você cria uma classe nova e não toca no `Pedido`. Isso é **polimorfismo**, e a ideia de \"aberto para extensão, fechado para modificação\".",c:`class DescontoAcima200:
+    def aplicar(self, total):
+        if total > 20000:
+            return total * 90 // 100
+        return total
+
+
+class DescontoCupom:
+    def __init__(self, valor):
+        self.valor = valor
+
+    def aplicar(self, total):
+        return max(total - self.valor, 0)
+
+
+total = 26000
+for d in [DescontoAcima200(), DescontoCupom(1500)]:
+    total = d.aplicar(total)
+print(total)   # 21900`},
+{t:'Status com regras de transição',p:"Status não é um texto qualquer: há caminhos permitidos. Um pedido **enviado** não volta para **pendente**. Um dicionário de transições deixa as regras claras e num lugar só.",c:`TRANSICOES = {
+    'pendente': ['pago', 'cancelado'],
+    'pago': ['enviado', 'cancelado'],
+    'enviado': ['entregue'],
+    'entregue': [],
+    'cancelado': [],
+}
+
+def pode_mudar(atual, novo):
+    return novo in TRANSICOES[atual]`}],
+ex:[
+{k:'mc',q:'A loja quer um desconto novo de Black Friday. No desenho com classes de desconto, o que você faz?',o:['Cria uma classe nova com aplicar(total), sem mexer no Pedido','Adiciona mais um elif dentro do Pedido','Copia o Pedido inteiro','Muda o banco de dados'],a:0,tx:1,e:'Regra nova vira classe nova: o que já funciona não é tocado.'},
+{k:'mc',q:'Várias classes de desconto têm o mesmo método aplicar(), e o pedido chama sem saber qual é qual. Isso é:',o:['Polimorfismo','Herança múltipla','Recursão','Concorrência'],a:0,tx:1,e:'Mesmo método, comportamentos diferentes.'},
+{k:'mc',q:'Com o dicionário de transições da teoria, qual mudança é proibida?',o:['enviado → pendente','pendente → pago','pago → enviado','enviado → entregue'],a:0,tx:1,e:'Depois de enviado, o pedido só pode ser entregue.'},
+{k:'in',q:'Digite o que aparece na tela.',c:"TRANSICOES = {'pago': ['enviado', 'cancelado']}\nprint('enviado' in TRANSICOES['pago'])",a:['True'],e:'enviado está na lista de destinos permitidos a partir de pago.'},
+{k:'code',q:'Escreva a classe DescontoAcima200 com aplicar(total): devolve total * 90 // 100 se total for superior a 20000; senão devolve o total.',c:`class DescontoAcima200:
+    def aplicar(self, total):
+        pass`,t:[['DescontoAcima200().aplicar(26000)','23400'],['DescontoAcima200().aplicar(20000)','20000'],['DescontoAcima200().aplicar(0)','0']],sol:`class DescontoAcima200:
+    def aplicar(self, total):
+        if total > 20000:
+            return total * 90 // 100
+        return total`,e:'Superior é >: 20000 fica sem desconto.'},
+{k:'code',q:'Escreva a classe DescontoCupom(valor) com aplicar(total): tira o valor do total, mas nunca deixa negativo.',c:`class DescontoCupom:
+    def __init__(self, valor):
+        pass
+
+    def aplicar(self, total):
+        pass`,t:[['DescontoCupom(1500).aplicar(10000)','8500'],['DescontoCupom(1500).aplicar(1000)','0'],['DescontoCupom(0).aplicar(500)','500']],sol:`class DescontoCupom:
+    def __init__(self, valor):
+        self.valor = valor
+
+    def aplicar(self, total):
+        return max(total - self.valor, 0)`,e:'max(x, 0) garante que o resultado não fica negativo.'},
+{k:'code',q:'Escreva aplicar_descontos(total, descontos): aplica cada desconto da lista, na ordem, e devolve o total final.',c:`class DescontoAcima200:
+    def aplicar(self, total):
+        if total > 20000:
+            return total * 90 // 100
+        return total
+
+
+class DescontoCupom:
+    def __init__(self, valor):
+        self.valor = valor
+
+    def aplicar(self, total):
+        return max(total - self.valor, 0)
+
+
+def aplicar_descontos(total, descontos):
+    pass`,t:[['aplicar_descontos(26000, [DescontoAcima200(), DescontoCupom(1500)])','21900'],['aplicar_descontos(26000, [])','26000'],['aplicar_descontos(5000, [DescontoCupom(1000), DescontoCupom(1000)])','3000']],sol:`class DescontoAcima200:
+    def aplicar(self, total):
+        if total > 20000:
+            return total * 90 // 100
+        return total
+
+
+class DescontoCupom:
+    def __init__(self, valor):
+        self.valor = valor
+
+    def aplicar(self, total):
+        return max(total - self.valor, 0)
+
+
+def aplicar_descontos(total, descontos):
+    for d in descontos:
+        total = d.aplicar(total)
+    return total`,e:'A função não sabe qual desconto é qual: só chama aplicar. Isso é polimorfismo.'},
+{k:'code',q:'Escreva pode_mudar(atual, novo) usando o dicionário TRANSICOES: True se a mudança é permitida.',c:`TRANSICOES = {
+    'pendente': ['pago', 'cancelado'],
+    'pago': ['enviado', 'cancelado'],
+    'enviado': ['entregue'],
+    'entregue': [],
+    'cancelado': [],
+}
+
+def pode_mudar(atual, novo):
+    pass`,t:[["pode_mudar('pendente', 'pago')",'True'],["pode_mudar('enviado', 'pendente')",'False'],["pode_mudar('entregue', 'cancelado')",'False'],["pode_mudar('pago', 'cancelado')",'True']],sol:`TRANSICOES = {
+    'pendente': ['pago', 'cancelado'],
+    'pago': ['enviado', 'cancelado'],
+    'enviado': ['entregue'],
+    'entregue': [],
+    'cancelado': [],
+}
+
+def pode_mudar(atual, novo):
+    return novo in TRANSICOES[atual]`,e:'As regras ficam num lugar só: o dicionário.'}],
+proj:'Crie a classe DescontoPrimeiroPedido (R$ 15 de desconto se o cliente não tem pedidos anteriores) e uma classe FretePorEstado que soma o frete conforme o estado. Plugue as duas no Pedido sem alterar as classes que já existem.'},
+
+{id:'papi',aula:'',tag:'Projeto',t:'A API para o aplicativo',why:'etapa 3 do case: como o app consulta o pedido com segurança',p:'alta',min:13,
+teo:[
+{t:'Quem conversa com quem',p:"O aplicativo **nunca fala direto com o banco**. O caminho é:\n\n- o app faz `GET /pedidos/123` para a **API**;\n- a API confere quem está pedindo, busca no **banco** e monta a resposta;\n- a API devolve um **JSON** com só os campos necessários.\n\nSe o pedido não existe, a API responde **404** com uma mensagem clara, e o app mostra \"pedido não encontrado\"."},
+{t:'Autenticação e autorização',p:"Esta é a proteção mais importante do case. **Autenticação**: o app manda um **token** (JWT) do usuário logado; sem token, **401**. **Autorização**: a API confere se **aquele pedido pertence àquele usuário**. Sem essa checagem, a Maria troca `/pedidos/123` por `/pedidos/124` e vê o pedido de outra pessoa: é a falha chamada **IDOR**, uma das mais comuns em APIs. Responda **403**, ou **404** para nem revelar que o pedido existe. Somam-se a isso **HTTPS** e devolver só os campos necessários."},
+{t:'Como fica em FastAPI',p:"Um esboço para você reconhecer na prática. O framework transforma a função num endpoint e o dicionário em JSON.",c:`from fastapi import FastAPI, HTTPException, Depends
+
+app = FastAPI()
+
+@app.get("/pedidos/{pedido_id}")
+def ler_pedido(pedido_id: int, usuario=Depends(usuario_logado)):
+    pedido = buscar_no_banco(pedido_id)
+    if pedido is None or pedido.cliente_id != usuario.id:
+        raise HTTPException(status_code=404, detail="Pedido não encontrado")
+    return {"id": pedido.id, "cliente": pedido.cliente,
+            "total": pedido.total, "status": pedido.status}`}],
+ex:[
+{k:'mc',q:'O app quer consultar o pedido 123. Qual requisição?',o:['GET /pedidos/123','POST /pedidos/123','DELETE /pedidos/123','O app consulta o banco direto'],a:0,tx:1,e:'GET lê; e o app sempre passa pela API.'},
+{k:'mc',q:'O pedido não existe. Qual status a API devolve?',o:['404','200','500','201'],a:0,tx:1,e:'404 Not Found, com uma mensagem clara no corpo.'},
+{k:'mc',q:'A Maria troca /pedidos/123 por /pedidos/124 e vê o pedido de outra pessoa. O que faltou?',o:['Autorização: conferir se o pedido é do usuário logado','HTTPS','Criptografar o banco','Um índice no banco'],a:0,tx:1,e:'Isso é IDOR: o usuário está logado, mas acessa o que não é dele.'},
+{k:'mc',q:'A requisição chega sem token de login. Qual status?',o:['401','403','404','200'],a:0,tx:1,e:'401: não sei quem você é. 403: sei, mas você não pode.'},
+{k:'mc',q:'O pedido no banco tem CPF e endereço. O app só precisa de id, cliente, total e status. O que a API devolve?',o:['Só os 4 campos necessários','Tudo, o app filtra','Tudo, criptografado','Nada, o app consulta o banco'],a:0,tx:1,e:'Devolver o mínimo reduz o que vaza se algo der errado.'},
+{k:'code',q:'Escreva buscar_pedido(pedidos, pedido_id, usuario) que devolve (status, corpo): sem usuario → (401, {"erro": "login necessário"}); id inexistente → (404, {"erro": "pedido não encontrado"}); pedido de outro cliente → (403, {"erro": "sem permissão"}); senão (200, {"id", "cliente", "total", "status"}) sem os outros campos.',c:`def buscar_pedido(pedidos, pedido_id, usuario):
+    pass`,t:[["p = {123: {'id': 123, 'cliente': 'Maria', 'total': 23400, 'status': 'pago', 'cpf': '000'}}\nbuscar_pedido(p, 123, 'Maria')","(200, {'id': 123, 'cliente': 'Maria', 'total': 23400, 'status': 'pago'})"],["p = {123: {'id': 123, 'cliente': 'Maria', 'total': 23400, 'status': 'pago', 'cpf': '000'}}\nbuscar_pedido(p, 999, 'Maria')","(404, {'erro': 'pedido não encontrado'})"],["p = {123: {'id': 123, 'cliente': 'Maria', 'total': 23400, 'status': 'pago', 'cpf': '000'}}\nbuscar_pedido(p, 123, 'João')","(403, {'erro': 'sem permissão'})"],["p = {123: {'id': 123, 'cliente': 'Maria', 'total': 23400, 'status': 'pago', 'cpf': '000'}}\nbuscar_pedido(p, 123, None)","(401, {'erro': 'login necessário'})"]],sol:`def buscar_pedido(pedidos, pedido_id, usuario):
+    if not usuario:
+        return (401, {'erro': 'login necessário'})
+    if pedido_id not in pedidos:
+        return (404, {'erro': 'pedido não encontrado'})
+    pedido = pedidos[pedido_id]
+    if pedido['cliente'] != usuario:
+        return (403, {'erro': 'sem permissão'})
+    corpo = {
+        'id': pedido['id'],
+        'cliente': pedido['cliente'],
+        'total': pedido['total'],
+        'status': pedido['status'],
+    }
+    return (200, corpo)`,e:'A ordem importa: primeiro quem é você, depois se existe, depois se é seu.'}],
+proj:'Instale o FastAPI no seu computador e crie o endpoint GET /pedidos/{id} com um dicionário em memória. Teste no navegador em /docs, incluindo um id que não existe.'},
+
+{id:'pbug',aula:'',tag:'Projeto',t:'Investigando o total errado',why:'etapa 4 do case: o roteiro de quem resolve bug em produção',p:'alta',min:12,
+teo:[
+{t:'Por onde começar',p:"Clientes dizem que o total está errado. Não saia mexendo no código. O roteiro:\n\n- **Reproduza com o caso real**: pegue o pedido reclamado, calcule à mão o valor esperado e compare com o que o sistema mostrou.\n- **Olhe os logs** e **o que mudou recentemente**: teve deploy? mudou alguma regra ou preço?\n- **Procure o padrão**: são todos os pedidos ou só alguns? Só os acima de R$ 200? Só os com quantidade maior que 1? O padrão aponta a causa."},
+{t:'Hipóteses típicas deste sistema',p:"Fale como hipóteses e teste uma por vez:\n\n- a regra usa `>=` em vez de `>` (erra só em R$ 200,00 exatos);\n- a quantidade não é multiplicada (erra só quando qtd > 1);\n- o pedido lê o preço **atual** do produto, não o do momento da compra (erra depois de mudança de preço);\n- arredondamento com `float` (erra por centavos)."},
+{t:'Corrigir e não deixar voltar',p:"1. Escreva um **teste automatizado que reproduz o bug**: ele falha antes da correção.\n2. Corrija o código: o teste passa.\n3. Rode **todos** os testes (regressão): nada que funcionava pode quebrar.\n4. Para não voltar: testes das bordas (R$ 200,00 e R$ 200,01) rodando no **CI** a cada mudança, **code review** e um **alerta** no monitoramento quando o total salvo diverge do recalculado.\n\n\"Refatorar para não ter mais erro\" soa vago; **teste automatizado** é a garantia concreta.",c:`def test_desconto_so_acima_de_200():
+    assert total_pedido([{'qtd': 1, 'preco': 20000}]) == 20000
+    assert total_pedido([{'qtd': 1, 'preco': 20001}]) == 18000
+
+def test_quantidade_multiplica():
+    assert total_pedido([{'qtd': 3, 'preco': 2000}]) == 6000`}],
+ex:[
+{k:'ord',ln:1,q:'Coloque o roteiro de investigação na ordem.',a:['Reproduzir com o pedido reclamado','Comparar com o valor calculado à mão','Ver logs e mudanças recentes','Levantar hipóteses pelo padrão','Escrever teste que falha e corrigir','Rodar a regressão e monitorar'],e:'Reproduzir, comparar, investigar, hipótese, corrigir com teste, garantir.'},
+{k:'mc',q:'Só os pedidos com mais de uma unidade do mesmo produto estão errados. Qual a hipótese mais provável?',o:['A quantidade não está sendo multiplicada pelo preço','O desconto usa >=','O servidor está lento','O banco está cheio'],a:0,tx:1,e:'O padrão aponta a causa: só erra quando qtd > 1.'},
+{k:'mc',q:'Só os pedidos de exatamente R$ 200,00 recebem desconto indevido. Hipótese?',o:['A regra usa >= em vez de >','A quantidade não multiplica','Float','Falta HTTPS'],a:0,tx:1,e:'A borda exata denuncia a comparação errada.'},
+{k:'mc',q:'Qual é a melhor forma de garantir que o bug não volte?',o:['Um teste automatizado que reproduz o bug, rodando no CI','Prestar mais atenção da próxima vez','Refatorar o código inteiro','Testar à mão antes de cada deploy'],a:0,tx:1,e:'O teste roda sozinho a cada mudança e avisa se o bug voltar.'},
+{k:'mc',q:'O que é teste de regressão?',o:['Rodar os testes de novo para garantir que o que funcionava continua funcionando','Testar só a parte corrigida','Voltar para a versão anterior','Testar com usuários reais'],a:0,tx:1,e:'Regressão é algo que funcionava e parou de funcionar.'},
+{k:'code',q:'Esta função tem DOIS bugs: ignora a quantidade e usa >= no desconto. Corrija.',c:`def total_pedido(itens):
+    total = 0
+    for item in itens:
+        total += item['preco']
+    if total >= 20000:
+        total = total * 90 // 100
+    return total`,t:[["total_pedido([{'qtd': 3, 'preco': 2000}])",'6000'],["total_pedido([{'qtd': 1, 'preco': 20000}])",'20000'],["total_pedido([{'qtd': 2, 'preco': 5000}, {'qtd': 3, 'preco': 2000}, {'qtd': 1, 'preco': 10000}])",'23400']],sol:`def total_pedido(itens):
+    total = 0
+    for item in itens:
+        total += item['qtd'] * item['preco']
+    if total > 20000:
+        total = total * 90 // 100
+    return total`,e:'Multiplicar pela quantidade e usar > (superior).'},
+{k:'code',q:'Escreva divergentes(pedidos): cada pedido tem "id", "itens" e "total_salvo". Devolva a lista de ids cujo total_salvo é diferente do total recalculado com total_pedido (já pronta).',c:`def total_pedido(itens):
+    total = 0
+    for item in itens:
+        total += item['qtd'] * item['preco']
+    if total > 20000:
+        total = total * 90 // 100
+    return total
+
+
+def divergentes(pedidos):
+    pass`,t:[["divergentes([{'id': 1, 'itens': [{'qtd': 2, 'preco': 1000}], 'total_salvo': 2000}, {'id': 2, 'itens': [{'qtd': 3, 'preco': 2000}], 'total_salvo': 2000}])",'[2]'],['divergentes([])','[]'],["divergentes([{'id': 7, 'itens': [{'qtd': 1, 'preco': 20000}], 'total_salvo': 18000}])",'[7]']],sol:`def total_pedido(itens):
+    total = 0
+    for item in itens:
+        total += item['qtd'] * item['preco']
+    if total > 20000:
+        total = total * 90 // 100
+    return total
+
+
+def divergentes(pedidos):
+    ids = []
+    for p in pedidos:
+        if total_pedido(p['itens']) != p['total_salvo']:
+            ids.append(p['id'])
+    return ids`,e:'Um script assim mede o tamanho do problema e vira alerta no monitoramento.'}],
+proj:'Instale o pytest, escreva os testes da teoria num arquivo test_pedido.py e rode com pytest. Introduza o bug do >= de propósito e veja o teste falhar.'},
+
+{id:'pia',aula:'',tag:'Projeto',t:'Assistente de pedidos com IA',why:'etapa 5 do case: dado ao vivo vem da API, conhecimento vem do RAG',p:'media',min:11,
+teo:[
+{t:'Duas fontes diferentes',p:"Perguntas como \"qual o status do meu pedido?\" pedem **dado em tempo real**. O assistente não deve tirar isso de documentos: ele **chama a API** do sistema (é o que se chama de **ferramenta** ou **function calling**) e responde com o que ela devolveu.\n\nJá \"qual a política de cancelamento?\" é **conhecimento** que muda pouco: aí entra o **RAG**, buscando nos documentos da empresa o trecho certo e colocando no prompt."},
+{t:'Evitar respostas erradas',p:"- O modelo responde **só com o que a API ou os documentos trouxeram**.\n- Sem a informação, diz que **não sabe** e oferece um **atendente humano**.\n- **Ações** como cancelar exigem **confirmação** do cliente, e **a regra (pode cancelar?) é verificada pelo sistema**, não decidida pela IA.\n- Registre as conversas e acompanhe os erros para melhorar.",c:`def responder_status(pedido):
+    if pedido is None:
+        return 'Não encontrei esse pedido. Vou te transferir para um atendente.'
+    return f"Seu pedido {pedido['id']} está {pedido['status']}."`},
+{t:'Quando a IA vale a pena',p:"Vale em **volume alto de perguntas repetitivas** (status, prazo, segunda via), atendimento **fora do horário** e para **liberar as pessoas** para os casos difíceis. Não vale quando a regra é simples e um botão no app resolve, ou quando o erro custa caro sem revisão humana."}],
+ex:[
+{k:'mc',q:'"Qual o status do meu pedido 123?" De onde o assistente deve tirar a resposta?',o:['De uma chamada à API do sistema (ferramenta)','Do RAG com os documentos','Do que o modelo aprendeu no treino','Do histórico da conversa'],a:0,tx:1,e:'Dado em tempo real vem da API; documentos ficam desatualizados.'},
+{k:'mc',q:'"Posso devolver um produto depois de 10 dias?" De onde vem a resposta?',o:['Do RAG com a política da loja','Da API de pedidos','O modelo inventa uma política razoável','Do banco de clientes'],a:0,tx:1,e:'Política é conhecimento: busca nos documentos com RAG.'},
+{k:'mc',q:'O cliente pede para cancelar. Quem decide se pode?',o:['O sistema, pela regra de status; a IA só pede confirmação e chama a API','A IA decide pelo tom da conversa','O cliente decide sozinho','Ninguém, cancela sempre'],a:0,tx:1,e:'Regras de negócio ficam no sistema, não no modelo.'},
+{k:'mc',q:'A API não devolveu o pedido. O que o assistente faz?',o:['Diz que não encontrou e oferece um atendente','Inventa um status provável','Diz que está entregue','Repete a pergunta para sempre'],a:0,tx:1,e:'Sem dado, não responde: evita alucinação.'},
+{k:'mc',q:'Em qual situação a IA mais agrega valor no atendimento?',o:['Muitas perguntas repetitivas a qualquer hora, liberando pessoas para casos difíceis','Uma regra simples que um botão resolve','Decisões financeiras sem revisão','Quando não há dados disponíveis'],a:0,tx:1,e:'Volume e repetição são onde a IA rende.'},
+{k:'code',q:'Escreva responder_status(pedido): se pedido for None, devolva "Não encontrei esse pedido. Vou te transferir para um atendente."; senão devolva "Seu pedido {id} está {status}."',c:`def responder_status(pedido):
+    pass`,t:[["responder_status({'id': 123, 'status': 'enviado'})",'"Seu pedido 123 está enviado."'],['responder_status(None)','"Não encontrei esse pedido. Vou te transferir para um atendente."']],sol:`def responder_status(pedido):
+    if pedido is None:
+        return 'Não encontrei esse pedido. Vou te transferir para um atendente.'
+    return f"Seu pedido {pedido['id']} está {pedido['status']}."`,e:'A resposta usa só os dados que a API devolveu.'},
+{k:'code',q:'Escreva pode_cancelar(pedido): True se o status for "pendente" ou "pago"; senão False. É a regra que o sistema verifica antes de a IA confirmar.',c:`def pode_cancelar(pedido):
+    pass`,t:[["pode_cancelar({'status': 'pendente'})",'True'],["pode_cancelar({'status': 'pago'})",'True'],["pode_cancelar({'status': 'enviado'})",'False'],["pode_cancelar({'status': 'entregue'})",'False']],sol:`def pode_cancelar(pedido):
+    return pedido['status'] in ('pendente', 'pago')`,e:'A regra mora no sistema; a IA só consulta.'}],
+proj:'Desenhe o fluxo do assistente em 5 caixas: pergunta do cliente, detectar a intenção, chamar a API ou o RAG, responder só com os dados, transferir para humano. Explique em voz alta em 2 minutos, como na entrevista.'}
 ]}
 ];
 
@@ -1926,7 +2303,7 @@ const today=()=>fmt(new Date());
 const VID={'06':'hdDHg1p3YVc','07':'Vw6gLypRKmY','09':'a7DH88vk2Sk','10':'K10u3XIf1-Q','12':'j9bYDjaAYzw','13':'cL4YDtFnCt4','14':'LH6OIn2lBaI','15':'1OFp_-R2B2A','16':'0LB3FSfjvao','17':'N1hTsbW50eM','18':'YV_JQmZNFsk','19':'ZWj8o692qGY','20':'ezfr9d7wd_k','21':'etjJ_4Eqrk8'},yt=n=>VID[n.aula]?'https://www.youtube.com/watch?v='+VID[n.aula]:'https://www.youtube.com/results?search_query='+encodeURIComponent('Curso em Vídeo Python Aula '+n.aula+' '+n.t);
 
 /* destaque de sintaxe */
-const RX=/(#.*$)|((?:f)?(?:"""[\s\S]*?"""|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"))|\b(def|return|if|elif|else|for|while|in|break|True|False|None|and|or|not|del|global)\b|\b(print|input|int|float|str|bool|type|len|range|list|enumerate|sorted|help)\b(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
+const RX=/(#.*$)|((?:f)?(?:"""[\s\S]*?"""|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"))|\b(def|return|if|elif|else|for|while|in|break|True|False|None|and|or|not|del|global|class|pass|import|from|try|except|raise|is|lambda|self)\b|\b(print|input|int|float|str|bool|type|len|range|list|enumerate|sorted|help)\b(?=\()|\b(\d+(?:\.\d+)?)\b/gm;
 function hl(code){
   let out='',last=0,m;RX.lastIndex=0;
   while((m=RX.exec(code))){
