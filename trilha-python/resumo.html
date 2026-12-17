@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumo para a entrevista</title>
+<meta name="claude:search" content="Resumo rápido para memorizar antes de uma entrevista técnica júnior de Python: fundamentos do Curso em Vídeo, estruturas de dados, complexidade Big O, hash, padrões de algoritmo com código, perguntas clássicas com resposta escondida para treinar, testes, segurança, HTTP e APIs, AWS, IA e arquitetura, roteiro para resolver um problema ao vivo com perguntas de esclarecimento, perguntas conceituais de APIs, AWS e arquitetura com resposta escondida, e frases prontas. Traz também a retrospectiva de um case de entrevista sobre um sistema de pedidos (cálculo com desconto, classes, API com autorização, investigação de bug e assistente de IA) com respostas modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1822);--ink:light-dark(#15222f,#e9eef3);--mut:light-dark(#5a6a7a,#9fb0c0);--line:light-dark(#e2e8ee,#243240);--card:light-dark(#f3f6f9,#152230);--blue:#3776ab;--yel:#ffd43b;--ok:light-dark(#e5f5e9,#11301b)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:#18242f;color:#e6edf3;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;overflow-x:auto;margin:8px 0 12px}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.top{background:var(--blue);color:#fff;padding:22px max(4vw,16px)}
+.top h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:900;line-height:1.1}
+.top p{margin:6px 0 0;opacity:.9;max-width:62ch}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(4vw,16px) 60px}
+nav.idx{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+nav.idx a{font-size:14px;font-weight:800;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:4px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 4px;font-size:15px;color:var(--mut);font-weight:700}
+.bar button{font:inherit;font-weight:900;border:0;border-radius:12px;padding:10px 16px;min-height:44px;background:var(--yel);color:#3d3000;cursor:pointer}
+.bar button.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin:34px 0 10px;padding-left:12px;border-left:6px solid var(--blue);line-height:1.2;scroll-margin-top:12px}
+h3{font-size:18px;font-weight:900;margin:20px 0 6px}
+ul{padding-left:22px;margin:6px 0 12px}li{margin-bottom:5px}
+p{margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:900;background:var(--card)}
+.tip{background:var(--ok);border-radius:12px;padding:12px 14px;margin:10px 0 14px}
+details{border:2px solid var(--line);border-radius:12px;padding:0 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:800;padding:11px 0;list-style:none;position:relative;padding-right:26px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:8px;font-size:22px;color:var(--mut);font-weight:900}
+details[open] summary::after{content:"−"}
+details[open]{background:var(--card)}
+details>div{padding:0 0 12px}
+.got{float:right;font-size:13px;font-weight:900;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:4px 10px;margin:0 0 8px 8px;cursor:pointer;font-family:inherit}
+details.ok{border-color:#51cf66}
+details.ok .got{background:#51cf66;color:#0b2a12;border-color:#51cf66}
+@media print{.bar,nav.idx,.got{display:none}details{break-inside:avoid}details>div{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Resumo para a entrevista</h1><p>Tudo o que a trilha ensinou, curto, para ler e memorizar. Nas perguntas, tente responder em voz alta antes de abrir.</p></header>
+<div class="wrap">
+<nav class="idx" aria-label="Seções">
+<a href="#calma">Antes de tudo</a><a href="#case">Case de pedidos</a><a href="#roteiro">Roteiro ao vivo</a><a href="#python">Python</a><a href="#estruturas">Estruturas</a><a href="#bigo">Big O</a><a href="#padroes">Padrões</a><a href="#perguntas">Perguntas</a><a href="#conceitos">APIs e AWS</a><a href="#testes">Testes</a><a href="#seg">Segurança</a><a href="#web">HTTP e AWS</a><a href="#ia">IA e arquitetura</a><a href="#frases">Frases prontas</a>
+</nav>
+<div class="bar"><button id="all">Abrir todas as respostas</button><button class="g" id="none">Fechar todas</button><span id="cnt"></span></div>
+
+<h2 id="calma">Antes de tudo</h2>
+<div class="tip">Entrevista de júnior não testa se você sabe tudo. Testa se você <b>pensa em voz alta</b>, <b>resolve o simples bem feito</b>, <b>testa o próprio código</b> e <b>pede ajuda do jeito certo</b>. Travar faz parte; o que conta é o que você faz depois.</div>
+<ul>
+<li>Hoje: leia este resumo uma vez inteiro, depois só as perguntas que você não marcou como "sei".</li>
+<li>Faça 2 ou 3 problemas da seção Padrões à mão, sem olhar.</li>
+<li>Durma. Memória se fixa dormindo; virar a noite piora o desempenho.</li>
+</ul>
+
+<h2 id="case">Retrospectiva: o case do sistema de pedidos</h2>
+<p>A entrevista não teve código ao vivo: foi um case em 5 etapas para explicar o raciocínio. Abaixo, cada etapa com o que você respondeu bem e a resposta completa para treinar. O <b>Mundo 9 da trilha</b> constrói esse sistema passo a passo.</p>
+<div id="qs3">
+<details><summary>Etapa 1. Como calcular o valor final do pedido (soma, 10% acima de R$ 200, qualquer quantidade de itens)?</summary><div><p><b>Você acertou:</b> o total (260 com desconto = 234) e a aplicação da regra.</p>
+<p><b>Resposta completa:</b> cada item guarda quantidade e preço do momento da compra. Para cada item, subtotal = quantidade × preço; soma tudo; se o total for <b>superior</b> a 200 (<code>&gt;</code>, não <code>&gt;=</code>), aplica 10%; devolve o total.</p>
+<pre><code>total = 0
+para cada item: total += qtd × preço
+se total &gt; 200: total = total × 0.9
+devolve total</code></pre>
+<p><b>Pontos extras:</b> perguntar se R$ 200,00 exatos têm desconto; pedido vazio dá 0; quantidade inválida é recusada; dinheiro em <b>centavos inteiros</b> ou <code>Decimal</code>, nunca <code>float</code>.</p></div></details>
+<details><summary>Etapa 2. Como organizar o sistema com classes para crescer (frete, descontos, status, histórico)?</summary><div><p><b>Você levantou</b> os dados de frete, status e descontos. Faltou organizar em <b>entidades com responsabilidades</b>.</p>
+<ul><li><b>Cliente</b>: id, nome, endereço.</li><li><b>Produto</b>: id, nome, preço atual.</li><li><b>ItemPedido</b>: produto, quantidade, preço da compra → <code>subtotal()</code>.</li><li><b>Pedido</b>: id, cliente, itens, status → <code>calcular_total()</code>, <code>mudar_status()</code>.</li><li><b>Desconto</b> (uma classe por tipo) → <code>aplicar(total)</code>.</li><li><b>CalculadoraFrete</b> → <code>calcular(endereço)</code>.</li><li><b>Histórico</b>: consulta os pedidos do cliente.</li></ul>
+<p><b>A ideia-chave:</b> cada desconto é uma classe com o mesmo método <code>aplicar()</code>. Desconto novo = classe nova, sem mexer no Pedido (<b>polimorfismo</b>). Status com <b>transições permitidas</b> (enviado não volta para pendente).</p></div></details>
+<details><summary>Etapa 3. Como o aplicativo consulta o pedido? E se não existir? Como proteger os dados?</summary><div><p><b>Você acertou:</b> API REST com GET, 404 quando não encontra, e foi além com a arquitetura na AWS (Route 53 → Load Balancer → ECS → banco + IAM).</p>
+<p><b>Ajuste:</b> o app chama a <b>API</b> (<code>GET /pedidos/123</code>), e a API consulta o banco; o app nunca fala direto com o banco.</p>
+<p><b>O que faltou, e é o principal:</b> <b>autorização</b>. Sem ela, a Maria troca <code>/pedidos/123</code> por <code>/124</code> e vê o pedido de outra pessoa (falha IDOR).</p>
+<ul><li><b>Autenticação:</b> token (JWT) do usuário logado; sem token, 401.</li><li><b>Autorização:</b> a API confere se o pedido é daquele usuário; se não, 403 ou 404.</li><li><b>HTTPS</b> e devolver só os campos necessários.</li></ul></div></details>
+<details><summary>Etapa 4. Os totais estão errados em produção. Como investigar, resolver e evitar que volte?</summary><div><p><b>Você acertou:</b> reproduzir em QA, testar cenários e fazer teste de regressão depois da correção.</p>
+<p><b>Resposta completa:</b></p>
+<ul><li><b>Começar pelos dados:</b> o pedido reclamado, calculado à mão, comparado com o sistema; <b>logs</b>; <b>o que mudou</b> (deploy recente?).</li><li><b>Achar o padrão:</b> todos os pedidos ou só alguns? Só acima de 200? Só com quantidade &gt; 1?</li><li><b>Hipóteses:</b> <code>&gt;=</code> × <code>&gt;</code>; quantidade não multiplicada; preço atual em vez do preço da compra; arredondamento de float.</li><li><b>Corrigir:</b> teste automatizado que reproduz o bug (falha), corrige (passa), roda a regressão.</li><li><b>Evitar que volte</b> (o que mais queriam ouvir): testes das bordas no <b>CI</b>, <b>code review</b> e <b>alerta</b> quando o total salvo diverge do recalculado.</li></ul></div></details>
+<details><summary>Etapa 5. Como usar IA num assistente de pedidos?</summary><div><p><b>Você acertou:</b> RAG com a documentação e o valor de atender volume alto, liberando pessoas.</p>
+<p><b>Ajuste importante:</b> RAG é para <b>conhecimento</b> (política de cancelamento, prazos). <b>Status do pedido é dado em tempo real:</b> o assistente <b>chama a API</b> (ferramenta / function calling) e responde com o que ela devolver.</p>
+<ul><li>Responde só com dados da API ou dos documentos; sem informação, diz que não sabe e <b>transfere para um humano</b>.</li><li><b>Ações</b> (cancelar) pedem confirmação, e a regra "pode cancelar?" é <b>verificada pelo sistema</b>, não pela IA.</li></ul></div></details>
+</div>
+<div class="tip">Padrão que vale para qualquer case: <b>pergunte as bordas</b>, <b>separe responsabilidades</b>, <b>proteja quem acessa o quê</b> e <b>prove com testes automatizados</b>.</div>
+
+<h2 id="roteiro">Roteiro para resolver um problema ao vivo</h2>
+<ol>
+<li><b>Repita o problema</b> com suas palavras e faça 1 ou 2 perguntas:
+<ul>
+<li>"A lista pode vir vazia? O que devolvo nesse caso?"</li>
+<li>"E se houver empate, devolvo qual?"</li>
+<li>"Pode ter negativos ou repetidos?"</li>
+<li>"Devolvo só o valor ou também a posição/quantidade?"</li>
+<li>"Devo ignorar maiúsculas e espaços?" (textos)</li>
+</ul></li>
+<li><b>Faça um exemplo</b> pequeno à mão e diga a saída esperada.</li>
+<li><b>Diga a força bruta</b> e o custo dela ("dois for, O(n²)"). Já é uma resposta.</li>
+<li><b>Otimize</b>: "dá para trocar a busca por um dict/set?", "se ordenar, ajuda?", "dois ponteiros?".</li>
+<li><b>Escreva</b> com nomes claros, falando o que está fazendo.</li>
+<li><b>Teste</b>: rode o exemplo linha a linha, depois o caso vazio e um caso de borda.</li>
+<li><b>Diga a complexidade</b> de tempo e de memória no fim.</li>
+</ol>
+
+<h2 id="python">Python essencial (Curso em Vídeo)</h2>
+<table>
+<tr><th>Tema</th><th>Lembre</th></tr>
+<tr><td>Tipos</td><td><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>. <code>input()</code> sempre devolve <code>str</code>: converta com <code>int()</code>.</td></tr>
+<tr><td>Operadores</td><td><code>//</code> divisão inteira, <code>%</code> resto, <code>**</code> potência. Ordem: <code>()</code>, <code>**</code>, <code>* / // %</code>, <code>+ -</code>.</td></tr>
+<tr><td>Strings</td><td>Imutáveis. <code>s[1:4]</code> (fim não entra), <code>s[::-1]</code> inverte, <code>split</code>, <code>join</code>, <code>strip</code>, <code>upper</code>, <code>replace</code>, <code>find</code> (-1 se não achar), <code>count</code>.</td></tr>
+<tr><td>Condições</td><td><code>if / elif / else</code>; <code>and</code>, <code>or</code>, <code>not</code>; <code>2 &lt;= n &lt;= 5</code> vale em Python.</td></tr>
+<tr><td>for</td><td><code>range(i, f, passo)</code>: o fim não entra. <code>range(6, 0, -1)</code> conta para trás.</td></tr>
+<tr><td>while</td><td>Quando não se sabe quantas voltas. <code>while True</code> + <code>break</code> com flag (ex.: 999).</td></tr>
+<tr><td>f-string</td><td><code>f'{x:.2f}'</code> 2 casas, <code>f'{nome:^20}'</code> centraliza.</td></tr>
+<tr><td>Funções</td><td><code>def f(a, b=0)</code>; <code>*args</code> vira tupla, <code>**kwargs</code> vira dict; <code>return</code> devolve (sem ele, <code>None</code>); variável de dentro é local (<code>global</code> muda a de fora).</td></tr>
+<tr><td>Erros</td><td><code>try / except ValueError / else / finally</code>; <code>raise ValueError('msg')</code>. Pegue o erro específico, não <code>except:</code> vazio.</td></tr>
+<tr><td>Compreensão</td><td><code>[x*2 for x in nums if x &gt; 0]</code>, <code>{k: v for k, v in pares}</code>, <code>{x for x in nums}</code>.</td></tr>
+<tr><td>POO</td><td><code>class</code>, <code>__init__(self, ...)</code>, <code>self</code> é o objeto, herança <code>class Cao(Animal)</code>, <code>super().__init__()</code>, <code>__str__</code> para imprimir.</td></tr>
+</table>
+
+<h2 id="estruturas">Estruturas de dados</h2>
+<table>
+<tr><th></th><th>Sintaxe</th><th>Muda?</th><th>Ordem?</th><th>Use para</th></tr>
+<tr><td>list</td><td><code>[1, 2]</code></td><td>sim</td><td>sim</td><td>sequência, pilha (<code>append</code>/<code>pop</code>)</td></tr>
+<tr><td>tuple</td><td><code>(1, 2)</code></td><td>não</td><td>sim</td><td>dados fixos, chave de dict, retornar 2 valores</td></tr>
+<tr><td>dict</td><td><code>{'a': 1}</code></td><td>sim</td><td>inserção</td><td>busca por chave, contagem, agrupar</td></tr>
+<tr><td>set</td><td><code>{1, 2}</code></td><td>sim</td><td>não</td><td>"já vi?", tirar repetidos, interseção</td></tr>
+</table>
+<ul>
+<li><b>Cópia:</b> <code>b = a</code> é a <b>mesma</b> lista. Cópia: <code>a[:]</code>, <code>list(a)</code>, <code>a.copy()</code>; dict: <code>d.copy()</code>. Lista de listas: <code>copy.deepcopy</code>.</li>
+<li><b>Ordenar:</b> <code>lista.sort()</code> muda a lista e devolve <code>None</code>; <code>sorted(x)</code> devolve nova. <code>key=lambda p: (p[1], p[0])</code> desempata.</li>
+<li><b>Fila:</b> <code>collections.deque</code> com <code>popleft()</code> O(1). <code>list.pop(0)</code> é O(n).</li>
+<li><b>Hash por dentro:</b> o <code>hash(chave)</code> escolhe a gaveta → busca O(1) em média, O(n) se tudo colidir. Só chave imutável (lista dá <code>unhashable type</code>; use tupla).</li>
+<li><b>Atalhos:</b> <code>Counter(x).most_common(1)</code>, <code>defaultdict(list)</code>, <code>d.get(k, 0)</code>, <code>d.setdefault(k, [])</code>, <code>list(dict.fromkeys(x))</code> tira repetidos mantendo a ordem.</li>
+</ul>
+
+<h2 id="bigo">Big O em uma tabela</h2>
+<table>
+<tr><th>Custo</th><th>Exemplo</th></tr>
+<tr><td>O(1)</td><td><code>x in set</code>, <code>d[k]</code>, <code>append</code>, <code>lista[i]</code></td></tr>
+<tr><td>O(log n)</td><td>busca binária, <code>heappush</code>/<code>heappop</code></td></tr>
+<tr><td>O(n)</td><td>um <code>for</code>, <code>x in lista</code>, <code>max</code>, <code>sum</code>, <code>insert(0, x)</code></td></tr>
+<tr><td>O(n log n)</td><td><code>sorted</code>, <code>sort</code>, merge sort</td></tr>
+<tr><td>O(n²)</td><td>dois <code>for</code> aninhados, bubble sort</td></tr>
+</table>
+<div class="tip">Truque que resolve metade das entrevistas: <b>trocar o for de dentro por um dict ou set</b> leva de O(n²) para O(n), gastando O(n) de memória.</div>
+
+<h2 id="padroes">Padrões com código para saber de cor</h2>
+<h3>Contar / frequência</h3>
+<pre><code>cont = {}
+for x in itens:
+    cont[x] = cont.get(x, 0) + 1</code></pre>
+<h3>Two Sum (dict de vistos) — O(n)</h3>
+<pre><code>def two_sum(nums, alvo):
+    vistos = {}
+    for i, n in enumerate(nums):
+        if alvo - n in vistos:
+            return [vistos[alvo - n], i]
+        vistos[n] = i
+    return []</code></pre>
+<h3>Mais frequente (contar + maior) — O(n)</h3>
+<pre><code>def mais_frequente(nums):
+    contagem = {}
+    for n in nums:
+        contagem[n] = contagem.get(n, 0) + 1
+    maior, resp = 0, None
+    for n, c in contagem.items():      # .items() dá chave e valor
+        if c &gt; maior:
+            maior, resp = c, n
+    return resp</code></pre>
+<h3>Primeiro caractere único (contar + procurar na ordem)</h3>
+<pre><code>def primeiro_unico(texto):
+    contagem = {}
+    for letra in texto:
+        contagem[letra] = contagem.get(letra, 0) + 1
+    for letra in texto:
+        if contagem[letra] == 1:
+            return letra
+    return None</code></pre>
+<h3>Primeira repetição (set) — O(n)</h3>
+<pre><code>def primeira_repeticao(nums):
+    vistos = set()
+    for n in nums:
+        if n in vistos:
+            return n
+        vistos.add(n)
+    return None</code></pre>
+<h3>Anagramas</h3>
+<pre><code>sorted(a) == sorted(b)                 # dois textos
+chave = ''.join(sorted(p))             # agrupar: dict[chave].append(p)</code></pre>
+<h3>Dois ponteiros (lista ordenada ou palíndromo)</h3>
+<pre><code>def eh_palindromo(s):
+    i, j = 0, len(s) - 1
+    while i &lt; j:
+        if s[i] != s[j]:
+            return False
+        i += 1
+        j -= 1
+    return True</code></pre>
+<h3>Soma acumulada: quantos pedaços somam k</h3>
+<pre><code>def contar_subarrays(arr, k):
+    vistos, soma, total = {0: 1}, 0, 0
+    for x in arr:
+        soma += x
+        total += vistos.get(soma - k, 0)
+        vistos[soma] = vistos.get(soma, 0) + 1
+    return total</code></pre>
+<h3>Heap: sempre o menor</h3>
+<pre><code>import heapq
+heapq.heapify(nums); menor = heapq.heappop(nums); heapq.heappush(nums, 7)</code></pre>
+<h3>Busca binária — O(log n)</h3>
+<pre><code>def busca(nums, alvo):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt;= hi:
+        meio = (lo + hi) // 2
+        if nums[meio] == alvo:
+            return meio
+        if nums[meio] &lt; alvo:
+            lo = meio + 1
+        else:
+            hi = meio - 1
+    return -1</code></pre>
+<h3>Clássicos rápidos</h3>
+<pre><code>s[::-1]                                   # inverter
+n % 2 == 0                                # par
+max(nums), min(nums), sum(nums) / len(nums)
+'FizzBuzz' if n % 15 == 0 else 'Fizz' if n % 3 == 0 else 'Buzz' if n % 5 == 0 else n</code></pre>
+
+<h2 id="perguntas">Perguntas clássicas (responda antes de abrir)</h2>
+<div id="qs">
+<details><summary>Diferença entre lista e tupla?</summary><div>Lista é mutável, tupla não. Tupla pode ser chave de dict e é usada para dados fixos; lista para coleções que mudam.</div></details>
+<details><summary>Diferença entre <code>==</code> e <code>is</code>?</summary><div><code>==</code> compara valor; <code>is</code> compara se é o <b>mesmo objeto</b>. Use <code>is</code> só com <code>None</code>: <code>if x is None</code>.</div></details>
+<details><summary>Por que dict e set são rápidos?</summary><div>Usam hash: a chave vira um número que aponta direto a gaveta. Busca O(1) em média, O(n) no pior caso (muitas colisões).</div></details>
+<details><summary>Por que uma lista não pode ser chave de dict?</summary><div>É mutável: se mudasse, o hash mudaria e a chave ficaria perdida. Dá <code>TypeError: unhashable type: 'list'</code>. Use tupla.</div></details>
+<details><summary>O que é <code>*args</code> e <code>**kwargs</code>?</summary><div><code>*args</code> recebe argumentos posicionais extras numa tupla; <code>**kwargs</code> recebe argumentos nomeados extras num dict.</div></details>
+<details><summary>Qual o problema de <code>def f(x, lista=[])</code>?</summary><div>O padrão é criado uma vez só e compartilhado entre chamadas. Use <code>lista=None</code> e dentro <code>if lista is None: lista = []</code>.</div></details>
+<details><summary><code>b = a</code> copia a lista?</summary><div>Não: as duas apontam para a mesma lista. Copie com <code>a[:]</code> ou <code>a.copy()</code>; para listas dentro de listas, <code>copy.deepcopy</code>.</div></details>
+<details><summary><code>sort()</code> ou <code>sorted()</code>?</summary><div><code>sort()</code> ordena a própria lista e devolve <code>None</code>. <code>sorted()</code> devolve uma lista nova e aceita qualquer iterável. Ambos O(n log n).</div></details>
+<details><summary>O que é uma list comprehension?</summary><div>Forma curta de montar lista: <code>[x*x for x in nums if x % 2 == 0]</code>. Mais legível e geralmente mais rápida que <code>for</code> + <code>append</code>.</div></details>
+<details><summary>Para que serve <code>try/except/finally</code>?</summary><div>Tratar erros esperados (ex.: <code>ValueError</code> ao converter). <code>else</code> roda se não houve erro; <code>finally</code> roda sempre (fechar arquivo, conexão).</div></details>
+<details><summary>O que é <code>self</code>?</summary><div>A referência ao próprio objeto dentro dos métodos. <code>__init__</code> é o construtor que monta o objeto.</div></details>
+<details><summary>Os 4 pilares da POO?</summary><div>Encapsulamento (esconder detalhes), herança (reaproveitar de uma classe mãe), polimorfismo (mesmo método, comportamentos diferentes), abstração (mostrar só o essencial).</div></details>
+<details><summary>O que é um gerador (<code>yield</code>)?</summary><div>Função que produz valores um por vez, sob demanda, sem guardar tudo na memória. Bom para arquivos grandes.</div></details>
+<details><summary>O que é um decorator?</summary><div>Função que recebe uma função e devolve outra com algo a mais (log, tempo, autenticação). Usado com <code>@nome</code> acima do <code>def</code>.</div></details>
+<details><summary>Pilha x fila?</summary><div>Pilha: último a entrar, primeiro a sair (LIFO): <code>append</code>/<code>pop</code>. Fila: primeiro a entrar, primeiro a sair (FIFO): <code>deque</code> com <code>append</code>/<code>popleft</code>.</div></details>
+<details><summary>Como você deixaria O(n²) mais rápido?</summary><div>Troco a busca interna por um set/dict (O(1)), ou ordeno e uso dois ponteiros/busca binária (O(n log n)).</div></details>
+<details><summary>O que é Git e os comandos básicos?</summary><div>Controle de versão. <code>git clone</code>, <code>status</code>, <code>add</code>, <code>commit -m</code>, <code>push</code>, <code>pull</code>, <code>checkout -b</code> (nova branch), PR para revisão antes do merge.</div></details>
+</div>
+
+<h2 id="conceitos">Perguntas de APIs, AWS e arquitetura</h2>
+<p>Responda em voz alta antes de abrir. Sempre que der, ligue a resposta com o que o seu time usa no estágio.</p>
+<div id="qs2">
+<details><summary>O que acontece quando você digita uma URL no navegador?</summary><div>O navegador descobre o IP pelo <b>DNS</b>, abre uma conexão segura (<b>HTTPS/TLS</b>) e manda uma <b>requisição HTTP</b> (GET). O servidor processa e devolve a <b>resposta</b> com status (200) e o conteúdo (HTML/JSON). O navegador monta a página.</div></details>
+<details><summary>O que é uma API REST?</summary><div>Forma de sistemas conversarem por HTTP. Cada recurso tem uma URL (<code>/usuarios/7</code>) e o método diz a ação: GET lê, POST cria, PUT/PATCH altera, DELETE apaga. Troca JSON e não guarda estado entre chamadas.</div></details>
+<details><summary>Diferença entre 401 e 403?</summary><div><b>401</b>: não sei quem você é (falta login/token). <b>403</b>: sei quem você é, mas você não tem permissão.</div></details>
+<details><summary>Como uma API sabe que você está logado?</summary><div>Depois do login o servidor devolve um <b>token</b> (ex.: JWT) ou um <b>cookie de sessão</b>, que o cliente manda em cada requisição, geralmente em <code>Authorization: Bearer &lt;token&gt;</code>.</div></details>
+<details><summary>O que você faz ao chamar uma API externa?</summary><div>Coloco <b>timeout</b>, trato erros (status fora de 2xx, rede caiu), tento de novo com espera se fizer sentido, e guardo a chave em <b>variável de ambiente</b>, nunca no código.</div></details>
+<details><summary>Quais serviços da AWS você conhece?</summary><div><b>EC2</b> servidor virtual; <b>S3</b> arquivos; <b>Lambda</b> função sem servidor que roda quando chamada; <b>RDS</b> banco SQL gerenciado; <b>IAM</b> permissões; <b>CloudWatch</b> logs e métricas; <b>SQS</b> fila.</div></details>
+<details><summary>EC2 ou Lambda?</summary><div><b>Lambda</b> para tarefas curtas e eventuais (processar arquivo, webhook): paga só quando roda. <b>EC2</b> para aplicações ligadas o tempo todo ou que rodam muito tempo.</div></details>
+<details><summary>O que é Docker?</summary><div>Empacota a aplicação com tudo o que ela precisa (versão do Python, bibliotecas) num <b>container</b> que roda igual em qualquer máquina. Acaba com o "na minha máquina funciona".</div></details>
+<details><summary>O que é CI/CD?</summary><div><b>CI</b>: a cada push, roda os testes automaticamente. <b>CD</b>: se passou, publica automaticamente. Pega erro cedo e torna o deploy rotineiro.</div></details>
+<details><summary>Monólito ou microsserviços?</summary><div><b>Monólito</b>: um app só, simples de começar e testar. <b>Microsserviços</b>: partes independentes que escalam e são publicadas separadas, mas com mais complexidade (rede, monitoramento). Para começar, um monólito bem organizado costuma ser melhor.</div></details>
+<details><summary>Como fazer um sistema aguentar mais acessos?</summary><div><b>Cache</b> (Redis) para o que é muito lido; <b>escalar horizontalmente</b> (mais servidores + <b>load balancer</b>); <b>fila</b> para trabalho pesado em segundo plano; <b>índice</b> no banco para consultas lentas.</div></details>
+<details><summary>SQL ou NoSQL?</summary><div><b>SQL</b> (Postgres, MySQL) quando há relações e precisa de consistência, como pedidos e pagamentos. <b>NoSQL</b> (DynamoDB, MongoDB) para dados flexíveis e muito volume com acesso simples.</div></details>
+<details><summary>E se perguntarem algo que você não sabe?</summary><div>Não invente. "Não trabalhei diretamente com isso, mas pelo que entendo serve para... No meu estágio vi algo parecido quando..." Ligar com o estágio é o que mais pesa.</div></details>
+</div>
+
+<h2 id="testes">Testes</h2>
+<ul>
+<li><b>Níveis:</b> unitário (uma função, rápido, a maioria) → integração (partes juntas, banco, API) → ponta a ponta (fluxo do usuário, poucos). Pirâmide.</li>
+<li><b>Partição e valor limite:</b> divida as entradas em classes (válido, inválido) e teste as bordas: se aceita 18 a 60, teste 17, 18, 60, 61.</li>
+<li><b>Tabela de decisão:</b> combinações de condições → resultado esperado.</li>
+<li><b>Cobertura:</b> quanto do código os testes executam; alta cobertura não garante teste bom.</li>
+<li><b>pytest:</b> função <code>test_algo()</code> com <code>assert</code>; <code>pytest.raises(ValueError)</code> testa erro; <code>@pytest.mark.parametrize</code> roda vários casos.</li>
+<li><b>Mock:</b> substitui algo externo (API, banco) para testar só a sua parte.</li>
+</ul>
+
+<h2 id="seg">Segurança</h2>
+<ul>
+<li><b>Senha:</b> nunca em texto puro; guarde hash lento com salt (<code>bcrypt</code>, <code>argon2</code>). Hash não é criptografia: não volta.</li>
+<li><b>SQL injection:</b> entrada do usuário vira comando. Correção: <b>consulta parametrizada</b>.</li>
+<li><b>XSS:</b> script injetado na página. Correção: <b>escapar a saída</b> e CSP.</li>
+<li><b>CSRF:</b> outro site faz ação usando seu cookie. Correção: token CSRF, cookie <code>SameSite</code>.</li>
+<li><b>Autenticação</b> = quem é você. <b>Autorização</b> = o que você pode fazer.</li>
+<li><b>Segredos</b> em variável de ambiente ou cofre, nunca no código/Git. HTTPS sempre. Menor privilégio.</li>
+</ul>
+
+<h2 id="web">HTTP, APIs e AWS</h2>
+<ul>
+<li><b>Métodos:</b> GET lê, POST cria, PUT substitui, PATCH altera parte, DELETE apaga.</li>
+<li><b>Status:</b> 200 ok, 201 criado, 204 sem conteúdo, 400 pedido inválido, 401 não autenticado, 403 sem permissão, 404 não achou, 500 erro do servidor.</li>
+<li><b>REST:</b> recursos em URLs (<code>/usuarios/7</code>), JSON, sem estado entre chamadas. Idempotente: repetir dá o mesmo efeito (GET, PUT, DELETE).</li>
+<li><b>Em Python:</b> <code>requests.get(url, timeout=5)</code>, <code>r.status_code</code>, <code>r.json()</code>. Sempre timeout e tratar erro.</li>
+<li><b>AWS:</b> EC2 = servidor; S3 = arquivos; Lambda = função sem servidor; RDS = banco SQL gerenciado; DynamoDB = NoSQL; IAM = permissões; CloudWatch = logs e métricas; SQS = fila; API Gateway = porta de entrada da API.</li>
+</ul>
+
+<h2 id="ia">IA e arquitetura</h2>
+<ul>
+<li><b>LLM:</b> modelo que prevê o próximo pedaço de texto (token). Pode "alucinar": inventar com confiança. Por isso se valida a saída.</li>
+<li><b>RAG:</b> buscar documentos relevantes e colocar no prompt para o modelo responder com base neles.</li>
+<li><b>Embeddings:</b> texto vira vetor de números; textos parecidos ficam próximos (busca semântica).</li>
+<li><b>Uso seguro:</b> não mandar dado sensível, cuidar de prompt injection, revisar código gerado.</li>
+<li><b>Monólito x microsserviços:</b> monólito é um app só (simples de começar); microsserviços são partes independentes (escalam separado, mais complexos).</li>
+<li><b>Escalar:</b> vertical (máquina maior) x horizontal (mais máquinas + load balancer). Cache (Redis) para leitura repetida; fila para trabalho pesado em segundo plano.</li>
+<li><b>SQL x NoSQL:</b> SQL tem tabelas, relações e transações (ACID); NoSQL é flexível e escala fácil para muitos dados simples.</li>
+</ul>
+
+<h2 id="frases">Frases prontas para a hora</h2>
+<ul>
+<li>"Deixa eu confirmar se entendi: a entrada é ... e devo devolver ..., certo?"</li>
+<li>"Vou começar pela solução mais simples, que é O(n²), e depois melhoro."</li>
+<li>"Aqui eu usaria um dicionário para não precisar procurar de novo."</li>
+<li>"Vou testar com o exemplo e com uma lista vazia."</li>
+<li>"Não lembro a sintaxe exata disso, mas a ideia é ... Posso escrever assim?"</li>
+<li>"Não trabalhei com isso ainda, mas sei que serve para ... e aprenderia rápido."</li>
+<li><b>Comportamental (STAR):</b> Situação, Tarefa, Ação (o que <b>você</b> fez), Resultado. Tenha 2 histórias prontas: um problema que resolveu e algo que aprendeu sozinho (essa trilha conta!).</li>
+<li><b>No fim, pergunte:</b> "Como é o dia a dia de um júnior aqui?" e "Como é o acompanhamento no começo?"</li>
+</ul>
+<div class="tip">Você estudou fundamentos, estruturas, algoritmos, testes, segurança, APIs e arquitetura. É muito mais do que a maioria leva para uma entrevista de júnior. Respira, fala o que está pensando e vai.</div>
+</div>
+<script>
+{
+const KEY='resumo-entrevista-sei',all=[...document.querySelectorAll('#qs details, #qs2 details, #qs3 details')];
+let sei={};try{sei=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const cnt=()=>{document.getElementById('cnt').textContent=Object.keys(sei).filter(k=>sei[k]).length+' de '+all.length+' perguntas marcadas como "sei"'};
+all.forEach((d,i)=>{
+  const b=document.createElement('button');b.className='got';b.type='button';b.textContent='sei';
+  d.querySelector('div').prepend(b);if(sei[i])d.classList.add('ok');
+  b.addEventListener('click',()=>{sei[i]=!sei[i];d.classList.toggle('ok',sei[i]);try{localStorage.setItem(KEY,JSON.stringify(sei))}catch(e){}cnt()});
+});
+cnt();
+document.getElementById('all').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('none').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+}
+</script>
+</body>
+</html>
